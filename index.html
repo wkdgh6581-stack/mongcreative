@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>프린트담 인쇄 쇼핑몰</title>
+<title>Mong 인쇄 쇼핑몰</title>
 <meta name="description" content="명함, 스티커, 현수막, 배너, 전단, 캘린더까지. 인쇄 지식 없이도 쉽게 고르고 주문하는 온라인 맞춤 인쇄 쇼핑몰 시안">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,8 +44,7 @@ h2{font-size:clamp(22px,2.4vw,28px);font-weight:800}
 header.top{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
 .hrow{display:flex;align-items:center;gap:24px;height:72px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;letter-spacing:-.03em;flex:none}
-.logo i{display:grid;grid-template-columns:repeat(2,9px);gap:2px}
-.logo i b{width:9px;height:9px;border-radius:50%}
+.logo .mark{width:34px;height:34px;border-radius:50%;background:#1f56e0;color:#fff;display:grid;place-items:center;font-size:18px;font-weight:800;letter-spacing:0}
 .search{flex:1;max-width:520px;position:relative}
 .search input{width:100%;height:46px;border:1.5px solid var(--ink);border-radius:99px;padding:0 52px 0 20px;background:var(--bg);font-size:16px}
 .search button{position:absolute;right:4px;top:4px;width:38px;height:38px;border:0;border-radius:50%;background:transparent}
@@ -302,7 +301,7 @@ legend{font-weight:800;padding:0 6px}
 <header class="top">
   <div class="wrap hrow">
     <button class="mbtn" id="openDrawer" aria-label="카테고리 메뉴 열기"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-    <a href="#home" class="logo" aria-label="프린트담 홈"><i aria-hidden="true"><b style="background:#00a3e0"></b><b style="background:#e6007e"></b><b style="background:#ffd400"></b><b style="background:#141414"></b></i>프린트담</a>
+    <a href="#home" class="logo" aria-label="Mong 홈"><span class="mark" aria-hidden="true">M</span>Mong</a>
     <form class="search" role="search" id="searchForm"><input id="q" type="search" placeholder="명함, 스티커, 현수막… 무엇이 필요하세요?" aria-label="상품 검색"><button aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></form>
     <div class="hicons">
       <a class="hicon hide-m" href="#login"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>로그인</a>
@@ -323,7 +322,7 @@ legend{font-weight:800;padding:0 6px}
       <div><h4>디자인·견적</h4><ul><li><a href="#p-ds-request">디자인 의뢰</a></li><li><a href="#p-ds-fix">인쇄파일 수정</a></li><li><a href="#quote">대량·맞춤 견적 문의</a></li></ul></div>
       <div><h4>정책</h4><ul><li><a href="#faq">이용약관</a></li><li><a href="#faq"><b>개인정보처리방침</b></a></li><li><a href="#faq">교환·반품 안내</a></li></ul></div>
     </div>
-    <div class="biz">상호 (가칭)프린트담 · 대표 ○○○ · 사업자등록번호 000-00-00000 · 통신판매업신고 제0000-○○-0000호<br>주소 ○○시 ○○구 ○○로 00 · 이메일 hello@example.com<br>프린트담의 인쇄 상품은 제휴 인쇄 전문 제작사에서 생산되며, 주문 접수·파일 확인·고객 응대·배송 관리는 프린트담이 책임집니다.<br><span class="tiny">사업자 정보는 시연용 자리 표시이며 실제 정보로 교체해야 합니다.</span></div>
+    <div class="biz">상호 Mong · 대표 ○○○ · 사업자등록번호 000-00-00000 · 통신판매업신고 제0000-○○-0000호<br>주소 ○○시 ○○구 ○○로 00 · 이메일 hello@example.com<br>Mong의 인쇄 상품은 제휴 인쇄 전문 제작사에서 생산되며, 주문 접수·파일 확인·고객 응대·배송 관리는 Mong이 책임집니다.<br><span class="tiny">사업자 정보는 시연용 자리 표시이며 실제 정보로 교체해야 합니다.</span></div>
   </div>
 </footer>
 
@@ -622,7 +621,7 @@ function pdesc(p){
  <section id="d-spec"><h2>규격 및 재질 안내</h2>${spec}</section>
  <section id="d-caution"><h2>인쇄 시 주의사항</h2><ul><li>모니터와 실제 인쇄물의 색상은 차이가 날 수 있어요. (모니터는 빛, 인쇄는 잉크로 색을 만들어요)</li><li>재단 과정에서 1~2mm 오차가 생길 수 있어 중요한 글자는 가장자리에서 3mm 이상 안쪽에 두세요.</li><li>파일 확인 후 제작이 시작되면 내용 변경·취소가 어려워요.</li></ul></section>
  <section id="d-file"><h2>파일 작업 가이드</h2><ul><li>작업 사이즈: 완성 사이즈보다 사방 1~2mm 크게 (재단 여유)</li><li>색상 모드: CMYK 권장 · 해상도 300dpi 이상</li><li>글꼴은 윤곽선(아웃라인) 처리하거나 PDF로 저장해 주세요.</li></ul><p><a href="#guide" style="color:var(--pt);font-weight:700">자세한 파일 준비 가이드 보기 →</a></p></section>
- <section id="d-ship"><h2>제작 및 배송 안내</h2><ul><li>프린트담의 상품은 <b>제휴 인쇄 전문 제작사</b>에서 생산되며, 주문 확인·파일 검수·배송 관리는 프린트담이 직접 맡아요.</li><li>제작은 결제 완료와 파일 확인이 모두 끝난 뒤 시작돼요.</li><li>예상 제작 기간은 상품·수량·후가공에 따라 다르며 주문 단계에서 안내됩니다. <span class="demo">납기 확정 전</span></li><li>택배 발송 · 5만원 이상 무료배송 (시연 기준)</li></ul></section>
+ <section id="d-ship"><h2>제작 및 배송 안내</h2><ul><li>Mong의 상품은 <b>제휴 인쇄 전문 제작사</b>에서 생산되며, 주문 확인·파일 검수·배송 관리는 Mong이 직접 맡아요.</li><li>제작은 결제 완료와 파일 확인이 모두 끝난 뒤 시작돼요.</li><li>예상 제작 기간은 상품·수량·후가공에 따라 다르며 주문 단계에서 안내됩니다. <span class="demo">납기 확정 전</span></li><li>택배 발송 · 5만원 이상 무료배송 (시연 기준)</li></ul></section>
  <section id="d-refund"><h2>교환·반품 안내</h2><ul><li>고객 맞춤 제작 상품은 단순 변심에 의한 교환·반품이 어려워요.</li><li>인쇄 불량·파손·주문과 다른 사양으로 제작된 경우 수령 후 7일 이내 사진과 함께 알려주시면 재제작 또는 환불해 드려요.</li><li>최종 정책은 전자상거래법 및 실제 운영 정책에 맞춰 확정해야 합니다.</li></ul></section>
  <section id="d-qna"><h2>자주 묻는 질문</h2>${FAQ.slice(0,4).map(([q,a])=>`<details><summary>${q}</summary><p class="muted">${a}</p></details>`).join('')}</section>
  </div></div>`;
@@ -691,7 +690,7 @@ const FAQ=[
  ['인쇄를 잘 몰라도 주문할 수 있나요?','네. 옵션마다 ‘이게 뭐예요?’ 설명이 있고, 잘 모르겠다면 기본으로 선택된 옵션 그대로 주문하셔도 돼요. 애매하면 견적 문의에 남겨주세요.'],
  ['디자인 파일이 없어요.','상품 화면에서 ‘디자인 의뢰’를 고르면 담당 디자이너가 연락드려 시안을 만들어 드려요. 시안을 확인하신 뒤 제작에 들어가요.'],
  ['언제 받을 수 있나요?','결제와 파일 확인이 모두 끝난 날부터 제작 기간이 계산돼요. 상품별 예상 일정은 주문 화면과 안내 문자로 알려드립니다.'],
- ['직접 인쇄하는 곳인가요?','프린트담은 제휴 인쇄 전문 제작사와 함께 운영해요. 주문 접수, 파일 검수, 고객 응대, 배송 관리는 프린트담이 책임지고, 인쇄·가공은 제휴 제작사의 전문 설비에서 진행됩니다.'],
+ ['직접 인쇄하는 곳인가요?','Mong은 제휴 인쇄 전문 제작사와 함께 운영해요. 주문 접수, 파일 검수, 고객 응대, 배송 관리는 Mong이 책임지고, 인쇄·가공은 제휴 제작사의 전문 설비에서 진행됩니다.'],
  ['세금계산서·현금영수증 발행되나요?','사업자 고객은 주문 후 마이페이지에서 신청할 수 있도록 준비 중이에요.'],
  ['파일을 잘못 올렸어요.','제작 시작 전이라면 주문 조회에서 파일을 교체할 수 있어요. 제작이 시작된 뒤에는 고객센터로 바로 연락 주세요.'],
 ];
@@ -783,7 +782,7 @@ function render(){
  else html=viewHome();
  app.innerHTML=html;after();
  document.querySelectorAll('.gnb a.m').forEach(a=>a.classList.toggle('on',h==='c-'+a.dataset.c||(h.startsWith('p-')&&byId[h.slice(2)]?.cat===a.dataset.c)));
- document.title=(h==='home'?'':(app.querySelector('h1')?.textContent+' | '))+'프린트담 인쇄 쇼핑몰';
+ document.title=(h==='home'?'':(app.querySelector('h1')?.textContent+' | '))+'Mong 인쇄 쇼핑몰';
  if(!render._keep)window.scrollTo(0,0);render._keep=false;
 }
 function bindList(){
