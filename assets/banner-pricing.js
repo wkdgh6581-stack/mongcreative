@@ -251,7 +251,7 @@
     var printing = profit + p2 + cut + ink + work;
 
     // 1장 기준 기본 제작금액(같은 사이즈·1장·1건)
-    var base1 = i._noBase ? 0 : bannerQuote({ w: w, h: h, qty: 1, count: 1, _noBase: true }).cost.make;
+    var b1 = i._noBase ? null : bannerQuote({ w: w, h: h, qty: 1, count: 1, _noBase: true });
 
     // 후가공·부속
     var eyelet = 0, namu = 0, rope = 0, qbang = 0;
@@ -272,7 +272,7 @@
       eyelet: sell(eyelet, 'eyelet'), namu: sell(namu, 'namu'), rope: sell(rope, 'rope'), qbang: sell(qbang, 'qbang')
     };
     S.make = S.material + S.printing;
-    S.base1 = i._noBase ? 0 : sell(base1, 'printing');
+    S.base1 = b1 ? b1.sale.make : 0;
     S.options = S.eyelet + S.namu + S.rope + S.qbang;
     S.supply = Math.max(MIN_ORDER, S.make + S.options);
     S.vat = Math.floor(S.supply * VAT_RATE);
