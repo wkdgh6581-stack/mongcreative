@@ -63,7 +63,7 @@
     //   30 < hb ≤ 50: P = 2460 + 30 × 올림(14 × hb)   (m²당 420원)
     //   50 < hb ≤100: P = 5460 + 30 × 올림(12 × hb)   (m²당 360원)
     //   hb > 100    : P = max(41,460, 300 × hb)
-    //   작업비 = max(500, 100원 올림(P × 전체면적 ÷ hb))
+    //   작업비 = max(500, 100원 올림(P × 반올림4자리(전체면적 ÷ hb)))
     workTiers: [ { upto: 10, step: 18, add: 60 }, { upto: 30, step: 16, add: 660 }, { upto: 50, step: 14, add: 2460 }, { upto: 100, step: 12, add: 5460 } ],
     workMin: 500, workOver100: 300, workFloor100: 41460
   };
@@ -245,7 +245,8 @@
 
     // 인쇄
     var ink = PRINT.ink * oc;
-    var work = Math.max(PRINT.workMin, c100(workUnit(hb) * m / hb));
+    var ratio = Math.round(m / hb * 10000) / 10000;              // 전체면적 ÷ 건당면적(소수 4자리)
+    var work = Math.max(PRINT.workMin, c100(workUnit(hb) * ratio));
     var profit = c100(m * PRINT.profit), p2 = c100(m * PRINT.p2);
     var printing = profit + p2 + cut + ink + work;
 
