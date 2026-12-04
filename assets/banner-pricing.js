@@ -41,7 +41,7 @@
   var INK = { code: 'LPI20', name: '수성잉크 4색' };
 
   /* ── 3. 원단(소재비) ───────────────────────────────────────── */
-  // 원단 폭별 m²당 원가(실측 역산). 원단비 = 100원 올림(10원 반올림((원단길이+100mm) × 원단폭 × 단가))
+  // 원단 폭별 m²당 원가(실측 역산). 원단비 = 100원 올림((원단길이+100mm) × 원단폭 × 단가)
   // 용지대1 최소 1,000원 · 용지대2 최소 500원(900폭 원단은 용지대2 500원 고정) · 소재비 = 용지대1 + 용지대2
   var ROLLS = [
     { w: 500,  u: 801.6031 }, { w: 600,  u: 768.2031 }, { w: 700,  u: 772.9746 }, { w: 800,  u: 776.5529 },
@@ -49,7 +49,7 @@
     { w: 1270, u: 773.2000 }, { w: 1520, u: 777.8715 }, { w: 1800, u: 768.2030 }
   ];
   var FABRIC = { margin: 100, min1: 1000, min2: 500, fixed2: { 900: 500 } };
-  var STD_WIDTH = [500, 600, 700, 800, 900, 1000, 1100, 1200, 1270, 1520];   // 원단폭 그대로 쓰는 폭(폭 재단 없음) — 1800폭은 폭 재단 발생
+  var STD_WIDTH = [500, 600, 700, 800, 900, 1000, 1100, 1200, 1270, 1520];   // 가로 또는 세로가 이 값이면 폭 재단비 없음(1800은 해당 없음)
 
   /* ── 4. 인쇄비 ──────────────────────────────────────────── */
   var PRINT = {
@@ -70,21 +70,22 @@
 
   /* ── 5. 재단비 ──────────────────────────────────────────── */
   var CUT = {
-    slitPer: 1000, slitLen: 2500,        // 폭 재단(원단폭과 다른 폭이거나 여러 줄 배치): 1,000원 × 올림(총수량 × 긴 변 / 2,500mm)
+    slitPer: 1000, slitLen: 2500,        // 폭 재단(가로·세로 모두 규격 폭이 아닐 때): 1,000원 × 올림(총수량 × 긴 변 / 2,500mm)
     // 1장: h(x) — x = max(길이방향, 폭방향) mm
     single: function (x) {
       if (x < 2150) return 400 + 100 * Math.floor((x - 400) / 250);
       if (x < 2700) return 1100;
       return Math.min(1900, 1200 + 100 * Math.floor((x - 2700) / 1000));
     },
-    // 2장 이상: 100원 올림(u(x) × f(총수량))
+    // 2장 이상: 100원 올림(u(x) × f(총수량 = 수량 × 건수))
     unit: function (x) {
       if (x < 2300) return Math.floor(Math.max(1000, 2 * x + 800) / 100) * 100;
       return Math.min(9300, 5400 + 100 * Math.floor((x - 2300) / 200));
     },
     factor: function (Q) {
-      if (Q >= 300) return 7 * Math.floor(Q / 100) + 40;   // 300장 이상: 100장 단위
-      if (Q >= 15) return Math.floor(Q / 5) + 1;             // 15~299장: 5장 단위
+      if (Q >= 300) return Math.min(530, 7 * Math.floor(Q / 100) + 40);   // 300장 이상: 100장 단위(7,000장 이상 530 고정)
+      if (Q >= 50) return 2 * Math.floor(Q / 10) + 1;        // 50~299장: 10장 단위
+      if (Q >= 15) return Math.floor(Q / 5) + 1;             // 15~49장: 5장 단위
       return 0.4 * Math.min(Q, 10) - 0.3;                     // 2~10장: 0.4×수량−0.3, 11~14장은 10장과 같음
     }
   };
@@ -230,13 +231,13 @@
 
     // 원단
     var L = layout(w, h, Q);
-    var raw = Math.round((L.len + FABRIC.margin) * L.R.w / 1e6 * L.R.u / 10) * 10;   // 10원 반올림 후 100원 올림
+    var raw = (L.len + FABRIC.margin) * L.R.w / 1e6 * L.R.u;
     var f1 = Math.max(FABRIC.min1, c100(raw));
     var f2 = FABRIC.fixed2[L.R.w] != null ? FABRIC.fixed2[L.R.w] : Math.max(FABRIC.min2, c100(raw));
     var rmat = f1 + f2;
 
     // 재단
-    var slit = !(L.k === 1 && L.a === L.R.w && STD_WIDTH.indexOf(L.R.w) >= 0);
+    var slit = STD_WIDTH.indexOf(w) < 0 && STD_WIDTH.indexOf(h) < 0;
     var x = Math.max(L.a, L.b);
     var cutBase = Q === 1 ? CUT.single(x) : c100(CUT.unit(x) * CUT.factor(Q));
     var cutSlit = slit ? CUT.slitPer * Math.ceil(Q * x / CUT.slitLen - 1e-9) : 0;
