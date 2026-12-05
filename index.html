@@ -218,6 +218,13 @@ details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointe
 .fprev{display:grid;gap:4px}.fpv{border-radius:10px;overflow:hidden;background:#eceae4}.fpv svg{width:100%;height:auto;display:block}
 .ferr,.fchk{margin:10px 0 0;padding:10px 12px 10px 28px;border-radius:10px;font-size:13.5px}
 .ferr{background:var(--warn-bg);color:var(--warn)}.fchk{background:var(--bg2);color:var(--ink2)}
+.xb-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.xb-type{text-align:left;align-items:flex-start}.xb-pl{display:inline-block;font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px;margin-bottom:4px;background:var(--bg2);color:var(--ink2)}.xb-pl.out{background:#e6f0fb;color:#1d5fa8}.xb-pl.in{background:#fdeee4;color:#b5440f}
+.xb-list{display:flex;flex-direction:column;gap:6px}.xb-list .opt{text-align:left;justify-content:flex-start}
+.xb-stands{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.xb-stand{flex-direction:column;align-items:center;text-align:center;padding:10px}.xb-sv svg{width:72px;height:58px;display:block;margin:0 auto 4px}
+.xb-qty{display:flex;align-items:center;gap:8px}.xb-qty .inp{width:90px;text-align:center}
+.xb-picked{display:grid;grid-template-columns:1fr;gap:2px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed var(--line);font-size:13px}.xb-picked div{display:flex;justify-content:space-between;gap:12px}.xb-picked span{color:var(--ink3);white-space:nowrap}.xb-picked b{font-weight:600;text-align:right}
+.xb-dm .opt[aria-disabled="true"]{opacity:.55}
+@media (max-width:760px){.xb-types{grid-template-columns:1fr}}
 .bn-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;font-style:normal;font-weight:700;margin-right:8px;vertical-align:1px}
 .bn-row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center;margin:8px 0;font-size:15px}.bn-row>span:first-child{font-weight:600;color:var(--ink2)}
 .bn-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bn-ctl select.inp{min-width:140px}.bn-wh .numw .inp{width:110px}
@@ -413,6 +420,7 @@ legend{font-weight:800;padding:0 6px}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="assets/banner-pricing.js"></script>
+<script src="assets/x-banner-pricing.js"></script>
 <script>
 {
 /* ============ 유틸 ============ */
@@ -566,8 +574,7 @@ const P=[
   opts:[O.size([{l:'40×40mm',m:1},{l:'60×40mm',m:1.2}]),O.paper([{l:'투명 PET',s:'물에 강한',m:1}]),O.qty(Q([[500,15000],[1000,24000]]))]},
  {id:'st-label',cat:'sticker',sub:'라벨',name:'롤 라벨 스티커',d:'제품 라벨을 대량으로. 규격 상담 후 견적.',art:'label',c:['#e76f51','#ffd166'],quote:1,feat:['롤 형태 대량 제작','라벨기 사용 가능 여부 상담']},
  {id:'bn-banner',cat:'banner',sub:'현수막',name:'일반 현수막',d:'매장 오픈·행사 알림용 실외 현수막. 가로·세로 mm 자유 입력.',art:'banner',c:['#d62828','#ffd166'],pick:1,custom:'banner',feat:['원하는 크기 mm 입력','아일렛·각목·큐방·로프']},
- {id:'bn-x',cat:'banner',sub:'X배너',name:'X배너',d:'매장 앞에 세워두는 기본 배너. 거치대 선택 가능.',art:'xbanner',c:['#2a9d8f','#ffd166'],pick:1,feat:['600×1800mm 표준','실내·실외 거치대'],
-  opts:[O.size([{l:'600×1800mm',s:'표준',m:1}]),O.paper([{l:'일반 배너 원단',m:1},{l:'PET 원단',s:'빳빳하고 선명',m:1.2}]),{k:'stand',label:'거치대',help:'처음 주문이라면 거치대를 함께 받으세요. 이미 있다면 출력물만.',items:[{l:'출력물만',a:0},{l:'실내용 거치대',a:9000},{l:'실외용 거치대',a:15000}]},O.qty(Q([[1,18000],[2,34000],[5,80000]],'개'))]},
+ {id:'bn-x',cat:'banner',sub:'X배너',name:'X배너',d:'매장 앞·안에 세우는 배너. 출력물만 또는 거치대 세트로 주문.',art:'xbanner',c:['#2a9d8f','#ffd166'],pick:1,custom:'xbanner',feat:['페트·메쉬·투명·미니·철재','실내·실외 거치대']},
  {id:'bn-rollup',cat:'banner',sub:'롤업배너',name:'롤업배너',d:'전시·행사장에서 펼쳐 세우는 고급 배너.',art:'rollup',c:['#1f56e0','#e9eef0'],feat:['휴대용 가방 포함 여부 확인 필요','전시회·세미나용'],
   opts:[O.size([{l:'850×2000mm',m:1}]),O.paper([{l:'PET 원단',m:1}]),O.qty(Q([[1,95000],[2,180000]],'개'))]},
  {id:'bn-mini',cat:'banner',sub:'미니배너',name:'미니배너',d:'카운터·테이블 위에 세우는 작은 배너.',art:'mini',c:['#e76f51','#fff'],feat:['카운터 안내용','계산대 홍보'],
@@ -600,7 +607,7 @@ const P=[
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const catOf=id=>CATS.find(c=>c.id===id);
 P.forEach(p=>{p.on=true});
-const fromPrice=p=>p.custom==='banner'?(window.BANNER?window.BANNER.quote({w:30,h:30,qty:1}).sale.total:null):p.fin?fromQuote(p):p.opts?Math.min(...p.opts.find(o=>o.k==='qty').items.map(i=>i.p)):null;
+const fromPrice=p=>p.custom==='xbanner'?(window.XBANNER?Math.min(...XBANNER.TYPES.flatMap(t=>t.rows.map(r=>t.base+r[6]))):null):p.custom==='banner'?(window.BANNER?window.BANNER.quote({w:30,h:30,qty:1}).sale.total:null):p.fin?fromQuote(p):p.opts?Math.min(...p.opts.find(o=>o.k==='qty').items.map(i=>i.p)):null;
 const DESIGN_FEE={upload:0,request:30000,fix:10000};
 
 /* ============ 가격 계산 ============ */
@@ -624,7 +631,7 @@ const selText=(p,sel)=>{norm(p,sel);return p.opts.map(o=>o.label+': '+(o.stepper
 /* ============ 상태 ============ */
 let cart=store.get('cart_v2',[]);
 const S={sort:'pick',sub:'전체',onlyBuy:false,q:''};
-const reprice=it=>{const p=byId[it.id];if(p&&p.custom==='banner'&&window.BANNER){if(it.banner){const q=BANNER.quote(it.banner);if(q.ok){it.price=q.sale.total;it.priced={base:q.sale.make,fin:q.sale.options,df:0,ship:0,supply:q.sale.supply,vat:q.sale.vat,total:q.sale.total,test:false}}}else if(it.dsn){const d=BANNER.designQuote(it.dsn);it.price=d.total;it.priced={base:0,fin:0,df:d.supply,ship:0,supply:d.supply,vat:d.vat,total:d.total,test:false}}return it}if(p&&p.fin&&it.F){const q=quote(p,JSON.parse(JSON.stringify(it.sel)),it.design,it.F);it.price=q.total;it.quote=q.needQuote;it.priced={base:q.base.price,fin:q.finSum,df:q.df,ship:q.ship,supply:q.supply,vat:q.vat,total:q.total,test:q.test};it.fin=q.fins.map(x=>Object.assign({},x.data,{price:x.price,status:x.status,checks:x.checks}))}return it};
+const reprice=it=>{const p=byId[it.id];if(p&&p.custom==='xbanner'&&window.XBANNER){if(it.xb){const q=XBANNER.quote(it.xb);if(q.ok){const P=q.price;it.price=P.goods+P.design;it.xbShip=P.ship;const t2=P.goods+P.design,sp=Math.round(t2/1.1);it.priced={base:P.goodsBase,fin:P.goodsOpt,df:P.design,ship:0,supply:sp,vat:t2-sp,total:t2,test:false}}}return it}if(p&&p.custom==='banner'&&window.BANNER){if(it.banner){const q=BANNER.quote(it.banner);if(q.ok){it.price=q.sale.total;it.priced={base:q.sale.make,fin:q.sale.options,df:0,ship:0,supply:q.sale.supply,vat:q.sale.vat,total:q.sale.total,test:false}}}else if(it.dsn){const d=BANNER.designQuote(it.dsn);it.price=d.total;it.priced={base:0,fin:0,df:d.supply,ship:0,supply:d.supply,vat:d.vat,total:d.total,test:false}}return it}if(p&&p.fin&&it.F){const q=quote(p,JSON.parse(JSON.stringify(it.sel)),it.design,it.F);it.price=q.total;it.quote=q.needQuote;it.priced={base:q.base.price,fin:q.finSum,df:q.df,ship:q.ship,supply:q.supply,vat:q.vat,total:q.total,test:q.test};it.fin=q.fins.map(x=>Object.assign({},x.data,{price:x.price,status:x.status,checks:x.checks}))}return it};
 const syncCart=()=>{store.set('cart_v2',cart);[$('#cartCnt'),$('#cartCnt2')].forEach(e=>{e.hidden=!cart.length;e.textContent=cart.length})};
 
 /* ============ 공통 조각 ============ */
@@ -1077,6 +1084,7 @@ let PD=null;
 function viewProduct(id){
  const p=byId[id];if(!p)return view404();
  if(p.custom==='banner')return viewBanner(p);
+ if(p.custom==='xbanner')return viewXB(p);
  const c=catOf(p.cat);
  if(!PD||PD.id!==id)PD={id,sel:JSON.parse(JSON.stringify(p.def||{})),design:'upload',file:null,img:0,err:'',open:{},fin:{order:[],v:{}},finErr:''};
  const views=['대표 이미지','재질·색상','인쇄 예시','확대 보기'];
@@ -1447,16 +1455,145 @@ function bindBanner(p){
  bindFile();bnMB();   // 모바일 하단 바(#mbar)는 #app 안에 있어 app.onclick 하나로 처리
 }
 
+/* ============ X배너 상품 페이지 (#p-bn-x) — 가격은 assets/x-banner-pricing.js 의 XBANNER.quote() 하나로 계산 ============ */
+const XBP=window.XBANNER;
+let XB=null;
+const xbInit=()=>{const n=XBP.normalize({type:'pet',qty:1});return Object.assign(n.sel,{qty:1,ship:'delivery',design:{mode:'upload',type:'editText',count:1,req:'',file:null,refs:[]},err:'',open:{}})};
+const XB_LV=[['size','사이즈'],['finish','마감방법'],['mount','배너 거치대및 마감'],['stand','거치대종류']];
+function xbArt(id){ // Mong 자체 일러스트(배너 종류별)
+ const T={pet:['#1b3a6b','#FD5700'],mesh:['#2a9d8f','#e9f5f2'],fabric:['#d62828','#ffd166'],clear:['#7fb7e6','#ffffff'],mini:['#6a4c93','#ffd166'],'steel-out':['#3d405b','#f2cc8f'],'steel-in':['#5c677d','#ffd6a5']}[id]||['#1b3a6b','#FD5700'];
+ const mesh=id==='mesh'?'<pattern id="mp" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#000" opacity=".18"/></pattern>':'';
+ if(id==='mini')return `<svg viewBox="0 0 400 300" role="img" aria-label="미니배너 일러스트"><rect width="400" height="300" fill="#f1f0ed"/><rect x="60" y="230" width="280" height="14" rx="3" fill="#c9c2b6"/><rect x="170" y="70" width="70" height="140" rx="4" fill="${T[0]}"/><rect x="180" y="88" width="50" height="10" rx="2" fill="${T[1]}"/><rect x="180" y="104" width="38" height="6" rx="2" fill="#fff" opacity=".7"/><circle cx="205" cy="160" r="16" fill="${T[1]}"/><path d="M175 210 L205 228 L235 210" stroke="#555" stroke-width="4" fill="none"/></svg>`;
+ if(id.indexOf('steel')===0)return `<svg viewBox="0 0 400 300" role="img" aria-label="철재배너 일러스트"><rect width="400" height="300" fill="#f1f0ed"/><rect x="150" y="30" width="100" height="220" rx="4" fill="${T[0]}"/><rect x="158" y="38" width="84" height="204" fill="${T[1]}"/><rect x="168" y="60" width="64" height="12" rx="2" fill="${T[0]}"/><rect x="168" y="80" width="44" height="7" rx="2" fill="${T[0]}" opacity=".6"/><circle cx="200" cy="160" r="26" fill="${T[0]}" opacity=".85"/>${id==='steel-out'?'<rect x="130" y="246" width="140" height="26" rx="6" fill="#3d7dd8"/><rect x="138" y="252" width="124" height="6" rx="3" fill="#fff" opacity=".4"/>':'<rect x="140" y="248" width="120" height="10" rx="3" fill="#555"/>'}</svg>`;
+ const outdoor=['mesh'].includes(id);
+ return `<svg viewBox="0 0 400 300" role="img" aria-label="${XBP.typeById(id)?.name||'배너'} 일러스트"><defs>${mesh}</defs><rect width="400" height="300" fill="#f1f0ed"/><line x1="200" y1="40" x2="140" y2="270" stroke="#777" stroke-width="3"/><line x1="200" y1="40" x2="260" y2="270" stroke="#777" stroke-width="3"/><rect x="160" y="30" width="80" height="230" rx="3" fill="${T[0]}" ${id==='clear'?'opacity=".55"':''}/>${mesh?'<rect x="160" y="30" width="80" height="230" fill="url(#mp)"/>':''}<rect x="172" y="52" width="56" height="12" rx="2" fill="${T[1]}"/><rect x="172" y="72" width="40" height="7" rx="2" fill="#fff" opacity=".7"/><circle cx="200" cy="150" r="24" fill="${T[1]}"/><rect x="172" y="200" width="56" height="20" rx="3" fill="#fff" opacity=".85"/>${outdoor?'<rect x="150" y="262" width="100" height="16" rx="5" fill="#3d7dd8"/>':''}</svg>`;
+}
+function xbStandArt(name){
+ const out=/ok|k배너|아이폴/.test(name),pole=/빅폴|아이폴/.test(name),two=/양면/.test(name),mini=/출력물/.test(name);
+ if(mini)return `<svg viewBox="0 0 80 64" aria-hidden="true"><rect x="8" y="52" width="64" height="5" rx="2" fill="#c9c2b6"/><rect x="${/세트/.test(name)?30:28}" y="12" width="22" height="36" rx="2" fill="#1b3a6b"/>${/세트/.test(name)?'<path d="M28 48 L41 56 L54 48" stroke="#555" stroke-width="2" fill="none"/>':''}</svg>`;
+ if(pole)return `<svg viewBox="0 0 80 64" aria-hidden="true"><line x1="${two?30:36}" y1="6" x2="${two?30:36}" y2="54" stroke="#555" stroke-width="3"/>${two?'<line x1="50" y1="6" x2="50" y2="54" stroke="#555" stroke-width="3"/>':''}<rect x="${two?31:37}" y="8" width="${two?18:24}" height="34" fill="#1b3a6b"/><rect x="22" y="54" width="36" height="7" rx="3" fill="${out?'#3d7dd8':'#666'}"/></svg>`;
+ return `<svg viewBox="0 0 80 64" aria-hidden="true"><line x1="40" y1="6" x2="24" y2="56" stroke="#777" stroke-width="2"/><line x1="40" y1="6" x2="56" y2="56" stroke="#777" stroke-width="2"/><rect x="31" y="4" width="18" height="48" fill="#1b3a6b"/>${two?'<rect x="35" y="4" width="18" height="48" fill="#FD5700" opacity=".7"/>':''}${out?'<rect x="20" y="54" width="40" height="8" rx="3" fill="#3d7dd8"/>':/원배너/.test(name)?'<ellipse cx="40" cy="58" rx="20" ry="4" fill="#666"/>':/인배너/.test(name)?'<rect x="22" y="56" width="36" height="5" rx="2" fill="#333"/>':''}</svg>`;
+}
+const xbInput=()=>({type:XB.type,size:XB.size,finish:XB.finish,mount:XB.mount,stand:XB.stand,qty:XB.qty,ship:XB.ship,design:{mode:XB.design.mode,type:XB.design.type,count:XB.design.count}});
+function xbSec(n,title,body,help){return `<div class="og bn-og"><div class="lbl"><span><em class="bn-n">${n}</em>${title}</span>${help?`<button class="help" data-xbhelp="${help}" aria-expanded="${!!XB.open[help]}">이게 뭐예요?</button>`:''}</div>${help&&XB.open[help]?`<div class="hbox">${XB_HELP[help]}</div>`:''}${body}</div>`}
+const XB_HELP={
+ type:'배너 종류는 <b>소재(원단)</b>와 <b>모양</b>에 따라 나뉘어요. 실외에 세우면 바람에 강한 통풍메쉬나 실외 거치대를, 매장 안이면 페트·투명배너를 많이 써요.',
+ size:'<b>(기본형)…+거치대구매</b>는 출력물과 거치대를 함께, <b>…만 구매</b>는 출력물만 받는 사이즈예요. 거치대를 이미 갖고 있다면 출력물만 고르세요.',
+ mount:'<b>실내거치대</b>는 가볍게 세우는 X자형, <b>실외거치대</b>는 물통에 물을 채워 바람에 버티는 형태예요. 양면은 앞뒤에 배너 2장을 걸어요.',
+ qty:'수량만큼 출력물(과 거치대)을 만들어요. 택배비는 상품별 포장 단위(박스)마다 붙어요.',
+ design:'완성 파일이 있으면 <b>파일 업로드</b>, 디자인이 필요하면 <b>맞춤 디자인 의뢰</b>를 고르세요. 디자인 시안은 상품 수량과 관계없이 디자인 수량만큼 만들어요.'
+};
+function xbSum(q){
+ const ln=(l,v,c='')=>`<div class="r ${c}"><span>${l}</span><span>${v}</span></div>`;
+ if(!q.ok||!q.price)return `<div class="sum" id="xbSum" aria-live="polite">${ln('총 금액','<em class="q">옵션 확인 필요</em>','tot')}<div class="qnote">${q.errors.map(e=>e.m).join('<br>')}</div></div>`;
+ const P=q.price,s=q.sel,t=q.type,L=t.steps;
+ const pick=[['배너 종류',t.name],...(t.kindLabel?[['배너종류',t.kindLabel]]:[]),[L.size,s.size],...(s.finish!=='-'?[[L.finish,s.finish]]:[]),...(s.mount!=='-'?[[L.mount,s.mount]]:[]),...(s.stand!=='-'?[[L.stand||'거치대종류',s.stand]]:[]),['주문수량',P.qty.toLocaleString()+'개'],['배송방법',XBP.SHIP.methods[XB.ship]]];
+ return `<div class="sum" id="xbSum" aria-live="polite"><div class="xb-picked">${pick.map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>
+ ${ln(`기본 출력물 제작 금액 <span class="tiny">${won(P.unitBase)} × ${P.qty}</span>`,won(P.goodsBase))}
+ ${ln(`${s.mount!=='-'||t.id.indexOf('steel')===0?'거치대·옵션 추가 금액':'마감 옵션 추가 금액'} <span class="tiny">${won(P.unitOpt)} × ${P.qty}</span>`,P.goodsOpt?'+'+won(P.goodsOpt):'0원')}
+ ${P.freeRing?ln('금속링 마감 <span class="tiny">거치대 세트 무료</span>','0원','sub'):''}
+ ${ln('상품금액',won(P.goods),'b')}
+ ${ln(`디자인 비용${P.designLabel?` <span class="tiny">${esc(P.designLabel)}</span>`:''}`,P.design?'+'+won(P.design):'0원')}
+ ${ln(`배송비 <span class="tiny">${XB.ship==='delivery'?`택배 ${won(P.shipPerBox)} × ${P.boxes}박스`:XB.ship==='quick'?'퀵서비스 착불(별도)':'방문수령'}</span>`,P.ship?'+'+won(P.ship):'0원')}
+ ${ln('총 금액 <span class="tiny">부가세 포함</span>',won(P.total),'tot')}
+ <div class="tiny">공급가액 ${won(P.supply)} · 부가세 ${won(P.vat)} (참고) · 회원등급·쿠폰 할인 미적용 일반 판매가</div></div>`;
+}
+function xbInfo(p){
+ const q=XBP.quote(xbInput()),t=XBP.typeById(XB.type);
+ const top=`<div class="tiny">현수막·배너 · ${p.sub}</div><h1>X배너</h1><p class="muted" style="margin:0 0 12px">배너 종류·사이즈·거치대를 고르면 금액이 바로 계산돼요. 출력물만 주문하거나 거치대와 세트로 주문할 수 있어요.</p>`;
+ const s1=xbSec(1,'배너 종류',`<div class="xb-types" role="radiogroup" aria-label="배너 종류">${XBP.TYPES.map(x=>`<button class="opt xb-type${XB.type===x.id?' on':''}" role="radio" aria-checked="${XB.type===x.id}" data-xbtype="${x.id}"><span class="xb-pl ${x.place}">${{both:'실내·실외',in:'실내',out:'실외'}[x.place]}</span>${x.name}<small>${x.desc}</small></button>`).join('')}</div>`,'type');
+ let n=2;const secs=XB_LV.map(([L])=>{const c=XBP.choices(XB.type,XB,L);if(!c.length)return '';const title=t.steps[L]||'거치대종류';
+  if(L==='stand'||(L==='mount'&&t.id==='mini'))return xbSec(n++,title,`<div class="xb-stands">${c.map(v=>{const info=XBP.STANDS[v];return `<button class="opt xb-stand${XB[L]===v?' on':''}" aria-pressed="${XB[L]===v}" data-xbk="${L}" data-v="${esc(v)}">${L==='stand'?`<span class="xb-sv">${xbStandArt(v)}</span>`:''}<b>${esc(v)}</b>${info?`<small>${info[0]} · ${info[1]}</small>`:''}</button>`}).join('')}</div>`,L==='stand'?'mount':null);
+  if(L==='size')return xbSec(n++,title,`<div class="xb-list">${c.map(v=>`<button class="opt${XB[L]===v?' on':''}" aria-pressed="${XB[L]===v}" data-xbk="${L}" data-v="${esc(v)}">${esc(v)}</button>`).join('')}</div>`,'size');
+  return xbSec(n++,title,`<div class="opts">${c.map(v=>`<button class="opt${XB[L]===v?' on':''}" aria-pressed="${XB[L]===v}" data-xbk="${L}" data-v="${esc(v)}">${esc(v)}</button>`).join('')}</div>`,L==='mount'?'mount':null)}).join('');
+ const shipSec=xbSec(n++,'배송방법',`<div class="opts">${Object.entries(XBP.SHIP.methods).map(([k,v])=>`<button class="opt${XB.ship===k?' on':''}" data-xbship="${k}">${v}<small>${k==='delivery'?'옵션별 박스 단위 배송비':k==='quick'?'착불 · 별도 결제':'배송비 없음'}</small></button>`).join('')}</div>`);
+ const qtySec=xbSec(n++,'주문수량',`<div class="xb-qty"><button class="btn line sm" data-xbq="-1" aria-label="수량 감소">−</button><input class="inp" type="number" inputmode="numeric" min="${XBP.QTY.min}" max="${XBP.QTY.max}" data-xbk="qty" value="${XB.qty}" aria-label="주문수량"><button class="btn line sm" data-xbq="1" aria-label="수량 증가">+</button><span class="tiny">개 · 최소 1개</span></div><div id="xbQtyErr">${q.errors.filter(e=>e.f==='qty').map(e=>`<div class="err" role="alert">${e.m}</div>`).join('')}</div>`,'qty');
+ const D=XB.design,DS=XBP.DESIGN;
+ const dsn=xbSec(n++,'디자인 방법',`<div class="opts xb-dm">
+ <button class="opt" aria-disabled="true" data-xbdm="sample">${DS.sample.name}<small>+${won(DS.sample.price)} · Mong 샘플 준비 중</small></button>
+ <button class="opt${D.mode==='custom'?' on':''}" data-xbdm="custom">${DS.custom.name}<small>디자이너가 제작</small></button>
+ <button class="opt${D.mode==='upload'?' on':''}" data-xbdm="upload">파일 업로드<small>내 디자인 파일로 주문</small></button></div>
+ ${D.mode==='custom'?`<div class="bn-panel"><div class="bn-row"><span>디자인 종류</span><span class="bn-ctl"><span class="opts">${Object.entries(DS.custom.types).map(([k,v])=>`<button class="opt${D.type===k?' on':''}" data-xbdt="${k}">${v[0]} ${won(v[1])}<small>${v[2]}</small></button>`).join('')}</span></span></div>
+ <div class="bn-row"><span>디자인 수량</span><span class="bn-ctl xb-qty"><button class="btn line sm" data-xbdc="-1" aria-label="디자인 수량 감소">−</button><input class="inp" type="number" min="1" data-xbdcount="1" value="${D.count}" aria-label="디자인 수량"><button class="btn line sm" data-xbdc="1" aria-label="디자인 수량 증가">+</button></span></div>
+ <label class="small" style="display:block;margin-top:8px">요청사항<textarea class="inp" rows="3" data-xbreq="1" placeholder="넣을 문구, 원하는 색·분위기 등을 적어 주세요.">${esc(D.req)}</textarea></label>
+ <label class="btn line sm" style="margin-top:8px">사진·로고 첨부 (최대 5개)<input type="file" multiple hidden data-xbrefs="1" accept=".jpg,.jpeg,.png,.ai,.pdf,.psd,.zip"></label> <span class="tiny">${D.refs.map(f=>esc(f.name)).join(', ')||'첨부 없음'}</span>
+ <p class="tiny" style="margin:8px 0 0">수정은 최대 3회 · 오탈자는 꼭 확인해 주세요 · 원본 파일은 제공하지 않아요 · 디자인 기간 평균 1~2일. 복잡한 작업은 <a href="#quote" data-qp="bn-x" style="color:var(--pt)">상담 문의</a>로 남겨 주세요.</p></div>`:''}
+ ${D.mode==='upload'?`<div class="up" id="xbDrop">${D.file?`<div class="file"><b>${esc(D.file.name)}</b><span class="tiny">${(D.file.size/1048576).toFixed(1)}MB</span></div><button class="btn line sm" data-xbfdel="1" style="margin-top:8px">삭제</button>`:`<label style="cursor:pointer;display:block"><b>인쇄 파일 선택</b><div class="tiny">JPG(300dpi 이상) · 출판용 PDF · AI/EPS(CC2017 이하) · PSD(레이어 병합) · ZIP — 파워포인트·한글·워드·엑셀은 인쇄 불가</div><input type="file" hidden data-xbfile="1" accept=".jpg,.jpeg,.pdf,.ai,.eps,.psd,.zip"><span class="btn line sm" style="margin-top:8px">파일 선택</span></label>`}
+ <div class="tiny" style="margin-top:8px">여분 없이 정사이즈로 작업 · 사방 모서리 약 4cm는 타공되니 중요한 글자·로고를 두지 마세요.</div>${XB.err?`<div class="err" role="alert">${XB.err}</div>`:''}</div>`:''}`,'design');
+ return top+s1+secs+shipSec+qtySec+dsn+xbSum(q)+`<div class="acts"><button class="btn line" data-xbact="cart">장바구니 담기</button><button class="btn" data-xbact="buy">바로 주문하기</button><button class="btn line full" data-xbreset="1">옵션 초기화</button></div>`;
+}
+function xbMB(){const mb=$('#mbar');if(!mb)return;const q=XBP.quote(xbInput());mb.innerHTML=`<div class="t"><span class="tiny">${q.ok?`${esc(XBP.typeById(XB.type).name)} · ${XB.qty}개 · VAT 포함`:'옵션을 확인해 주세요'}</span><b>${q.price?won(q.price.total):'—'}</b></div><button class="btn line" data-xbact="cart" style="padding:0 14px">담기</button><button class="btn" data-xbact="buy">주문하기</button>`}
+function xbDesc(){
+ const T=[['type','배너 종류'],['place','실내·실외'],['size','사이즈'],['stand','거치대'],['install','설치 방법'],['finish','마감'],['file','파일 제작'],['make','제작·출고'],['ship','배송'],['check','주문 전 확인']];
+ return `<nav class="ptabs wrap" aria-label="상품 정보">${T.map(([k,l])=>`<a href="#p-bn-x" data-jump="x-${k}">${l}</a>`).join('')}</nav><div class="wrap"><div class="pdesc">
+ <section id="x-type"><h2>배너 종류별 특징</h2><div class="scroll"><table class="stack"><thead><tr><th>종류</th><th>특징</th><th>추천 용도</th></tr></thead><tbody>${XBP.TYPES.map(t=>`<tr><td><b>${t.name}</b></td><td>${t.desc}</td><td>${t.use}</td></tr>`).join('')}</tbody></table></div></section>
+ <section id="x-place"><h2>실내 배너와 실외 배너의 차이</h2><ul><li><b>실내</b>: 바람이 없으니 가벼운 X자 거치대(영·원·인배너거치대)로 충분해요. 페트·투명배너가 깔끔해요.</li><li><b>실외</b>: 물통에 물을 채우는 거치대(ok·k배너, 아이폴)로 바람에 버텨요. 바람이 강하면 구멍이 있는 통풍메쉬를 추천해요.</li><li>실외 거치대는 양면을 고르면 앞뒤에 배너를 걸 수 있어요.</li></ul></section>
+ <section id="x-size"><h2>배너 사이즈 안내</h2><ul><li>기본 X배너는 <b>60 × 180cm</b>예요. 페트배너는 빅폴배너(폭 60~300cm)·아이폴배너(60×180 ~ 150×300cm) 큰 사이즈도 있어요.</li><li>미니배너는 탁상용 15×30cm, 18×42cm, A4(21×30cm)예요.</li><li>철재배너는 40×120cm, 50×150cm, 60×180cm 세 가지예요.</li><li>배너 종류를 바꾸면 그 종류로 만들 수 있는 사이즈만 보여요.</li></ul></section>
+ <section id="x-stand"><h2>거치대 종류별 특징</h2><div class="scroll"><table class="stack"><thead><tr><th>거치대</th><th>구분</th><th>특징</th></tr></thead><tbody>${['영배너거치대','원배너거치대','인배너거치대','ok배너거치대','k배너거치대','빅폴배너거치대100단면','아이폴70단면'].map(k=>`<tr><td><b>${k.replace('100단면','').replace('70단면','')}</b></td><td>${XBP.STANDS[k][0]}</td><td>${XBP.STANDS[k][1].replace(/\(폭.*?\)/,'')}</td></tr>`).join('')}</tbody></table></div></section>
+ <section id="x-install"><h2>거치대 설치 방법</h2><ol><li>받침(다리 또는 물통)을 펼치고, 실외용은 물통에 물이나 모래를 채워요.</li><li>세로 기둥을 끼우고 X자 지지대를 연결해요.</li><li>배너 네 모서리 구멍(금속링)을 지지대 고리에 걸어 팽팽하게 당겨요.</li><li>양면 거치대는 반대쪽에도 같은 방법으로 걸어요.</li></ol></section>
+ <section id="x-finish"><h2>마감 방식 안내</h2><ul><li><b>사방타공(아일렛처리)</b>: 네 모서리에 구멍을 뚫고 금속링을 달아 거치대에 걸 수 있어요.</li><li><b>사방타공+큐방4개</b>: 유리·매끈한 벽에 붙일 수 있는 흡착 고무 4개를 함께 보내요.</li><li><b>정재단</b>: 구멍 없이 사이즈대로 자르기만 해요.</li><li>출력물과 거치대를 함께 주문하면 <b>금속링 마감이 무료</b>로 처리돼요(따로 청구되지 않아요).</li><li>페트·미니배너는 무광·유광 코팅을 고를 수 있어요. 투명배너는 단면(2way)·양면(3way) 인쇄를 골라요.</li></ul></section>
+ <section id="x-file"><h2>인쇄 파일 제작 방법</h2><ul><li>여분 없이 <b>정사이즈</b>로 작업해 주세요.</li><li>일러스트: 글자는 아웃라인, 사진은 포함(embed). 포토샵: 레이어 병합, 300dpi.</li><li>사방 모서리 약 4cm는 타공되어 가려지니 중요한 문구·로고를 두지 마세요.</li><li>접수 파일: 고해상도 JPG(300dpi↑), 출판용 PDF, AI/EPS(CC2017 이하), PSD. 파워포인트·한글·워드·엑셀은 인쇄할 수 없어요.</li></ul></section>
+ <section id="x-make"><h2>제작 및 출고 안내</h2><ul><li>완성 파일이나 디자인 시안이 확정되면 순서대로 제작해요.</li><li>디자인 의뢰는 평균 1~2일이 걸리고, 출고는 디자인 확정일 기준이에요.</li><li>Mong의 상품은 <b>제휴 인쇄 전문 제작사</b>에서 생산되며, 주문 확인·파일 검수·배송 관리는 Mong이 맡아요.</li></ul></section>
+ <section id="x-ship"><h2>배송 안내</h2><ul><li>택배비는 상품 옵션마다 정해진 포장 단위(박스)별로 붙어요. 예) 기본형 실내거치대 세트는 5개 단위, 실외거치대 세트는 2개 단위.</li><li>퀵서비스는 착불로 별도 결제, 방문수령은 배송비가 없어요.</li><li>대형·대량 주문은 배송 방법 변경이나 추가 배송비 안내가 있을 수 있어요.</li></ul></section>
+ <section id="x-check"><h2>주문 전 확인사항</h2><ul><li>실외 거치대는 배너를 양면으로 거치할 수 있어요.</li><li>출력물과 거치대를 함께 주문하면 금속링 마감이 무료예요.</li><li>모니터와 출력물의 색은 다를 수 있고, 원본 해상도가 낮으면 선명하지 않을 수 있어요.</li><li>오탈자로 인한 재출력은 어려우니 꼭 확인해 주세요.</li><li>교환·반품·환불 기준은 Mong 운영 정책 확정 후 안내드려요.</li></ul></section></div></div>`;
+}
+function viewXB(p){
+ if(!XB)XB=xbInit();const t=XBP.typeById(XB.type);
+ return `<div class="wrap"><div class="crumb"><a href="#home">홈</a> › <a href="#c-banner">현수막·배너</a> › X배너</div>
+ <div class="pd"><div class="gal"><div class="main" id="xbArt">${xbArt(XB.type)}</div><div class="bn-spec" id="xbIntro"><b>${t.name}</b><p class="small" style="margin:6px 0">${t.desc}</p><ul><li>${t.use}</li>${['pet','mesh','fabric','clear'].includes(t.id)?'<li>출력물 단독 주문 또는 거치대 세트 주문</li><li>거치대 세트 주문 시 금속링 마감 무료</li>':''}</ul></div><p class="tiny" style="margin-top:10px">이미지는 Mong 시안용 일러스트입니다.</p></div>
+ <div class="pinfo" id="pinfo">${xbInfo(p)}</div></div></div>`+xbDesc()+`<div class="mbar" id="mbar"></div>`;
+}
+function bindXB(p){
+ const app=$('#app'),pin=$('#pinfo');
+ const refresh=()=>{const a=document.activeElement,k=a&&a.dataset&&(a.dataset.xbk||a.dataset.xbdcount&&'dc');pin.innerHTML=xbInfo(p);const t=XBP.typeById(XB.type);$('#xbArt').innerHTML=xbArt(XB.type);$('#xbIntro').innerHTML=`<b>${t.name}</b><p class="small" style="margin:6px 0">${t.desc}</p><ul><li>${t.use}</li>${['pet','mesh','fabric','clear'].includes(t.id)?'<li>출력물 단독 주문 또는 거치대 세트 주문</li><li>거치대 세트 주문 시 금속링 마감 무료</li>':''}</ul>`;xbMB();if(k==='qty')pin.querySelector('[data-xbk="qty"]')?.focus()};
+ const live=()=>{const q=XBP.quote(xbInput());const sb=$('#xbSum');if(sb)sb.outerHTML=xbSum(q);const qe=$('#xbQtyErr');if(qe)qe.innerHTML=q.errors.filter(e=>e.f==='qty').map(e=>`<div class="err" role="alert">${e.m}</div>`).join('');xbMB()};
+ const renorm=()=>{const n=XBP.normalize(Object.assign({},XB));const prev=Object.assign({},XB);Object.assign(XB,{size:n.sel.size,finish:n.sel.finish,mount:n.sel.mount,stand:n.sel.stand});if(n.changed.length)toast('선택한 옵션과 맞지 않는 하위 옵션을 다시 골랐어요');};
+ const onAct=a=>{const i=xbInput(),q=XBP.quote(i);
+  if(!q.ok){toast(q.errors[0].m);return}
+  if(XB.design.mode==='upload'&&!XB.design.file){XB.err='인쇄 파일을 올려 주세요. 디자인이 필요하면 ‘맞춤 디자인 의뢰’를 선택하세요.';refresh();$('#xbDrop')?.scrollIntoView({block:'center',behavior:'smooth'});return}
+  if(XB.design.mode==='custom'&&!XB.design.req.trim()){toast('디자인 요청사항을 적어 주세요');pin.querySelector('[data-xbreq]')?.focus();return}
+  const P=q.price,s=q.sel,t=q.type;
+  const opt=[t.name,t.kindLabel,s.size,s.finish,s.mount,s.stand].filter(x=>x&&x!=='-').join(' / ')+` / ${P.qty}개 / ${XBP.SHIP.methods[XB.ship]}`;
+  const fileLabel=XB.design.mode==='upload'?'파일 업로드 · '+XB.design.file.name:`${P.designLabel}${XB.design.refs.length?' · 첨부 '+XB.design.refs.map(f=>f.name).join(', '):''}`;
+  cart.push({id:p.id,kind:'print',xb:i,xbReq:XB.design.req,file:XB.design.file,refs:XB.design.refs,fileLabel,opt,price:P.goods+P.design,xbShip:P.ship,
+   priced:(()=>{const it=P.goods+P.design,sp=Math.round(it/1.1);return {base:P.goodsBase,fin:P.goodsOpt,df:P.design,ship:0,supply:sp,vat:it-sp,total:it,test:false}})(),at:Date.now()});syncCart();
+  if(a==='buy')location.hash='checkout';else toast('장바구니에 담았어요')};
+ app.onclick=e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+  if(d.xbtype){XB.type=d.xbtype;XB.size=XB.finish=XB.mount=XB.stand=null;renorm();refresh();return}
+  if(d.xbk&&d.v!==undefined){XB[d.xbk]=d.v;const i=XBP.LEVELS.indexOf(d.xbk);XBP.LEVELS.slice(i+1).forEach(L=>{if(!XBP.choices(XB.type,XB,L).includes(XB[L]))XB[L]=null});renorm();refresh();return}
+  if(d.xbhelp){XB.open[d.xbhelp]=!XB.open[d.xbhelp];refresh();return}
+  if(d.xbship){XB.ship=d.xbship;refresh();return}
+  if(d.xbq){XB.qty=Math.max(XBP.QTY.min,Math.min(XBP.QTY.max,(+XB.qty||0)+(+d.xbq)));refresh();return}
+  if(d.xbdm){if(d.xbdm==='sample'){toast('샘플 디자인 신청은 준비 중이에요. 맞춤 디자인 의뢰나 파일 업로드를 이용해 주세요.');return}XB.design.mode=d.xbdm;XB.err='';refresh();return}
+  if(d.xbdt){XB.design.type=d.xbdt;refresh();return}
+  if(d.xbdc){XB.design.count=Math.max(1,(+XB.design.count||1)+(+d.xbdc));refresh();return}
+  if(d.xbfdel){XB.design.file=null;refresh();return}
+  if(d.xbreset){XB=xbInit();refresh();toast('옵션을 초기화했어요');return}
+  if(d.xbact){onAct(d.xbact);return}
+  if(d.jump){e.preventDefault();document.getElementById(d.jump)?.scrollIntoView({behavior:'smooth'});return}
+  if(d.qp){quoteFor='X배너';quoteSpec=XB.design.req||'';return}};
+ app.oninput=e=>{const t=e.target,d=t.dataset;
+  if(d.xbk==='qty'){XB.qty=t.value===''?'':Math.floor(+t.value);live();return}
+  if(d.xbdcount){XB.design.count=Math.max(1,Math.floor(+t.value)||1);live();return}
+  if(d.xbreq){XB.design.req=t.value;return}};
+ app.onchange=e=>{const t=e.target,d=t.dataset;
+  if(d.xbk==='qty'){let v=Math.floor(+t.value);if(!(v>=XBP.QTY.min)){v=XBP.QTY.min;toast('최소 주문수량은 1개예요')}if(v>XBP.QTY.max)v=XBP.QTY.max;XB.qty=v;refresh();return}
+  if(d.xbdcount){refresh();return}
+  if(d.xbfile){const f=t.files[0];if(!f)return;const ext=(f.name.split('.').pop()||'').toLowerCase();if(!['jpg','jpeg','pdf','ai','eps','psd','zip'].includes(ext)){XB.err='JPG·PDF·AI·EPS·PSD·ZIP 파일만 접수해요. 파워포인트·한글·워드·엑셀은 인쇄할 수 없어요.';refresh();return}XB.err='';XB.design.file={name:f.name,size:f.size};refresh();return}
+  if(d.xbrefs){XB.design.refs=[...t.files].slice(0,5).map(f=>({name:f.name,size:f.size}));refresh();return}};
+ xbMB();
+}
+
 /* ============ 장바구니 / 주문 ============ */
 function viewCart(){
  cart.forEach(reprice);const sum=cart.reduce((s,i)=>s+i.price,0),ship=cartShip();
  return `<div class="wrap"><div class="crumb"><a href="#home">홈</a> › 장바구니</div><h1 style="font-size:30px">장바구니</h1>
- ${cart.length?`<div class="two"><div>${cart.map((it,k)=>{const p=byId[it.id];return `<div class="ci"><a class="thumb" href="#p-${p.id}">${art(p.art,p.c[0],p.c[1])}</a><div><b>${p.name}</b><div class="small muted">${esc(it.opt)}</div>${it.fin&&it.fin.length?`<ul class="cfin">${it.fin.map(f=>`<li>${f.name} · ${f.options.filter(o=>!/R값|방식/.test(o.label)).map(o=>o.label+' '+o.value).join(', ')}${f.refFile?' · 참고 파일 '+esc(f.refFile):''} <b>${f.price!=null?won(f.price)+' (VAT 별도)':'견적 확인 필요'}${f.status==='check'?' · 제작 확인 필요':''}</b></li>`).join('')}</ul>`:''}${it.quote?'<span class="st q">견적 확인 후 결제 가능</span>':''}<div class="small" style="margin-top:4px">${it.fileLabel?esc(it.fileLabel):it.design==='upload'?'첨부 파일: '+esc(it.file?.name||''):it.design==='request'?'디자인 의뢰'+(it.file?' · 참고 파일 '+esc(it.file.name):''):'파일 수정 요청'+(it.file?' · '+esc(it.file.name):'')}</div>${it.priced?`<div class="tiny" style="margin-top:4px">${it.banner?'제작':it.kind==='design'?'디자인 제외 인쇄':'인쇄'} ${won(it.priced.base||0)} + 후가공${it.banner?'·부속품':''} ${won(it.priced.fin)}${it.priced.df?' + 디자인 '+won(it.priced.df):''}${it.priced.ship?' + 배송 '+won(it.priced.ship):''} = 공급가 ${won(it.priced.supply)} + 부가세 ${won(it.priced.vat)}${it.priced.test?' · 테스트 가격':''}</div>`:''}<div class="price" style="margin-top:6px">${won(it.price)}</div></div><button class="btn line sm rm" data-rm="${k}">삭제</button></div>`}).join('')}</div>
+ ${cart.length?`<div class="two"><div>${cart.map((it,k)=>{const p=byId[it.id];return `<div class="ci"><a class="thumb" href="#p-${p.id}">${art(p.art,p.c[0],p.c[1])}</a><div><b>${p.name}</b><div class="small muted">${esc(it.opt)}</div>${it.fin&&it.fin.length?`<ul class="cfin">${it.fin.map(f=>`<li>${f.name} · ${f.options.filter(o=>!/R값|방식/.test(o.label)).map(o=>o.label+' '+o.value).join(', ')}${f.refFile?' · 참고 파일 '+esc(f.refFile):''} <b>${f.price!=null?won(f.price)+' (VAT 별도)':'견적 확인 필요'}${f.status==='check'?' · 제작 확인 필요':''}</b></li>`).join('')}</ul>`:''}${it.quote?'<span class="st q">견적 확인 후 결제 가능</span>':''}<div class="small" style="margin-top:4px">${it.fileLabel?esc(it.fileLabel):it.design==='upload'?'첨부 파일: '+esc(it.file?.name||''):it.design==='request'?'디자인 의뢰'+(it.file?' · 참고 파일 '+esc(it.file.name):''):'파일 수정 요청'+(it.file?' · '+esc(it.file.name):'')}</div>${it.priced?`<div class="tiny" style="margin-top:4px">${it.xb?'출력물':it.banner?'제작':it.kind==='design'?'디자인 제외 인쇄':'인쇄'} ${won(it.priced.base||0)} + ${it.xb?'거치대·옵션':'후가공'}${it.banner?'·부속품':''} ${won(it.priced.fin)}${it.priced.df?' + 디자인 '+won(it.priced.df):''}${it.priced.ship?' + 배송 '+won(it.priced.ship):''} = 공급가 ${won(it.priced.supply)} + 부가세 ${won(it.priced.vat)}${it.priced.test?' · 테스트 가격':''}</div>`:''}<div class="price" style="margin-top:6px">${won(it.price)}</div></div><button class="btn line sm rm" data-rm="${k}">삭제</button></div>`}).join('')}</div>
  <aside class="side box">${sumBox(sum,ship)}${cart.some(i=>i.quote)?'<div class="qnote">견적 확인이 필요한 상품이 있어요. 해당 상품은 견적 확정 후 결제할 수 있어요.</div>':''}<a class="btn" style="width:100%;margin-top:14px" href="#checkout">주문하기</a><a class="btn line" style="width:100%;margin-top:8px" href="#home">계속 쇼핑하기</a></aside></div>`
  :`<div class="empty" style="margin:24px 0 60px"><b>장바구니가 비어 있어요</b>필요한 인쇄물을 담아보세요.<div style="margin-top:14px"><a class="btn" href="#best">추천 상품 보기</a></div></div>`}</div>`;
 }
-const cartShip=()=>{const np=cart.filter(i=>!i.priced).reduce((s,i)=>s+i.price,0);return (cart.some(i=>!i.priced)&&np<50000?3000:0)+(cart.some(i=>i.banner)&&window.BANNER?BANNER.SHIP.base:0)};
-const sumBox=(sum,ship)=>`<div class="sum" style="margin:0;background:none;padding:0"><div class="r"><span>상품 금액 <span class="tiny">VAT 포함</span></span><span>${won(sum)}</span></div><div class="r"><span>배송비${cart.some(i=>i.banner)?' <span class="tiny">현수막 CJ대한통운 기본 3,500원 포함</span>':cart.some(i=>i.priced)?' <span class="tiny">명함은 상품 금액에 포함</span>':''}</span><span>${ship?won(ship):'무료'}</span></div><div class="r tot"><span>결제 예정 금액</span><span>${won(sum+ship)}</span></div><div class="tiny">VAT 포함 · <span class="demo">시연용 가격</span></div></div>`;
+const cartShip=()=>{const np=cart.filter(i=>!i.priced).reduce((s,i)=>s+i.price,0);return (cart.some(i=>!i.priced)&&np<50000?3000:0)+(cart.some(i=>i.banner)&&window.BANNER?BANNER.SHIP.base:0)+cart.reduce((a,i)=>a+(i.xbShip||0),0)};
+const sumBox=(sum,ship)=>`<div class="sum" style="margin:0;background:none;padding:0"><div class="r"><span>상품 금액 <span class="tiny">VAT 포함</span></span><span>${won(sum)}</span></div><div class="r"><span>배송비${cart.some(i=>i.xb)?' <span class="tiny">X배너 옵션별 택배비 포함</span>':cart.some(i=>i.banner)?' <span class="tiny">현수막 CJ대한통운 기본 3,500원 포함</span>':cart.some(i=>i.priced)?' <span class="tiny">명함은 상품 금액에 포함</span>':''}</span><span>${ship?won(ship):'무료'}</span></div><div class="r tot"><span>결제 예정 금액</span><span>${won(sum+ship)}</span></div><div class="tiny">VAT 포함 · <span class="demo">시연용 가격</span></div></div>`;
 function viewCheckout(){
  if(!cart.length)return viewCart();
  cart.forEach(reprice);const sum=cart.reduce((s,i)=>s+i.price,0),ship=cartShip();
@@ -1594,7 +1731,7 @@ function render(){
  $('#modal').classList.remove('on');drawer(false);app.onclick=null;app.onchange=null;app.oninput=null;document.body.classList.remove('pdp');
  let html,after=()=>{};
  if(h.startsWith('c-')){const cid=h.slice(2);if(S._cat!==cid){S.sub='전체';S._cat=cid}html=viewList(cid);after=bindList}
- else if(h.startsWith('p-')){const p=byId[h.slice(2)];html=viewProduct(h.slice(2));if(p){document.body.classList.add('pdp');after=()=>p.custom==='banner'?bindBanner(p):bindProduct(p)}}
+ else if(h.startsWith('p-')){const p=byId[h.slice(2)];html=viewProduct(h.slice(2));if(p){document.body.classList.add('pdp');after=()=>p.custom==='banner'?bindBanner(p):p.custom==='xbanner'?bindXB(p):bindProduct(p)}}
  else if(h==='search'){html=viewSearch();after=bindList}
  else if(h==='cart'){html=viewCart();after=()=>{app.onclick=e=>{const t=e.target.closest('[data-rm]');if(t){cart.splice(+t.dataset.rm,1);syncCart();render()}}}}
  else if(h==='checkout'){html=viewCheckout();after=bindCheckout}
