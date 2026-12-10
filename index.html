@@ -220,6 +220,7 @@ details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointe
 .ferr{background:var(--warn-bg);color:var(--warn)}.fchk{background:var(--bg2);color:var(--ink2)}
 .sq-sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.sq-sizes .opt{justify-content:center;text-align:center}
 .rs-shapes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rs-shape{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px}.rs-shape svg{width:34px;height:34px;color:#b9b4aa}.rs-shape.on svg{color:var(--pt)}.rs-unwind{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.rs-uw{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;font-size:12px}.rs-uw svg{width:100%;max-width:70px;height:auto}.rs-uw b{font-weight:600}@media(max-width:560px){.rs-unwind{grid-template-columns:repeat(2,1fr)}}
+.mn-imgs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.mn-img{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px}.mn-img svg{width:80px;height:56px}.mn-img small{font-weight:400}
 .sq-ask{margin-top:12px;background:#f4f4f2;border-radius:12px;padding:12px 14px;font-size:14px}.sq-ask p{margin:4px 0 8px;color:var(--ink2)}.sq-ask-btns{display:flex;gap:8px;flex-wrap:wrap}.sq-ask-q{background:var(--pt);border-color:var(--pt);color:#fff}
 @media (max-width:760px){.sq-sizes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .xb-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.xb-type{text-align:left;align-items:flex-start}.xb-pl{display:inline-block;font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px;margin-bottom:4px;background:var(--bg2);color:var(--ink2)}.xb-pl.out{background:#e6f0fb;color:#1d5fa8}.xb-pl.in{background:#fdeee4;color:#b5440f}
@@ -427,6 +428,7 @@ legend{font-weight:800;padding:0 6px}
 <script src="assets/x-banner-pricing.js"></script>
 <script src="assets/square-sticker-pricing.js"></script>
 <script src="assets/roll-sticker-pricing.js"></script>
+<script src="assets/mini-banner-pricing.js"></script>
 <script>
 {
 /* ============ 유틸 ============ */
@@ -583,8 +585,7 @@ const P=[
  {id:'bn-x',cat:'banner',sub:'X배너',name:'X배너',d:'매장 앞·안에 세우는 배너. 출력물만 또는 거치대 세트로 주문.',art:'xbanner',c:['#2a9d8f','#ffd166'],pick:1,custom:'xbanner',feat:['페트·메쉬·투명·미니·철재','실내·실외 거치대']},
  {id:'bn-rollup',cat:'banner',sub:'롤업배너',name:'롤업배너',d:'전시·행사장에서 펼쳐 세우는 고급 배너.',art:'rollup',c:['#1f56e0','#e9eef0'],feat:['휴대용 가방 포함 여부 확인 필요','전시회·세미나용'],
   opts:[O.size([{l:'850×2000mm',m:1}]),O.paper([{l:'PET 원단',m:1}]),O.qty(Q([[1,95000],[2,180000]],'개'))]},
- {id:'bn-mini',cat:'banner',sub:'미니배너',name:'미니배너',d:'카운터·테이블 위에 세우는 작은 배너.',art:'mini',c:['#e76f51','#fff'],feat:['카운터 안내용','계산대 홍보'],
-  opts:[O.size([{l:'A4 크기',m:1},{l:'A3 크기',m:1.4}]),O.qty(Q([[1,6000],[3,15000],[5,23000]],'개'))]},
+ {id:'bn-mini',cat:'banner',sub:'미니배너',name:'미니배너',d:'카운터·테이블 위에 세우는 탁상용 배너.',art:'mini',c:['#e76f51','#fff'],custom:'minibanner',feat:['15×30·18×42·A4','거치대 세트 가능']},
  {id:'pr-flyer',cat:'promo',sub:'전단지',name:'전단지',d:'오픈·이벤트 홍보의 기본. 소량부터 대량까지.',art:'flyer',c:['#e76f51','#264653'],pick:1,feat:['A4·A5 선택','아트지 기본'],
   opts:[O.size([{l:'A4',s:'210×297mm',m:1},{l:'A5',s:'148×210mm',m:.7}]),O.paper([{l:'아트지 100g',s:'얇고 저렴',m:1},{l:'아트지 150g',s:'도톰하게',m:1.25}]),O.side,O.qty(Q([[500,30000],[1000,42000],[2000,68000],[4000,110000]]))]},
  {id:'pr-poster',cat:'promo',sub:'포스터',name:'포스터',d:'매장 벽·창문에 붙이는 홍보 포스터.',art:'poster',c:['#264653','#e9c46a'],feat:['A3·A2 선택','소량 출력'],
@@ -613,7 +614,7 @@ const P=[
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const catOf=id=>CATS.find(c=>c.id===id);
 P.forEach(p=>{p.on=true});
-const fromPrice=p=>p.custom==='rollsticker'?(window.ROLLSTICKER?ROLLSTICKER.quote({shape:'square',size:'60x60',unwind:'1-down',color:'c4',paper:'art',qty:1000,count:1,dispenser:0}).price.total:null):p.custom==='sqsticker'?(window.SQSTICKER?SQSTICKER.quote({size:'90x55',paper:'uncoated',qty:500,count:1}).price.total:null):p.custom==='xbanner'?(window.XBANNER?Math.min(...XBANNER.TYPES.flatMap(t=>t.rows.map(r=>t.base+r[6]))):null):p.custom==='banner'?(window.BANNER?window.BANNER.quote({w:30,h:30,qty:1}).sale.total:null):p.fin?fromQuote(p):p.opts?Math.min(...p.opts.find(o=>o.k==='qty').items.map(i=>i.p)):null;
+const fromPrice=p=>p.custom==='minibanner'?(window.MINIBANNER?MINIBANNER.quote({size:'15x30',coat:'matte',finish:'eyelet',stand:'only',qty:1,ship:'visit',design:{mode:'upload'}}).price.total:null):p.custom==='rollsticker'?(window.ROLLSTICKER?ROLLSTICKER.quote({shape:'square',size:'60x60',unwind:'1-down',color:'c4',paper:'art',qty:1000,count:1,dispenser:0}).price.total:null):p.custom==='sqsticker'?(window.SQSTICKER?SQSTICKER.quote({size:'90x55',paper:'uncoated',qty:500,count:1}).price.total:null):p.custom==='xbanner'?(window.XBANNER?Math.min(...XBANNER.TYPES.flatMap(t=>t.rows.map(r=>t.base+r[6]))):null):p.custom==='banner'?(window.BANNER?window.BANNER.quote({w:30,h:30,qty:1}).sale.total:null):p.fin?fromQuote(p):p.opts?Math.min(...p.opts.find(o=>o.k==='qty').items.map(i=>i.p)):null;
 const DESIGN_FEE={upload:0,request:30000,fix:10000};
 
 /* ============ 가격 계산 ============ */
@@ -637,9 +638,9 @@ const selText=(p,sel)=>{norm(p,sel);return p.opts.map(o=>o.label+': '+(o.stepper
 /* ============ 상태 ============ */
 let cart=store.get('cart_v2',[]);
 /* 구 '라벨(st-label)' 장바구니 항목은 롤스티커와 옵션·가격 구조가 달라 롤스티커로 넘기지 않고 제외한다. 롤스티커 항목은 rs 옵션 데이터가 있어야 유효 */
-{const n=cart.length;cart=cart.filter(i=>i.id!=='st-label'&&!(i.id==='st-roll'&&!i.rs));if(cart.length!==n){store.set('cart_v2',cart);window.__legacyLabelDropped=n-cart.length}}
+{const n=cart.length;cart=cart.filter(i=>i.id!=='st-label'&&!(i.id==='st-roll'&&!i.rs)&&!(i.id==='bn-mini'&&!i.mn));if(cart.length!==n){store.set('cart_v2',cart);window.__legacyLabelDropped=n-cart.length}}
 const S={sort:'pick',sub:'전체',onlyBuy:false,q:''};
-const reprice=it=>{const p=byId[it.id];if(p&&p.custom==='rollsticker'&&window.ROLLSTICKER){if(it.rs){const q=ROLLSTICKER.quote(it.rs);if(q.ok){const P=q.price;it.price=P.total;it.rsShip=P.ship;it.priced={base:P.print,fin:P.addon,df:0,ship:0,supply:P.supply,vat:P.vat,total:P.total,test:false}}}return it}if(p&&p.custom==='sqsticker'&&window.SQSTICKER){if(it.sq){const q=SQSTICKER.quote(it.sq);if(q.ok){const P=q.price;it.price=P.total;it.sqShip=P.ship;it.priced={base:P.print,fin:P.finishing,df:0,ship:0,supply:P.supply,vat:P.vat,total:P.total,test:false}}}return it}if(p&&p.custom==='xbanner'&&window.XBANNER){if(it.xb){const q=XBANNER.quote(it.xb);if(q.ok){const P=q.price;it.price=P.goods+P.design;it.xbShip=P.ship;const t2=P.goods+P.design,sp=Math.round(t2/1.1);it.priced={base:P.goodsBase,fin:P.goodsOpt,df:P.design,ship:0,supply:sp,vat:t2-sp,total:t2,test:false}}}return it}if(p&&p.custom==='banner'&&window.BANNER){if(it.banner){const q=BANNER.quote(it.banner);if(q.ok){it.price=q.sale.total;it.priced={base:q.sale.make,fin:q.sale.options,df:0,ship:0,supply:q.sale.supply,vat:q.sale.vat,total:q.sale.total,test:false}}}else if(it.dsn){const d=BANNER.designQuote(it.dsn);it.price=d.total;it.priced={base:0,fin:0,df:d.supply,ship:0,supply:d.supply,vat:d.vat,total:d.total,test:false}}return it}if(p&&p.fin&&it.F){const q=quote(p,JSON.parse(JSON.stringify(it.sel)),it.design,it.F);it.price=q.total;it.quote=q.needQuote;it.priced={base:q.base.price,fin:q.finSum,df:q.df,ship:q.ship,supply:q.supply,vat:q.vat,total:q.total,test:q.test};it.fin=q.fins.map(x=>Object.assign({},x.data,{price:x.price,status:x.status,checks:x.checks}))}return it};
+const reprice=it=>{const p=byId[it.id];if(p&&p.custom==='minibanner'&&window.MINIBANNER){if(it.mn){const q=MINIBANNER.quote(it.mn);if(q.ok){const P=q.price,t=P.goods+P.design,sp=Math.round(t/1.1);it.price=t;it.mnShip=P.ship;it.priced={base:P.basicPrint,fin:P.coat+P.stand+P.finish+P.policy,df:P.design,ship:0,supply:sp,vat:t-sp,total:t,test:false}}}return it}if(p&&p.custom==='rollsticker'&&window.ROLLSTICKER){if(it.rs){const q=ROLLSTICKER.quote(it.rs);if(q.ok){const P=q.price;it.price=P.total;it.rsShip=P.ship;it.priced={base:P.print,fin:P.addon,df:0,ship:0,supply:P.supply,vat:P.vat,total:P.total,test:false}}}return it}if(p&&p.custom==='sqsticker'&&window.SQSTICKER){if(it.sq){const q=SQSTICKER.quote(it.sq);if(q.ok){const P=q.price;it.price=P.total;it.sqShip=P.ship;it.priced={base:P.print,fin:P.finishing,df:0,ship:0,supply:P.supply,vat:P.vat,total:P.total,test:false}}}return it}if(p&&p.custom==='xbanner'&&window.XBANNER){if(it.xb){const q=XBANNER.quote(it.xb);if(q.ok){const P=q.price;it.price=P.goods+P.design;it.xbShip=P.ship;const t2=P.goods+P.design,sp=Math.round(t2/1.1);it.priced={base:P.goodsBase,fin:P.goodsOpt,df:P.design,ship:0,supply:sp,vat:t2-sp,total:t2,test:false}}}return it}if(p&&p.custom==='banner'&&window.BANNER){if(it.banner){const q=BANNER.quote(it.banner);if(q.ok){it.price=q.sale.total;it.priced={base:q.sale.make,fin:q.sale.options,df:0,ship:0,supply:q.sale.supply,vat:q.sale.vat,total:q.sale.total,test:false}}}else if(it.dsn){const d=BANNER.designQuote(it.dsn);it.price=d.total;it.priced={base:0,fin:0,df:d.supply,ship:0,supply:d.supply,vat:d.vat,total:d.total,test:false}}return it}if(p&&p.fin&&it.F){const q=quote(p,JSON.parse(JSON.stringify(it.sel)),it.design,it.F);it.price=q.total;it.quote=q.needQuote;it.priced={base:q.base.price,fin:q.finSum,df:q.df,ship:q.ship,supply:q.supply,vat:q.vat,total:q.total,test:q.test};it.fin=q.fins.map(x=>Object.assign({},x.data,{price:x.price,status:x.status,checks:x.checks}))}return it};
 const syncCart=()=>{store.set('cart_v2',cart);[$('#cartCnt'),$('#cartCnt2')].forEach(e=>{e.hidden=!cart.length;e.textContent=cart.length})};
 
 /* ============ 공통 조각 ============ */
@@ -1095,6 +1096,7 @@ function viewProduct(id){
  if(p.custom==='xbanner')return viewXB(p);
  if(p.custom==='sqsticker')return viewSQ(p);
  if(p.custom==='rollsticker')return viewRS(p);
+ if(p.custom==='minibanner')return viewMN(p);
  const c=catOf(p.cat);
  if(!PD||PD.id!==id)PD={id,sel:JSON.parse(JSON.stringify(p.def||{})),design:'upload',file:null,img:0,err:'',open:{},fin:{order:[],v:{}},finErr:''};
  const views=['대표 이미지','재질·색상','인쇄 예시','확대 보기'];
@@ -1790,16 +1792,150 @@ function bindRS(p){
  rsMB();
 }
 
+/* ============ 미니배너 상품 페이지 (#p-bn-mini) — 가격은 assets/mini-banner-pricing.js 의 MINIBANNER.quote() 하나로 계산 ============ */
+const MNP=window.MINIBANNER;
+let MN=null;
+const mnInit=()=>({size:'15x30',coat:'matte',finish:'eyelet',stand:'only',qty:1,ship:'delivery',design:{mode:'upload',type:'editText',count:1,req:'',file:null,refs:[]},err:'',open:{}});
+const mnInput=()=>({size:MN.size,coat:MN.coat,finish:MN.finish,stand:MN.stand,qty:MN.qty,ship:MN.ship,design:{mode:MN.design.mode,type:MN.design.type,count:MN.design.count}});
+function mnArt(){const s=MNP.SIZES[MN.size],k=110/42,w=s.w*k*1.2,h=s.h*k*1.2,x=200-w/2,y=228-h,set=MN.stand==='set',gl=MN.coat==='gloss',eye=MN.finish==='eyelet';
+ return `<svg viewBox="0 0 400 300" role="img" aria-label="미니배너 일러스트: ${s.label}, ${set?'탁상 거치대 포함':'출력물만'}"><rect width="400" height="300" fill="#f1f0ed"/><rect x="40" y="236" width="320" height="16" rx="3" fill="#c9b79c"/><rect x="40" y="250" width="320" height="6" fill="#b09c80"/>
+ <rect x="276" y="196" width="40" height="40" rx="6" fill="#fff" stroke="#ddd"/><path d="M284 206h24v6c0 10-24 10-24 0z" fill="#6f4e37"/><rect x="306" y="206" width="8" height="10" rx="4" fill="none" stroke="#ddd" stroke-width="3"/>
+ ${set?`<line x1="${x+4}" y1="${y+4}" x2="${x+w-4}" y2="232" stroke="${MN.size==='18x42'?'#bfe3f2':'#b8bcc2'}" stroke-width="3"/><line x1="${x+w-4}" y1="${y+4}" x2="${x+4}" y2="232" stroke="${MN.size==='18x42'?'#bfe3f2':'#b8bcc2'}" stroke-width="3"/><path d="M200 ${y+h*.55} l-38 ${h*.45+8} M200 ${y+h*.55} l38 ${h*.45+8}" stroke="#9aa0a6" stroke-width="2"/>`:''}
+ <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#FD5700"/>${gl?`<path d="M${x} ${y} l${w*.5} 0 l${-w*.5} ${h*.35}z" fill="#fff" opacity=".25"/>`:''}
+ <rect x="${x+w*.15}" y="${y+h*.12}" width="${w*.7}" height="${h*.08}" rx="2" fill="#fff"/><rect x="${x+w*.15}" y="${y+h*.25}" width="${w*.5}" height="${h*.04}" rx="2" fill="#fff" opacity=".7"/><circle cx="200" cy="${y+h*.55}" r="${w*.22}" fill="#ffd166"/><rect x="${x+w*.15}" y="${y+h*.8}" width="${w*.7}" height="${h*.08}" rx="2" fill="#1b3a6b"/>
+ ${eye?[[x+5,y+5],[x+w-5,y+5],[x+5,y+h-5],[x+w-5,y+h-5]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2.6" fill="#fff" stroke="#888"/>`).join(''):''}
+ <text x="200" y="285" text-anchor="middle" font-size="12" fill="#666">${s.label} · 커피잔과 비교한 크기 예시</text></svg>`}
+function mnIcon(kind,k){
+ if(kind==='coat')return k==='gloss'?`<svg viewBox="0 0 80 56" aria-hidden="true"><rect x="10" y="6" width="60" height="44" rx="3" fill="#3d7dd8"/><path d="M10 6h34L10 36z" fill="#fff" opacity=".45"/><path d="M52 6h8L30 50h-8z" fill="#fff" opacity=".3"/></svg>`:`<svg viewBox="0 0 80 56" aria-hidden="true"><rect x="10" y="6" width="60" height="44" rx="3" fill="#5b7fa8"/><rect x="10" y="6" width="60" height="44" rx="3" fill="#000" opacity=".06"/></svg>`;
+ if(kind==='finish')return k==='eyelet'?`<svg viewBox="0 0 80 56" aria-hidden="true"><rect x="22" y="4" width="36" height="48" rx="2" fill="#fff" stroke="#bbb"/>${[[27,9],[53,9],[27,47],[53,47]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="3" fill="#f1f0ed" stroke="#777" stroke-width="1.5"/>`).join('')}</svg>`:`<svg viewBox="0 0 80 56" aria-hidden="true"><rect x="22" y="4" width="36" height="48" rx="2" fill="#fff" stroke="#bbb"/><path d="M16 4h6M58 4h6M16 52h6M58 52h6" stroke="#FD5700" stroke-width="1.5"/></svg>`;
+ return k==='set'?`<svg viewBox="0 0 80 56" aria-hidden="true"><rect x="8" y="48" width="64" height="4" rx="2" fill="#c9b79c"/><line x1="29" y1="8" x2="51" y2="46" stroke="#9aa0a6" stroke-width="2"/><line x1="51" y1="8" x2="29" y2="46" stroke="#9aa0a6" stroke-width="2"/><rect x="30" y="8" width="20" height="34" rx="1" fill="#FD5700"/></svg>`:`<svg viewBox="0 0 80 56" aria-hidden="true"><rect x="30" y="8" width="20" height="34" rx="1" fill="#FD5700" transform="rotate(-8 40 25)"/><rect x="8" y="48" width="64" height="4" rx="2" fill="#e5e3de"/></svg>`}
+function mnSec(n,title,body,help){return `<div class="og bn-og"><div class="lbl"><span><em class="bn-n">${n}</em>${title}</span>${help?`<button class="help" data-mnhelp="${help}" aria-expanded="${!!MN.open[help]}">이게 뭐예요?</button>`:''}</div>${help&&MN.open[help]?`<div class="hbox">${MN_HELP[help]}</div>`:''}${body}</div>`}
+const MN_HELP={
+ size:'모두 탁상용 크기예요. <b>15×30cm</b>는 계산대 옆 작은 안내, <b>18×42cm</b>는 눈에 잘 띄는 메뉴·이벤트, <b>A4(21×29.7cm)</b>는 정보가 많은 안내에 알맞아요.',
+ coat:'출력물 위에 얇은 필름을 입혀 보호해요. <b>무광</b>은 반사가 적어 차분하고, <b>유광</b>은 반짝여 색이 선명해 보여요.',
+ finish:'<b>사방타공</b>은 네 모서리에 구멍을 뚫어 거치대에 걸 수 있게 해요. <b>정재단</b>은 구멍 없이 자르기만 하며, 이 경우 출력물만 주문할 수 있어요.',
+ stand:'거치대가 없다면 <b>출력물+거치대세트</b>를 고르세요. 세트는 금속링 마감이 무료예요. 이미 거치대가 있다면 <b>출력물만</b> 고르면 돼요.',
+ qty:'수량만큼 출력물(세트면 거치대 포함)을 만들어요. 수량 할인은 없고, 택배비는 100개 단위 박스마다 4,500원이 붙어요.',
+ design:'완성 파일이 있으면 <b>파일 업로드</b>, 디자인이 필요하면 <b>맞춤 디자인 의뢰</b>를 고르세요. 디자인 시안은 상품 수량과 관계없이 디자인 수량만큼 만들어요.'
+};
+function mnSum(q){
+ const ln=(l,v,c='')=>`<div class="r ${c}"><span>${l}</span><span>${v}</span></div>`;
+ if(!q.ok||!q.price)return `<div class="sum" id="mnSum" aria-live="polite">${ln('최종 결제 예정 금액','<em class="q">옵션 확인 필요</em>','tot')}<div class="qnote">${q.errors.map(e=>e.m).join('<br>')}</div></div>`;
+ const P=q.price,S=q.spec,pl=v=>v?'+'+won(v):'0원';
+ const pick=[['상품명','미니배너'],['배너 종류','미니배너 (탁상용)'],['소재','미니배너 전용 출력물 (원단명 확인 후 안내)'],['사이즈',S.sizeLabel],['코팅방법',S.coat],['마감',S.finish],['거치대',S.stand],['주문수량',P.qty.toLocaleString()+'개'],['배송방법',MNP.SHIP.methods[MN.ship]]];
+ return `<div class="sum" id="mnSum" aria-live="polite"><div class="xb-picked">${pick.map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>
+ ${ln(`기본 출력물 제작 금액 <span class="tiny">${won(P.basicPrint/P.qty)} × ${P.qty}</span>`,won(P.basicPrint))}
+ ${ln(`코팅 추가 금액 <span class="tiny">${MN.coat==='gloss'?'유광':'무광 기본'}</span>`,pl(P.coat))}
+ ${ln('거치대 추가 금액',pl(P.stand))}
+ ${ln(`마감 추가 금액${P.freeRing?' <span class="tiny">세트 금속링 무료</span>':''}`,pl(P.finish))}
+ ${P.policy?ln('판매가 조정',(P.policy>0?'+':'')+won(P.policy)):''}
+ ${ln('상품금액',won(P.goods),'b')}
+ ${ln(`디자인 신청 비용${P.designLabel?` <span class="tiny">${esc(P.designLabel)}</span>`:''}`,pl(P.design))}
+ ${ln(`배송비 <span class="tiny">${MN.ship==='delivery'?`택배 ${won(P.shipPerBox)} × ${P.boxes}박스`:MN.ship==='quick'?'퀵서비스 착불(별도)':'방문수령'}</span>`,pl(P.ship))}
+ ${ln('공급가액',won(P.supply))}${ln('부가세 (10%)',won(P.vat))}
+ ${ln('최종 결제 예정 금액 <span class="tiny">부가세 포함</span>',won(P.total),'tot')}
+ <div class="tiny">표시 가격은 모두 부가세 포함가예요(공급가액·부가세는 총액을 나눠 표시). 회원등급·쿠폰 할인 미적용 일반 판매가.</div></div>`;
+}
+function mnInfo(p){
+ const q=MNP.quote(mnInput()),D=MN.design,DS=MNP.DESIGN;
+ const top=`<div class="tiny">현수막·배너 · 미니배너</div><h1>미니배너</h1><p style="margin:0 0 4px;font-weight:700">작은 공간에서도 효과적으로 전달하는 홍보 메시지, 미니배너</p><p class="muted" style="margin:0 0 12px">매장 카운터, 안내데스크, 테이블 등 다양한 공간에서 활용할 수 있는 탁상용 배너입니다. 메뉴 안내, 이벤트 홍보, 상품 소개 등 고객에게 전달하고 싶은 정보를 효과적으로 표현할 수 있습니다.</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"><span class="st">1개부터</span><span class="st">무광·유광 코팅</span><span class="st">거치대 세트 가능</span></div>`;
+ const s1=mnSec(1,'배너 종류',`<div class="xb-types"><button class="opt xb-type on" aria-pressed="true"><span class="xb-pl in">실내</span>미니배너<small>조립이 필요 없는 일체형 탁상용 배너예요. 카운터·안내데스크·테이블 위에 세워요.</small></button></div><p class="tiny" style="margin:6px 0 0">큰 배너(페트·메쉬·투명·철재 등)는 <a href="#p-bn-x" style="color:var(--pt)">X배너 페이지</a>에서 주문할 수 있어요.</p>`);
+ const s2=mnSec(2,'사이즈',`<div class="xb-list">${MNP.choices({},'size').map(k=>`<button class="opt${MN.size===k?' on':''}" aria-pressed="${MN.size===k}" data-mnk="size" data-v="${k}">${MNP.SIZES[k].label}</button>`).join('')}</div>`,'size');
+ const img=(kind,c,key)=>`<div class="mn-imgs">${c.map(k=>{const o=(kind==='coat'?MNP.COATS:kind==='finish'?MNP.FINISHES:MNP.STANDS)[k];return `<button class="opt mn-img${MN[key]===k?' on':''}" aria-pressed="${MN[key]===k}" data-mnk="${key}" data-v="${k}">${mnIcon(kind,k)}<b>${o.name}</b><small>${o.desc}</small></button>`}).join('')}</div>`;
+ const s3=mnSec(3,'코팅방법',img('coat',MNP.choices(MN,'coat'),'coat'),'coat');
+ const s4=mnSec(4,'배너 거치대 및 마감',img('finish',MNP.choices(MN,'finish'),'finish'),'finish');
+ const sc=MNP.choices(MN,'stand');
+ const s5=mnSec(5,'거치대 종류',img('stand',sc,'stand')+(MN.finish==='cut'?'<p class="tiny" style="margin:6px 0 0">정재단은 거치대에 걸 수 없어 <b>출력물만</b> 주문할 수 있어요.</p>':'')+(MN.stand==='set'?`<div class="bn-panel"><b class="small">함께 보내는 거치대</b><p class="tiny" style="margin:4px 0 0">${MNP.SIZES[MN.size].stand||'A4용 탁상 거치대(형태는 제작처 기준)'} · 금속링 마감 무료 · 조립 없이 펼쳐서 세워요. 거치대 세부 옵션(색상 등)은 따로 고를 수 없어요.</p></div>`:''),'stand');
+ const s6=mnSec(6,'주문수량',`<div class="xb-qty"><button class="btn line sm" data-mnq="-1" aria-label="수량 감소">−</button><input class="inp" type="number" inputmode="numeric" min="1" max="${MNP.QTY.max}" step="1" data-mnk="qty" value="${MN.qty}" aria-label="주문수량"><button class="btn line sm" data-mnq="1" aria-label="수량 증가">+</button><span class="tiny">개 · 최소 1개</span></div><div id="mnQtyErr">${q.errors.filter(e=>e.f==='qty').map(e=>`<div class="err" role="alert">${e.m}</div>`).join('')}</div>
+ <div class="bn-row" style="margin-top:8px"><span>배송방법</span><span class="bn-ctl"><span class="opts">${Object.entries(MNP.SHIP.methods).map(([k,v])=>`<button class="opt${MN.ship===k?' on':''}" data-mnship="${k}">${v}<small>${k==='delivery'?'4,500원 / 100개 단위':k==='quick'?'착불 · 별도 결제':'배송비 없음'}</small></button>`).join('')}</span></span></div>`,'qty');
+ const s7=`<div class="og bn-og"><div class="lbl"><span><em class="bn-n">7</em>최종 견적</span></div>${mnSum(q)}</div>`;
+ const s8=mnSec(8,'다음 단계 · 디자인 신청 및 파일 접수',`<div class="opts xb-dm">
+ <button class="opt" aria-disabled="true" data-mndm="sample">${DS.sample.name}<small>+${won(DS.sample.price)} · Mong 샘플 준비 중</small></button>
+ <button class="opt${D.mode==='custom'?' on':''}" data-mndm="custom">${DS.custom.name}<small>디자이너가 제작</small></button>
+ <button class="opt${D.mode==='upload'?' on':''}" data-mndm="upload">파일 업로드<small>내 디자인 파일로 주문</small></button></div>
+ ${D.mode==='custom'?`<div class="bn-panel"><div class="bn-row"><span>디자인 종류</span><span class="bn-ctl"><span class="opts">${Object.entries(DS.custom.types).map(([k,v])=>`<button class="opt${D.type===k?' on':''}" data-mndt="${k}">${v[0]} ${won(v[1])}<small>${v[2]}</small></button>`).join('')}</span></span></div>
+ <div class="bn-row"><span>디자인 수량</span><span class="bn-ctl xb-qty"><button class="btn line sm" data-mndc="-1" aria-label="디자인 수량 감소">−</button><input class="inp" type="number" min="1" step="1" data-mndcount="1" value="${D.count}" aria-label="디자인 수량"><button class="btn line sm" data-mndc="1" aria-label="디자인 수량 증가">+</button></span></div>
+ <label class="small" style="display:block;margin-top:8px">요청사항<textarea class="inp" rows="3" data-mnreq="1" placeholder="넣을 문구, 원하는 색·분위기, 연락 가능한 번호를 적어 주세요.">${esc(D.req)}</textarea></label>
+ <label class="btn line sm" style="margin-top:8px">사진·로고 첨부 (최대 5개)<input type="file" multiple hidden data-mnrefs="1" accept=".jpg,.jpeg,.png,.ai,.pdf,.psd,.zip"></label> <span class="tiny">${D.refs.map(f=>esc(f.name)).join(', ')||'첨부 없음'}</span>
+ <p class="tiny" style="margin:8px 0 0">${DS.custom.note} 복잡한 작업은 <a href="#quote" data-mnqp="1" style="color:var(--pt)">상담 문의</a>로 남겨 주세요.</p></div>`:''}
+ ${D.mode==='upload'?`<div class="up" id="mnDrop">${D.file?`<div class="file"><b>${esc(D.file.name)}</b><span class="tiny">${(D.file.size/1048576).toFixed(1)}MB</span></div><button class="btn line sm" data-mnfdel="1" style="margin-top:8px">삭제</button>`:`<label style="cursor:pointer;display:block"><b>인쇄 파일 선택</b><div class="tiny">JPG(300dpi 이상) · 출판용 PDF · AI/EPS(CC2017 이하) · PSD(레이어 병합) · ZIP — 파워포인트·한글·워드·엑셀은 인쇄 불가</div><input type="file" hidden data-mnfile="1" accept=".jpg,.jpeg,.pdf,.ai,.eps,.psd,.zip"><span class="btn line sm" style="margin-top:8px">파일 선택</span></label>`}
+ <div class="tiny" style="margin-top:8px">작업 크기 ${MNP.SIZES[MN.size].w} × ${MNP.SIZES[MN.size].h}cm 정사이즈(여분 없이)${MN.finish==='eyelet'?' · 네 모서리 타공 자리에는 중요한 글자·로고를 두지 마세요':''}. 시안 단계: 파일은 이 브라우저에서만 확인되며 서버에 저장되지 않아요.</div>${MN.err?`<div class="err" role="alert">${MN.err}</div>`:''}</div>`:''}`,'design');
+ return top+s1+s2+s3+s4+s5+s6+s7+s8+`<div class="acts"><button class="btn line" data-mnact="cart">장바구니 담기</button><button class="btn" data-mnact="buy">바로 주문하기</button><button class="btn line full" data-mnreset="1">옵션 초기화</button></div>`;
+}
+function mnMB(){const mb=$('#mbar');if(!mb)return;const q=MNP.quote(mnInput());mb.innerHTML=`<div class="t"><span class="tiny">${q.price?`${MNP.SIZES[MN.size].name} · ${MN.qty}개 · VAT 포함`:'옵션을 확인해 주세요'}</span><b>${q.ok?won(q.price.total):'—'}</b></div><button class="btn line" data-mnact="cart" style="padding:0 14px">담기</button><button class="btn" data-mnact="buy">주문하기</button>`}
+function mnDesc(){
+ const T=[['feat','특징'],['use','활용 사례'],['mat','소재'],['size','사이즈 비교'],['coat','코팅 비교'],['finish','타공·정재단'],['stand','거치대'],['install','설치 방법'],['file','파일 제작'],['make','제작·출고'],['ship','배송'],['check','주문 전 확인']];
+ const rows=Object.entries(MNP.SIZES).map(([k,s])=>{const r=c=>MNP.BASE+MNP.findRow({size:k,coat:c,finish:'eyelet',stand:'only'})[4],st=c=>MNP.BASE+MNP.findRow({size:k,coat:c,finish:'eyelet',stand:'set'})[4];return `<tr><td><b>${s.label}</b></td><td>${won(r('matte'))} / ${won(r('gloss'))}</td><td>${won(st('matte'))} / ${won(st('gloss'))}</td><td>${s.stand||'형태 확인 필요'}</td></tr>`}).join('');
+ return `<nav class="ptabs wrap" aria-label="상품 정보">${T.map(([k,l])=>`<a href="#p-bn-mini" data-jump="m-${k}">${l}</a>`).join('')}</nav><div class="wrap"><div class="pdesc">
+ <section id="m-feat"><h2>미니배너 특징</h2><ul><li>조립이 필요 없는 일체형 초경량 탁상용 배너예요. 펼쳐서 바로 세워요.</li><li>테이블·카운터·선반 위 어디든 놓을 수 있어 고객 눈높이에서 정보를 전해요.</li><li>1개부터 주문할 수 있고, 출력물만 또는 거치대 세트로 고를 수 있어요.</li></ul></section>
+ <section id="m-use"><h2>주요 활용 사례</h2><ul><li>음식점·카페 테이블 위 메뉴·추천 메뉴 안내</li><li>매장 카운터 이벤트·결제 수단 안내</li><li>병원·기업 안내데스크 접수·대기 안내</li><li>제품 진열대 옆 상품 홍보</li><li>이벤트·행사장 안내</li><li>메뉴판·가격 안내</li></ul></section>
+ <section id="m-mat"><h2>소재 안내</h2><p>미니배너는 한 가지 출력 원단으로 만들고, 무광 또는 유광 코팅을 입혀 마감해요. 제작처 상세에 원단 이름이 따로 표기되어 있지 않아 Mong에서도 원단명은 확인 후 안내드려요.</p></section>
+ <section id="m-size"><h2>사이즈별 비교</h2><div class="scroll"><table class="stack"><thead><tr><th>사이즈</th><th>출력물만 1개 (무광 / 유광)</th><th>거치대 세트 1개 (무광 / 유광)</th><th>거치대</th></tr></thead><tbody>${rows}</tbody></table></div><p class="tiny">부가세 포함 1개 가격 · 택배비 별도</p></section>
+ <section id="m-coat"><h2>무광 코팅과 유광 코팅</h2><div class="scroll"><table class="stack"><thead><tr><th>코팅</th><th>특징</th><th>추천</th></tr></thead><tbody><tr><td><b>무광</b></td><td>${MNP.COATS.matte.desc}</td><td>조명이 밝은 카운터, 글자가 많은 안내</td></tr><tr><td><b>유광</b></td><td>${MNP.COATS.gloss.desc}</td><td>음식·상품 사진이 중심인 홍보</td></tr></tbody></table></div></section>
+ <section id="m-finish"><h2>사방타공과 정재단</h2><ul><li><b>사방타공</b>: ${MNP.FINISHES.eyelet.desc}</li><li><b>정재단</b>: ${MNP.FINISHES.cut.desc} 정재단은 출력물만 주문할 수 있어요.</li><li>출력물과 거치대를 함께 주문하면 금속링 마감이 무료예요(따로 청구되지 않아요).</li></ul></section>
+ <section id="m-stand"><h2>거치대 종류</h2><ul><li><b>15 × 30cm</b>: 크롬(은색) 일체형 탁상 거치대</li><li><b>18 × 42cm</b>: 투명 일체형 탁상 거치대 — 깔끔하고 광고물이 더 돋보여요.</li><li><b>A4</b>: 탁상 거치대(형태는 주문 확인 시 안내)</li><li>X배너용 대형 거치대는 미니배너에 쓸 수 없어요.</li></ul></section>
+ <section id="m-install"><h2>거치대 설치 방법</h2><ol><li>접힌 거치대 다리를 X자로 펼쳐요.</li><li>배너 네 모서리 구멍을 거치대 끝 고리에 차례로 걸어요.</li><li>뒤쪽 받침 다리를 벌려 테이블 위에 세워요.</li></ol></section>
+ <section id="m-file"><h2>인쇄 파일 제작 · 접수 유의사항</h2><ul><li>여분 없이 <b>정사이즈</b>(15×30, 18×42, 21×29.7cm)로 작업해 주세요.</li><li>일러스트: 글자는 아웃라인, 사진은 포함(embed). 포토샵: 레이어 병합, 300dpi.</li><li>사방타공을 고르면 네 모서리에 구멍이 생기니 중요한 문구·로고를 모서리에 두지 마세요.</li><li>접수 파일: 고해상도 JPG(300dpi↑), 출판용 PDF, AI/EPS(CC2017 이하), PSD. 파워포인트·한글·워드·엑셀은 인쇄할 수 없어요.</li></ul></section>
+ <section id="m-make"><h2>제작 및 출고 안내</h2><ul><li>완성 파일이나 디자인 시안이 확정되면 순서대로 제작해요.</li><li>디자인 의뢰는 평균 1~2일이 걸리고, 출고는 디자인 확정일 기준이에요.</li><li>Mong의 상품은 <b>제휴 인쇄 전문 제작사</b>에서 생산되며, 주문 확인·파일 검수·배송 관리는 Mong이 맡아요.</li></ul></section>
+ <section id="m-ship"><h2>배송 안내</h2><ul><li>택배비는 100개 단위 박스마다 4,500원이에요(1~99개 4,500원, 100~199개 9,000원).</li><li>퀵서비스는 착불로 별도 결제, 방문수령은 배송비가 없어요.</li><li>제주·도서산간 추가 요금은 별도로 안내드려요.</li></ul></section>
+ <section id="m-check"><h2>주문 전 확인사항</h2><ul><li>모니터와 출력물의 색은 다를 수 있고, 원본 해상도가 낮으면 선명하지 않을 수 있어요.</li><li>오탈자로 인한 재출력은 어려우니 꼭 확인해 주세요.</li><li>교환·반품·환불 기준은 Mong 운영 정책 확정 후 안내드려요.</li></ul></section></div></div>`;
+}
+function viewMN(p){if(!MN)MN=mnInit();
+ return `<div class="wrap"><div class="crumb"><a href="#home">홈</a> › <a href="#c-banner">현수막·배너</a> › 미니배너</div>
+ <div class="pd"><div class="gal"><div class="main" id="mnArt">${mnArt()}</div><div class="bn-spec"><b>한눈에 보기</b><ul><li>탁상용 일체형 미니배너</li><li>사이즈: 15×30cm · 18×42cm · A4</li><li>코팅: 무광 · 유광</li><li>마감: 사방타공 · 정재단</li><li>출력물만 또는 거치대 세트(금속링 무료)</li></ul></div><p class="tiny" style="margin-top:10px">이미지는 Mong 시안용 일러스트입니다.</p></div>
+ <div class="pinfo" id="pinfo">${mnInfo(p)}</div></div></div>`+mnDesc()+`<div class="mbar" id="mbar"></div>`}
+function bindMN(p){
+ const app=$('#app'),pin=$('#pinfo');
+ const refresh=()=>{const a=document.activeElement,k=a&&a.dataset&&(a.dataset.mnk==='qty'?'qty':a.dataset.mndcount?'dc':'');pin.innerHTML=mnInfo(p);$('#mnArt').innerHTML=mnArt();mnMB();if(k==='qty')pin.querySelector('[data-mnk="qty"]')?.focus();if(k==='dc')pin.querySelector('[data-mndcount]')?.focus()};
+ const live=()=>{const q=MNP.quote(mnInput());const sb=$('#mnSum');if(sb)sb.outerHTML=mnSum(q);const qe=$('#mnQtyErr');if(qe)qe.innerHTML=q.errors.filter(e=>e.f==='qty').map(e=>`<div class="err" role="alert">${e.m}</div>`).join('');mnMB()};
+ const renorm=()=>{const n=MNP.normalize(MN);Object.assign(MN,n.sel);if(n.changed.length)toast(n.changed.includes('stand')?'정재단은 출력물만 주문할 수 있어 거치대 선택을 해제했어요':'선택한 옵션과 맞지 않는 하위 옵션을 다시 골랐어요')};
+ const onAct=a=>{const i=mnInput(),q=MNP.quote(i);
+  if(!q.ok){toast(q.errors[0].m);return}
+  if(MN.design.mode==='upload'&&!MN.design.file){MN.err='인쇄 파일을 올려 주세요. 디자인이 필요하면 ‘맞춤 디자인 의뢰’를 선택하세요.';refresh();$('#mnDrop')?.scrollIntoView({block:'center',behavior:'smooth'});return}
+  if(MN.design.mode==='custom'&&!MN.design.req.trim()){toast('디자인 요청사항을 적어 주세요');pin.querySelector('[data-mnreq]')?.focus();return}
+  const P=q.price,S=q.spec;
+  const opt=`미니배너 / ${S.sizeLabel} / ${S.coat} / ${S.finish} / ${S.stand} / ${P.qty}개 / ${MNP.SHIP.methods[MN.ship]}`;
+  const fileLabel=MN.design.mode==='upload'?'파일 업로드 · '+MN.design.file.name:`${P.designLabel}${MN.design.refs.length?' · 첨부 '+MN.design.refs.map(f=>f.name).join(', '):''}`;
+  const it=P.goods+P.design,sp=Math.round(it/1.1);
+  cart.push({id:'bn-mini',kind:'print',mn:i,mnSpec:S,mnReq:MN.design.req,file:MN.design.file,refs:MN.design.refs,fileLabel,opt,price:it,mnShip:P.ship,
+   mnPrice:{basicPrint:P.basicPrint,coat:P.coat,stand:P.stand,finish:P.finish,design:P.design,ship:P.ship,total:P.total,supply:P.supply,vat:P.vat},
+   priced:{base:P.basicPrint,fin:P.coat+P.stand+P.finish+P.policy,df:P.design,ship:0,supply:sp,vat:it-sp,total:it,test:false},at:Date.now()});syncCart();
+  if(a==='buy')location.hash='checkout';else toast('장바구니에 담았어요')};
+ app.onclick=e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+  if(d.mnk&&d.v!==undefined){MN[d.mnk]=d.v;renorm();refresh();return}
+  if(d.mnhelp){MN.open[d.mnhelp]=!MN.open[d.mnhelp];refresh();return}
+  if(d.mnship){MN.ship=d.mnship;refresh();return}
+  if(d.mnq){MN.qty=Math.max(MNP.QTY.min,Math.min(MNP.QTY.max,(Math.floor(+MN.qty)||0)+(+d.mnq)));refresh();return}
+  if(d.mndm){if(d.mndm==='sample'){toast('샘플 디자인 신청은 준비 중이에요. 맞춤 디자인 의뢰나 파일 업로드를 이용해 주세요.');return}MN.design.mode=d.mndm;MN.err='';refresh();return}
+  if(d.mndt){MN.design.type=d.mndt;refresh();return}
+  if(d.mndc){MN.design.count=Math.max(1,(+MN.design.count||1)+(+d.mndc));refresh();return}
+  if(d.mnfdel){MN.design.file=null;refresh();return}
+  if(d.mnreset){MN=mnInit();refresh();toast('옵션을 초기화했어요');return}
+  if(d.mnact){onAct(d.mnact);return}
+  if(d.jump){e.preventDefault();document.getElementById(d.jump)?.scrollIntoView({behavior:'smooth'});return}
+  if(d.mnqp){quoteFor='미니배너(디자인 상담)';quoteSpec=`${MNP.SIZES[MN.size].label} / ${MNP.COATS[MN.coat].name} / ${MNP.FINISHES[MN.finish].name} / ${MNP.STANDS[MN.stand].name} / ${MN.qty}개${MN.design.req?' / 요청: '+MN.design.req:''}`;return}};
+ app.oninput=e=>{const t=e.target,d=t.dataset;
+  if(d.mnk==='qty'){MN.qty=t.value===''?'':+t.value;live();return}
+  if(d.mndcount){const v=+t.value;if(v>=1&&v%1===0){MN.design.count=v;live()}return}
+  if(d.mnreq){MN.design.req=t.value;return}};
+ app.onchange=e=>{const t=e.target,d=t.dataset;
+  if(d.mnk==='qty'){let v=Math.floor(+t.value);if(!(v>=MNP.QTY.min)){v=MNP.QTY.min;toast('최소 주문수량은 1개예요')}if(v>MNP.QTY.max){v=MNP.QTY.max;toast('최대 9,999개까지 주문할 수 있어요')}MN.qty=v;refresh();return}
+  if(d.mndcount){let v=Math.floor(+t.value);if(!(v>=1))v=1;MN.design.count=v;refresh();return}
+  if(d.mnfile){const f=t.files[0];if(!f)return;const ext=(f.name.split('.').pop()||'').toLowerCase();if(!['jpg','jpeg','pdf','ai','eps','psd','zip'].includes(ext)){MN.err='JPG·PDF·AI·EPS·PSD·ZIP 파일만 접수해요. 파워포인트·한글·워드·엑셀은 인쇄할 수 없어요.';refresh();return}MN.err='';MN.design.file={name:f.name,size:f.size};refresh();return}
+  if(d.mnrefs){MN.design.refs=[...t.files].slice(0,5).map(f=>({name:f.name,size:f.size}));refresh();return}};
+ mnMB();
+}
+
 /* ============ 장바구니 / 주문 ============ */
 function viewCart(){
  cart.forEach(reprice);const sum=cart.reduce((s,i)=>s+i.price,0),ship=cartShip();
  return `<div class="wrap"><div class="crumb"><a href="#home">홈</a> › 장바구니</div><h1 style="font-size:30px">장바구니</h1>
- ${cart.length?`<div class="two"><div>${cart.map((it,k)=>{const p=byId[it.id];return `<div class="ci"><a class="thumb" href="#p-${p.id}">${art(p.art,p.c[0],p.c[1])}</a><div><b>${p.name}</b><div class="small muted">${esc(it.opt)}</div>${it.fin&&it.fin.length?`<ul class="cfin">${it.fin.map(f=>`<li>${f.name} · ${f.options.filter(o=>!/R값|방식/.test(o.label)).map(o=>o.label+' '+o.value).join(', ')}${f.refFile?' · 참고 파일 '+esc(f.refFile):''} <b>${f.price!=null?won(f.price)+' (VAT 별도)':'견적 확인 필요'}${f.status==='check'?' · 제작 확인 필요':''}</b></li>`).join('')}</ul>`:''}${it.quote?'<span class="st q">견적 확인 후 결제 가능</span>':''}<div class="small" style="margin-top:4px">${it.fileLabel?esc(it.fileLabel):it.design==='upload'?'첨부 파일: '+esc(it.file?.name||''):it.design==='request'?'디자인 의뢰'+(it.file?' · 참고 파일 '+esc(it.file.name):''):'파일 수정 요청'+(it.file?' · '+esc(it.file.name):'')}</div>${it.priced?`<div class="tiny" style="margin-top:4px">${it.xb?'출력물':it.banner?'제작':it.kind==='design'?'디자인 제외 인쇄':'인쇄'} ${won(it.priced.base||0)} + ${it.xb?'거치대·옵션':it.rs?'부자재(디스펜서)':'후가공'}${it.banner?'·부속품':''} ${won(it.priced.fin)}${it.priced.df?' + 디자인 '+won(it.priced.df):''}${it.priced.ship?' + 배송 '+won(it.priced.ship):''} = 공급가 ${won(it.priced.supply)} + 부가세 ${won(it.priced.vat)}${it.priced.test?' · 테스트 가격':''}</div>`:''}<div class="price" style="margin-top:6px">${won(it.price)}</div></div><button class="btn line sm rm" data-rm="${k}">삭제</button></div>`}).join('')}</div>
+ ${cart.length?`<div class="two"><div>${cart.map((it,k)=>{const p=byId[it.id];return `<div class="ci"><a class="thumb" href="#p-${p.id}">${art(p.art,p.c[0],p.c[1])}</a><div><b>${p.name}</b><div class="small muted">${esc(it.opt)}</div>${it.fin&&it.fin.length?`<ul class="cfin">${it.fin.map(f=>`<li>${f.name} · ${f.options.filter(o=>!/R값|방식/.test(o.label)).map(o=>o.label+' '+o.value).join(', ')}${f.refFile?' · 참고 파일 '+esc(f.refFile):''} <b>${f.price!=null?won(f.price)+' (VAT 별도)':'견적 확인 필요'}${f.status==='check'?' · 제작 확인 필요':''}</b></li>`).join('')}</ul>`:''}${it.quote?'<span class="st q">견적 확인 후 결제 가능</span>':''}<div class="small" style="margin-top:4px">${it.fileLabel?esc(it.fileLabel):it.design==='upload'?'첨부 파일: '+esc(it.file?.name||''):it.design==='request'?'디자인 의뢰'+(it.file?' · 참고 파일 '+esc(it.file.name):''):'파일 수정 요청'+(it.file?' · '+esc(it.file.name):'')}</div>${it.priced?`<div class="tiny" style="margin-top:4px">${it.xb||it.mn?'출력물':it.banner?'제작':it.kind==='design'?'디자인 제외 인쇄':'인쇄'} ${won(it.priced.base||0)} + ${it.xb?'거치대·옵션':it.mn?'코팅·거치대·마감':it.rs?'부자재(디스펜서)':'후가공'}${it.banner?'·부속품':''} ${won(it.priced.fin)}${it.priced.df?' + 디자인 '+won(it.priced.df):''}${it.priced.ship?' + 배송 '+won(it.priced.ship):''} = 공급가 ${won(it.priced.supply)} + 부가세 ${won(it.priced.vat)}${it.priced.test?' · 테스트 가격':''}</div>`:''}<div class="price" style="margin-top:6px">${won(it.price)}</div></div><button class="btn line sm rm" data-rm="${k}">삭제</button></div>`}).join('')}</div>
  <aside class="side box">${sumBox(sum,ship)}${cart.some(i=>i.quote)?'<div class="qnote">견적 확인이 필요한 상품이 있어요. 해당 상품은 견적 확정 후 결제할 수 있어요.</div>':''}<a class="btn" style="width:100%;margin-top:14px" href="#checkout">주문하기</a><a class="btn line" style="width:100%;margin-top:8px" href="#home">계속 쇼핑하기</a></aside></div>`
  :`<div class="empty" style="margin:24px 0 60px"><b>장바구니가 비어 있어요</b>필요한 인쇄물을 담아보세요.<div style="margin-top:14px"><a class="btn" href="#best">추천 상품 보기</a></div></div>`}</div>`;
 }
-const cartShip=()=>{const np=cart.filter(i=>!i.priced).reduce((s,i)=>s+i.price,0);return (cart.some(i=>!i.priced)&&np<50000?3000:0)+(cart.some(i=>i.banner)&&window.BANNER?BANNER.SHIP.base:0)+cart.reduce((a,i)=>a+(i.xbShip||0)+(i.sqShip||0)+(i.rsShip||0),0)};
-const sumBox=(sum,ship)=>`<div class="sum" style="margin:0;background:none;padding:0"><div class="r"><span>상품 금액 <span class="tiny">VAT 포함</span></span><span>${won(sum)}</span></div><div class="r"><span>배송비${cart.some(i=>i.sq||i.rs)?' <span class="tiny">스티커 택배 2,700원/박스 포함</span>':cart.some(i=>i.xb)?' <span class="tiny">X배너 옵션별 택배비 포함</span>':cart.some(i=>i.banner)?' <span class="tiny">현수막 CJ대한통운 기본 3,500원 포함</span>':cart.some(i=>i.priced)?' <span class="tiny">명함은 상품 금액에 포함</span>':''}</span><span>${ship?won(ship):'무료'}</span></div><div class="r tot"><span>결제 예정 금액</span><span>${won(sum+ship)}</span></div><div class="tiny">VAT 포함 · <span class="demo">시연용 가격</span></div></div>`;
+const cartShip=()=>{const np=cart.filter(i=>!i.priced).reduce((s,i)=>s+i.price,0);return (cart.some(i=>!i.priced)&&np<50000?3000:0)+(cart.some(i=>i.banner)&&window.BANNER?BANNER.SHIP.base:0)+cart.reduce((a,i)=>a+(i.xbShip||0)+(i.sqShip||0)+(i.rsShip||0)+(i.mnShip||0),0)};
+const sumBox=(sum,ship)=>`<div class="sum" style="margin:0;background:none;padding:0"><div class="r"><span>상품 금액 <span class="tiny">VAT 포함</span></span><span>${won(sum)}</span></div><div class="r"><span>배송비${cart.some(i=>i.sq||i.rs)?' <span class="tiny">스티커 택배 2,700원/박스 포함</span>':cart.some(i=>i.xb||i.mn)?' <span class="tiny">배너 옵션별 택배비 포함</span>':cart.some(i=>i.banner)?' <span class="tiny">현수막 CJ대한통운 기본 3,500원 포함</span>':cart.some(i=>i.priced)?' <span class="tiny">명함은 상품 금액에 포함</span>':''}</span><span>${ship?won(ship):'무료'}</span></div><div class="r tot"><span>결제 예정 금액</span><span>${won(sum+ship)}</span></div><div class="tiny">VAT 포함 · <span class="demo">시연용 가격</span></div></div>`;
 function viewCheckout(){
  if(!cart.length)return viewCart();
  cart.forEach(reprice);const sum=cart.reduce((s,i)=>s+i.price,0),ship=cartShip();
@@ -1934,12 +2070,12 @@ function bindAdmin(){
 /* ============ 라우터 ============ */
 function render(){
  if(location.hash==='#p-st-label'){history.replaceState(null,'','#p-st-roll')} /* 구 라벨 주소 호환: 롤스티커 페이지로 연결 */
- if(window.__legacyLabelDropped){toast('이전 \'라벨\' 상품은 롤스티커로 바뀌어 장바구니에서 제외했어요. 다시 담아 주세요.');window.__legacyLabelDropped=0}
+ if(window.__legacyLabelDropped){toast('상품 구성이 바뀐 이전 장바구니 항목(라벨·미니배너)을 제외했어요. 다시 담아 주세요.');window.__legacyLabelDropped=0}
  const h=location.hash.slice(1)||'home',app=$('#app');
  $('#modal').classList.remove('on');drawer(false);app.onclick=null;app.onchange=null;app.oninput=null;document.body.classList.remove('pdp');
  let html,after=()=>{};
  if(h.startsWith('c-')){const cid=h.slice(2);if(S._cat!==cid){S.sub='전체';S._cat=cid}html=viewList(cid);after=bindList}
- else if(h.startsWith('p-')){const p=byId[h.slice(2)];html=viewProduct(h.slice(2));if(p){document.body.classList.add('pdp');after=()=>p.custom==='banner'?bindBanner(p):p.custom==='xbanner'?bindXB(p):p.custom==='sqsticker'?bindSQ(p):p.custom==='rollsticker'?bindRS(p):bindProduct(p)}}
+ else if(h.startsWith('p-')){const p=byId[h.slice(2)];html=viewProduct(h.slice(2));if(p){document.body.classList.add('pdp');after=()=>p.custom==='banner'?bindBanner(p):p.custom==='xbanner'?bindXB(p):p.custom==='sqsticker'?bindSQ(p):p.custom==='rollsticker'?bindRS(p):p.custom==='minibanner'?bindMN(p):bindProduct(p)}}
  else if(h==='search'){html=viewSearch();after=bindList}
  else if(h==='cart'){html=viewCart();after=()=>{app.onclick=e=>{const t=e.target.closest('[data-rm]');if(t){cart.splice(+t.dataset.rm,1);syncCart();render()}}}}
  else if(h==='checkout'){html=viewCheckout();after=bindCheckout}
