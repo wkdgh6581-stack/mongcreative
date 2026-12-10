@@ -431,6 +431,7 @@ legend{font-weight:800;padding:0 6px}
 <script src="assets/roll-sticker-pricing.js"></script>
 <script src="assets/mini-banner-pricing.js"></script>
 <script src="assets/circle-sticker-pricing.js"></script>
+<script src="assets/envelope-pricing.js"></script>
 <script>
 {
 /* ============ 유틸 ============ */
@@ -484,7 +485,7 @@ const CATS=[
  {id:'banner',name:'현수막·배너',subs:['현수막','X배너','롤업배너','미니배너'],art:'xbanner',c:['#2a9d8f','#ffd166']},
  {id:'promo',name:'인쇄·홍보물',subs:['전단지','포스터','리플렛','브로슈어','메뉴판'],art:'flyer',c:['#e76f51','#264653']},
  {id:'cal',name:'캘린더·다이어리',subs:['탁상캘린더','벽걸이캘린더','다이어리'],art:'deskcal',c:['#d62828','#f4efe3']},
- {id:'etc',name:'기타 제작상품',subs:['봉투','행택','쿠폰','판촉물'],art:'tag',c:['#6c584c','#e9dcc9']},
+ {id:'env',name:'봉투',subs:['봉투'],art:'envelope',c:['#1f56e0','#fff']},  /* 구 '기타 제작상품'(etc) — 하위 상품은 active:false 로 보관 */
  {id:'design',name:'디자인 서비스',subs:['디자인 의뢰','인쇄파일 수정','견적문의'],art:'design',c:['#1f56e0','#ffd166']},
 ];
 
@@ -601,21 +602,22 @@ const P=[
  {id:'cal-wall',cat:'cal',sub:'벽걸이캘린더',name:'벽걸이 캘린더',d:'매장·사무실에 거는 큰 달력.',art:'wallcal',c:['#d62828','#e9c46a'],feat:['A3 규격','고객 선물용'],
   opts:[O.size([{l:'A3 세로',m:1}]),O.paper([{l:'스노우 200g',m:1}]),O.qty(Q([[10,110000],[30,250000],[100,600000]],'부'))]},
  {id:'cal-diary',cat:'cal',sub:'다이어리',name:'기업 다이어리',d:'표지에 로고를 넣는 맞춤 다이어리. 수량별 견적.',art:'diary',c:['#264653','#d62828'],quote:1,feat:['표지 박 인쇄','내지 구성 상담']},
- {id:'etc-env',cat:'etc',sub:'봉투',name:'회사 봉투',d:'대봉투·소봉투에 회사 로고와 주소를.',art:'envelope',c:['#1f56e0','#fff'],feat:['대봉투·소봉투','회사 서류용'],
+ {id:'env-standard',cat:'env',sub:'봉투',name:'봉투',d:'기업의 첫인상을 완성하는 맞춤 인쇄 봉투. 대봉투·소봉투 규격봉투.',art:'envelope',c:['#1f56e0','#fff'],custom:'envelope',feat:['대봉투·소봉투 6종','용지 10종 · 칼라4도']},
+ {id:'etc-env',cat:'env',active:false,legacyCat:'etc',sub:'봉투',name:'회사 봉투',d:'대봉투·소봉투에 회사 로고와 주소를.',art:'envelope',c:['#1f56e0','#fff'],feat:['대봉투·소봉투','회사 서류용'],
   opts:[O.size([{l:'소봉투 (규격)',m:1},{l:'대봉투 (A4 수납)',m:1.8}]),O.paper([{l:'모조 120g',m:1}]),O.qty(Q([[500,45000],[1000,70000]]))]},
- {id:'etc-tag',cat:'etc',sub:'행택',name:'행택(제품 태그)',d:'의류·소품에 다는 브랜드 태그.',art:'tag',c:['#6c584c','#e9dcc9'],feat:['구멍 타공 포함','끈 별도 선택'],
+ {id:'etc-tag',cat:'env',active:false,legacyCat:'etc',sub:'행택',name:'행택(제품 태그)',d:'의류·소품에 다는 브랜드 태그.',art:'tag',c:['#6c584c','#e9dcc9'],feat:['구멍 타공 포함','끈 별도 선택'],
   opts:[O.size([{l:'50×90mm',m:1}]),O.paper([{l:'크라프트 300g',m:1},{l:'스노우 300g',m:1}]),O.qty(Q([[200,15000],[500,24000]]))]},
- {id:'etc-coupon',cat:'etc',sub:'쿠폰',name:'할인 쿠폰·상품권',d:'절취선이 있는 할인권·이벤트 쿠폰.',art:'coupon2',c:['#e76f51','#fff'],feat:['넘버링 가공 상담','절취선 선택'],
+ {id:'etc-coupon',cat:'env',active:false,legacyCat:'etc',sub:'쿠폰',name:'할인 쿠폰·상품권',d:'절취선이 있는 할인권·이벤트 쿠폰.',art:'coupon2',c:['#e76f51','#fff'],feat:['넘버링 가공 상담','절취선 선택'],
   opts:[O.size([{l:'150×70mm',m:1}]),O.paper([{l:'모조 150g',m:1},{l:'아트지 200g',m:1.1}]),O.qty(Q([[500,28000],[1000,40000]]))]},
- {id:'etc-promo',cat:'etc',sub:'판촉물',name:'판촉물 (볼펜·머그 등)',d:'로고를 넣는 판촉물. 품목별 견적.',art:'promo',c:['#1f56e0','#ef6f4c'],quote:1,feat:['품목·수량 상담 후 견적']},
+ {id:'etc-promo',cat:'env',active:false,legacyCat:'etc',sub:'판촉물',name:'판촉물 (볼펜·머그 등)',d:'로고를 넣는 판촉물. 품목별 견적.',art:'promo',c:['#1f56e0','#ef6f4c'],quote:1,feat:['품목·수량 상담 후 견적']},
  {id:'ds-request',cat:'design',sub:'디자인 의뢰',name:'디자인 의뢰',d:'파일이 없어도 괜찮아요. 디자이너가 만들어 드려요.',art:'design',c:['#1f56e0','#ffd166'],quote:1,feat:['상담 후 시안 제작','수정 횟수·비용 사전 안내']},
  {id:'ds-fix',cat:'design',sub:'인쇄파일 수정',name:'인쇄파일 수정',d:'가지고 있는 파일을 인쇄용으로 다듬어 드려요.',art:'design',c:['#2a9d8f','#e76f51'],quote:1,feat:['해상도·재단선·색상 점검']},
  {id:'ds-quote',cat:'design',sub:'견적문의',name:'대량·맞춤 견적 문의',d:'규격에 없는 사이즈, 대량 주문은 견적으로.',art:'quote',c:['#1f56e0','#ffd166'],quote:1,feat:['영업일 기준 회신']},
 ];
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const catOf=id=>CATS.find(c=>c.id===id);
-P.forEach(p=>{p.on=true});
-const fromPrice=p=>p.custom==='circlesticker'?(window.CIRCLESTICKER?CIRCLESTICKER.quote({size:'20',even:false,color:'c4',paper:'uncoated',qty:500,count:1,knife:1}).price.total:null):p.custom==='minibanner'?(window.MINIBANNER?MINIBANNER.quote({size:'15x30',coat:'matte',finish:'eyelet',stand:'only',qty:1,ship:'visit',design:{mode:'upload'}}).price.total:null):p.custom==='rollsticker'?(window.ROLLSTICKER?ROLLSTICKER.quote({shape:'square',size:'60x60',unwind:'1-down',color:'c4',paper:'art',qty:1000,count:1,dispenser:0}).price.total:null):p.custom==='sqsticker'?(window.SQSTICKER?SQSTICKER.quote({size:'90x55',paper:'uncoated',qty:500,count:1}).price.total:null):p.custom==='xbanner'?(window.XBANNER?Math.min(...XBANNER.TYPES.flatMap(t=>t.rows.map(r=>t.base+r[6]))):null):p.custom==='banner'?(window.BANNER?window.BANNER.quote({w:30,h:30,qty:1}).sale.total:null):p.fin?fromQuote(p):p.opts?Math.min(...p.opts.find(o=>o.k==='qty').items.map(i=>i.p)):null;
+P.forEach(p=>{p.on=p.active!==false});  /* active:false 상품은 메뉴·목록·검색·주문에서 제외(관리자 '판매' 토글로 다시 켤 수 있음) */
+const fromPrice=p=>p.custom==='envelope'?(window.ENVELOPE?ENVELOPE.quote({size:'A101',paperGroup:'A',paper:'RMO100',color:'c4',qty:500,tomson:false,cover:'open',win:'',tape:false,back:false}).price.total:null):p.custom==='circlesticker'?(window.CIRCLESTICKER?CIRCLESTICKER.quote({size:'20',even:false,color:'c4',paper:'uncoated',qty:500,count:1,knife:1}).price.total:null):p.custom==='minibanner'?(window.MINIBANNER?MINIBANNER.quote({size:'15x30',coat:'matte',finish:'eyelet',stand:'only',qty:1,ship:'visit',design:{mode:'upload'}}).price.total:null):p.custom==='rollsticker'?(window.ROLLSTICKER?ROLLSTICKER.quote({shape:'square',size:'60x60',unwind:'1-down',color:'c4',paper:'art',qty:1000,count:1,dispenser:0}).price.total:null):p.custom==='sqsticker'?(window.SQSTICKER?SQSTICKER.quote({size:'90x55',paper:'uncoated',qty:500,count:1}).price.total:null):p.custom==='xbanner'?(window.XBANNER?Math.min(...XBANNER.TYPES.flatMap(t=>t.rows.map(r=>t.base+r[6]))):null):p.custom==='banner'?(window.BANNER?window.BANNER.quote({w:30,h:30,qty:1}).sale.total:null):p.fin?fromQuote(p):p.opts?Math.min(...p.opts.find(o=>o.k==='qty').items.map(i=>i.p)):null;
 const DESIGN_FEE={upload:0,request:30000,fix:10000};
 
 /* ============ 가격 계산 ============ */
@@ -639,9 +641,9 @@ const selText=(p,sel)=>{norm(p,sel);return p.opts.map(o=>o.label+': '+(o.stepper
 /* ============ 상태 ============ */
 let cart=store.get('cart_v2',[]);
 /* 구 '라벨(st-label)' 장바구니 항목은 롤스티커와 옵션·가격 구조가 달라 롤스티커로 넘기지 않고 제외한다. 롤스티커 항목은 rs 옵션 데이터가 있어야 유효 */
-{const n=cart.length;cart=cart.filter(i=>i.id!=='st-label'&&!(i.id==='st-roll'&&!i.rs)&&!(i.id==='bn-mini'&&!i.mn)&&!(i.id==='st-circle'&&!i.cs));if(cart.length!==n){store.set('cart_v2',cart);window.__legacyLabelDropped=n-cart.length}}
+{const n=cart.length;cart=cart.filter(i=>i.id!=='st-label'&&!(i.id==='st-roll'&&!i.rs)&&!(i.id==='bn-mini'&&!i.mn)&&!(i.id==='st-circle'&&!i.cs)&&!(byId[i.id]&&byId[i.id].active===false));if(cart.length!==n){store.set('cart_v2',cart);window.__legacyLabelDropped=n-cart.length}}
 const S={sort:'pick',sub:'전체',onlyBuy:false,q:''};
-const reprice=it=>{const p=byId[it.id];if(p&&p.custom==='circlesticker'&&window.CIRCLESTICKER){if(it.cs&&!it.lockedPrice?.final){const q=CIRCLESTICKER.quote(it.cs);if(q.ok){const P=q.price;it.price=P.total;it.csShip=P.ship;it.priced={base:P.print,fin:P.knife,df:0,ship:0,supply:P.supply,vat:P.vat,total:P.total,test:false}}}return it}if(p&&p.custom==='minibanner'&&window.MINIBANNER){if(it.mn){const q=MINIBANNER.quote(it.mn);if(q.ok){const P=q.price,t=P.goods+P.design,sp=Math.round(t/1.1);it.price=t;it.mnShip=P.ship;it.priced={base:P.basicPrint,fin:P.coat+P.stand+P.finish+P.policy,df:P.design,ship:0,supply:sp,vat:t-sp,total:t,test:false}}}return it}if(p&&p.custom==='rollsticker'&&window.ROLLSTICKER){if(it.rs){const q=ROLLSTICKER.quote(it.rs);if(q.ok){const P=q.price;it.price=P.total;it.rsShip=P.ship;it.priced={base:P.print,fin:P.addon,df:0,ship:0,supply:P.supply,vat:P.vat,total:P.total,test:false}}}return it}if(p&&p.custom==='sqsticker'&&window.SQSTICKER){if(it.sq){const q=SQSTICKER.quote(it.sq);if(q.ok){const P=q.price;it.price=P.total;it.sqShip=P.ship;it.priced={base:P.print,fin:P.finishing,df:0,ship:0,supply:P.supply,vat:P.vat,total:P.total,test:false}}}return it}if(p&&p.custom==='xbanner'&&window.XBANNER){if(it.xb){const q=XBANNER.quote(it.xb);if(q.ok){const P=q.price;it.price=P.goods+P.design;it.xbShip=P.ship;const t2=P.goods+P.design,sp=Math.round(t2/1.1);it.priced={base:P.goodsBase,fin:P.goodsOpt,df:P.design,ship:0,supply:sp,vat:t2-sp,total:t2,test:false}}}return it}if(p&&p.custom==='banner'&&window.BANNER){if(it.banner){const q=BANNER.quote(it.banner);if(q.ok){it.price=q.sale.total;it.priced={base:q.sale.make,fin:q.sale.options,df:0,ship:0,supply:q.sale.supply,vat:q.sale.vat,total:q.sale.total,test:false}}}else if(it.dsn){const d=BANNER.designQuote(it.dsn);it.price=d.total;it.priced={base:0,fin:0,df:d.supply,ship:0,supply:d.supply,vat:d.vat,total:d.total,test:false}}return it}if(p&&p.fin&&it.F){const q=quote(p,JSON.parse(JSON.stringify(it.sel)),it.design,it.F);it.price=q.total;it.quote=q.needQuote;it.priced={base:q.base.price,fin:q.finSum,df:q.df,ship:q.ship,supply:q.supply,vat:q.vat,total:q.total,test:q.test};it.fin=q.fins.map(x=>Object.assign({},x.data,{price:x.price,status:x.status,checks:x.checks}))}return it};
+const reprice=it=>{const p=byId[it.id];if(p&&p.custom==='envelope'&&window.ENVELOPE){if(it.en){const q=ENVELOPE.quote(it.en);if(q.ok){const P=q.price;it.price=P.total;it.priced={base:P.base,fin:P.tomson+P.win+P.tape+P.back,df:P.design,ship:0,supply:P.supply,vat:P.vat,total:P.total,test:false}}}return it}if(p&&p.custom==='circlesticker'&&window.CIRCLESTICKER){if(it.cs&&!it.lockedPrice?.final){const q=CIRCLESTICKER.quote(it.cs);if(q.ok){const P=q.price;it.price=P.total;it.csShip=P.ship;it.priced={base:P.print,fin:P.knife,df:0,ship:0,supply:P.supply,vat:P.vat,total:P.total,test:false}}}return it}if(p&&p.custom==='minibanner'&&window.MINIBANNER){if(it.mn){const q=MINIBANNER.quote(it.mn);if(q.ok){const P=q.price,t=P.goods+P.design,sp=Math.round(t/1.1);it.price=t;it.mnShip=P.ship;it.priced={base:P.basicPrint,fin:P.coat+P.stand+P.finish+P.policy,df:P.design,ship:0,supply:sp,vat:t-sp,total:t,test:false}}}return it}if(p&&p.custom==='rollsticker'&&window.ROLLSTICKER){if(it.rs){const q=ROLLSTICKER.quote(it.rs);if(q.ok){const P=q.price;it.price=P.total;it.rsShip=P.ship;it.priced={base:P.print,fin:P.addon,df:0,ship:0,supply:P.supply,vat:P.vat,total:P.total,test:false}}}return it}if(p&&p.custom==='sqsticker'&&window.SQSTICKER){if(it.sq){const q=SQSTICKER.quote(it.sq);if(q.ok){const P=q.price;it.price=P.total;it.sqShip=P.ship;it.priced={base:P.print,fin:P.finishing,df:0,ship:0,supply:P.supply,vat:P.vat,total:P.total,test:false}}}return it}if(p&&p.custom==='xbanner'&&window.XBANNER){if(it.xb){const q=XBANNER.quote(it.xb);if(q.ok){const P=q.price;it.price=P.goods+P.design;it.xbShip=P.ship;const t2=P.goods+P.design,sp=Math.round(t2/1.1);it.priced={base:P.goodsBase,fin:P.goodsOpt,df:P.design,ship:0,supply:sp,vat:t2-sp,total:t2,test:false}}}return it}if(p&&p.custom==='banner'&&window.BANNER){if(it.banner){const q=BANNER.quote(it.banner);if(q.ok){it.price=q.sale.total;it.priced={base:q.sale.make,fin:q.sale.options,df:0,ship:0,supply:q.sale.supply,vat:q.sale.vat,total:q.sale.total,test:false}}}else if(it.dsn){const d=BANNER.designQuote(it.dsn);it.price=d.total;it.priced={base:0,fin:0,df:d.supply,ship:0,supply:d.supply,vat:d.vat,total:d.total,test:false}}return it}if(p&&p.fin&&it.F){const q=quote(p,JSON.parse(JSON.stringify(it.sel)),it.design,it.F);it.price=q.total;it.quote=q.needQuote;it.priced={base:q.base.price,fin:q.finSum,df:q.df,ship:q.ship,supply:q.supply,vat:q.vat,total:q.total,test:q.test};it.fin=q.fins.map(x=>Object.assign({},x.data,{price:x.price,status:x.status,checks:x.checks}))}return it};
 const syncCart=()=>{store.set('cart_v2',cart);[$('#cartCnt'),$('#cartCnt2')].forEach(e=>{e.hidden=!cart.length;e.textContent=cart.length})};
 
 /* ============ 공통 조각 ============ */
@@ -650,9 +652,9 @@ const ico={pick:'<path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/>',opt:'<path 
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ico[k]}</svg>`;
 
 /* ============ 헤더 / 메가메뉴 / 드로어 ============ */
-$('#gnb').innerHTML=CATS.map(c=>`<a class="m${c.id==='design'?' ds':''}" href="#c-${c.id}" data-c="${c.id}">${c.name}</a>`).join('');
-$('#mega').innerHTML=CATS.map(c=>`<div><h4><a href="#c-${c.id}" style="color:var(--ink);padding:0">${c.name}</a></h4>${c.subs.map(s=>{const p=P.find(x=>x.cat===c.id&&x.sub===s);return `<a href="${p?'#p-'+p.id:'#c-'+c.id}">${s}</a>`}).join('')}</div>`).join('');
-$('#drawerList').innerHTML=CATS.map((c,i)=>`<details ${i?'':'open'}><summary>${c.name}</summary><a href="#c-${c.id}"><b>${c.name} 전체보기</b></a>${c.subs.map(s=>{const p=P.find(x=>x.cat===c.id&&x.sub===s);return `<a href="${p?'#p-'+p.id:'#c-'+c.id}">${s}</a>`}).join('')}</details>`).join('');
+$('#gnb').innerHTML=CATS.map(c=>`<a class="m${c.id==='design'?' ds':''}" href="${c.id==='env'?'#p-env-standard':'#c-'+c.id}" data-c="${c.id}">${c.name}</a>`).join('');
+$('#mega').innerHTML=CATS.map(c=>`<div><h4><a href="#c-${c.id}" style="color:var(--ink);padding:0">${c.name}</a></h4>${c.subs.map(s=>{const p=P.find(x=>x.cat===c.id&&x.sub===s&&x.on);return `<a href="${p?'#p-'+p.id:'#c-'+c.id}">${s}</a>`}).join('')}</div>`).join('');
+$('#drawerList').innerHTML=CATS.map((c,i)=>`<details ${i?'':'open'}><summary>${c.name}</summary><a href="#c-${c.id}"><b>${c.name} 전체보기</b></a>${c.subs.map(s=>{const p=P.find(x=>x.cat===c.id&&x.sub===s&&x.on);return `<a href="${p?'#p-'+p.id:'#c-'+c.id}">${s}</a>`}).join('')}</details>`).join('');
 const drawer=on=>{$('#drawer').classList.toggle('on',on);$('#drawer').setAttribute('aria-hidden',!on)};
 $('#openDrawer').onclick=()=>drawer(true);$('#openDrawer2').onclick=()=>drawer(true);
 $('#drawer').addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target.closest('a'))drawer(false)});
@@ -1093,12 +1095,14 @@ function finGuideHTML(t){
 let PD=null;
 function viewProduct(id){
  const p=byId[id];if(!p)return view404();
+ if(p.on===false)return `<div class="wrap" style="padding:60px 0;text-align:center"><h1>판매가 중단된 상품이에요</h1><p class="muted">이 상품은 현재 온라인으로 주문할 수 없어요.</p><a class="btn" href="#c-${p.cat}">다른 상품 보기</a></div>`;
  if(p.custom==='banner')return viewBanner(p);
  if(p.custom==='xbanner')return viewXB(p);
  if(p.custom==='sqsticker')return viewSQ(p);
  if(p.custom==='rollsticker')return viewRS(p);
  if(p.custom==='minibanner')return viewMN(p);
  if(p.custom==='circlesticker')return viewCS(p);
+ if(p.custom==='envelope')return viewEN(p);
  const c=catOf(p.cat);
  if(!PD||PD.id!==id)PD={id,sel:JSON.parse(JSON.stringify(p.def||{})),design:'upload',file:null,img:0,err:'',open:{},fin:{order:[],v:{}},finErr:''};
  const views=['대표 이미지','재질·색상','인쇄 예시','확대 보기'];
@@ -2034,16 +2038,132 @@ function bindCS(p){
  csMB();
 }
 
+/* ============ 봉투 상품 페이지 (#p-env-standard) — 가격은 assets/envelope-pricing.js 의 ENVELOPE.quote() 하나로 계산 ============ */
+const ENP=window.ENVELOPE;
+let EN=null;
+const enInit=()=>{const n=ENP.normalize({size:'A101'});return Object.assign(n,{design:{mode:'upload',req:'',refs:[]},file:null,memo:'',err:'',open:{}})};
+const enInput=()=>({size:EN.size,paperGroup:EN.paperGroup,paper:EN.paper,color:EN.color,qty:EN.qty,tomson:EN.tomson,cover:EN.cover,win:EN.win,tape:EN.tape,back:EN.back,design:{mode:EN.design.mode}});
+function enArt(){const S=ENP.SIZES[EN.size],big=S.kind==='large',col=(ENP.PAPERS[EN.paper]||{}).swatch||'#fff';
+ const w=big?150:180,h=big?118:88,x=big?70:40,y=big?70:110;
+ const env=(X,Y,W,H,c,logo)=>`<rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="4" fill="${c}" stroke="#d9d4ca"/><path d="M${X} ${Y+2} L${X+W/2} ${Y+H*.45} L${X+W} ${Y+2}" fill="none" stroke="#d9d4ca" stroke-width="1.5"/>${logo?`<circle cx="${X+18}" cy="${Y+H-18}" r="7" fill="#1f56e0"/><rect x="${X+30}" y="${Y+H-22}" width="${W*.35}" height="5" rx="2" fill="#1b3a6b"/><rect x="${X+30}" y="${Y+H-13}" width="${W*.25}" height="3" rx="1.5" fill="#999"/>`:''}`;
+ return `<svg viewBox="0 0 400 300" role="img" aria-label="봉투 일러스트: ${S.name} ${S.w}×${S.h}mm"><rect width="400" height="300" fill="#f1f0ed"/>
+ ${env(big?210:60,big?40:50,big?150:150,big?118:72,'#fff',1)}${env(x+(big?0:150),y+(big?60:30),w,h,col,1)}${EN.win&&!big?`<rect x="${x+150+22}" y="${y+30+22}" width="56" height="20" rx="3" fill="#e8f1fb" stroke="#9cc3e6"/>`:''}
+ <text x="200" y="285" text-anchor="middle" font-size="12" fill="#666">${S.kind==='large'?'대봉투':'소봉투'} · ${S.name} ${S.w} × ${S.h} mm</text></svg>`}
+function enShape(k){const S=ENP.SIZES[k],r=S.w/S.h,f=Math.min(56/S.w,40/S.h),W=S.w*f,H=S.h*f;return `<svg viewBox="0 0 64 48" aria-hidden="true"><rect x="${(64-W)/2}" y="${(48-H)/2}" width="${W}" height="${H}" rx="2" fill="#fff" stroke="currentColor" stroke-width="1.5"/><path d="M${(64-W)/2} ${(48-H)/2+1} L32 ${24} L${(64+W)/2} ${(48-H)/2+1}" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>`}
+function enSec(n,title,body,help){return `<div class="og bn-og"><div class="lbl"><span><em class="bn-n">${n}</em>${title}</span>${help?`<button class="help" data-enhelp="${help}" aria-expanded="${!!EN.open[help]}">이게 뭐예요?</button>`:''}</div>${help&&EN.open[help]?`<div class="hbox">${EN_HELP[help]}</div>`:''}${body}</div>`}
+const EN_HELP={
+ size:'<b>소봉투</b>(다대·자켓 220×105mm)는 A4를 3단으로 접어 넣는 편지·고지서용, <b>대봉투</b>(9절·6절·4절·캘린더)는 서류를 접지 않고 넣는 크기예요. <b>봉투 사이즈</b>는 완성된 봉투 크기, <b>작업 사이즈</b>는 펼친 상태로 인쇄하는 파일 크기예요.',
+ paper:'봉투 용지는 종류(모조지·레쟈크·매직칼라 등)를 먼저 고르고, 색상·두께(평량)를 골라요. 숫자(g)가 클수록 두껍고 튼튼해요.',
+ tomson:'<b>일반가공</b>은 기본 봉투 형태로 접착·가공해요. <b>도무송 가공</b>은 칼(목형)로 봉투 모양을 따내 더 깔끔하게 가공하며 추가 비용이 있어요.',
+ cover:'봉투 입구(뚜껑)를 접어서 보낼지(닫힘), 펼친 채로 보낼지(열림) 골라요. 자켓봉투는 닫힘만, 대봉투는 열림만 가능해요.',
+ option:'<b>창봉투</b>는 주소가 보이는 투명 창을 낸 봉투예요(소봉투만). <b>양면테잎</b>은 입구에 양면테이프를 붙여 풀 없이 바로 붙일 수 있게 해요. <b>아래뚜껑 인쇄</b>는 4절 봉투의 아래 날개까지 인쇄해요.'
+};
+function enSum(q){
+ const ln=(l,v,c='')=>`<div class="r ${c}"><span>${l}</span><span>${v}</span></div>`;
+ if(!q.ok)return `<div class="sum" id="enSum" aria-live="polite">${ln('최종 결제 예정 금액','<em class="q">옵션 확인 필요</em>','tot')}<div class="qnote">${q.errors.map(e=>e.m).join('<br>')}</div></div>`;
+ const P=q.price,S=q.spec,pl=v=>v?'+'+won(v):'0원';
+ return `<div class="sum" id="enSum" aria-live="polite"><div class="xb-picked">${[['상품명','봉투'],['봉투 종류',S.kind+' · '+S.sizeName],['용지',S.paperGroup],['색상·평량',S.paper],['규격',S.size],['작업 사이즈',S.work],['인쇄',S.color],['가공',S.process],['수량',`${(+EN.qty).toLocaleString()}장 × 1건`],['후가공',S.options||'없음']].map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>
+ ${ln('기본 제작금액 <span class="tiny">인쇄·접착 가공 포함</span>',won(P.base))}
+ ${ln('인쇄 추가금액 <span class="tiny">칼라4도 기본</span>','0원')}
+ ${ln('봉투 가공 추가금액 <span class="tiny">도무송·뚜껑</span>',pl(P.tomson))}
+ ${ln('후가공 추가금액 <span class="tiny">창봉투·양면테잎·아래뚜껑</span>',pl(P.win+P.tape+P.back))}
+ ${ln('디자인 의뢰 비용',P.design?'+'+won(P.design):'0원')}
+ ${ln('공급가액',won(P.supply),'b')}${ln('부가세 (10%)',won(P.vat))}
+ ${ln('최종 결제 예정 금액',won(P.total),'tot')}
+ <div class="tiny">배송비는 Mong 운영 정책에 따라 주문서에서 따로 안내해요. 회원등급·쿠폰 할인 미적용 일반 판매가.</div></div>`;
+}
+function enInfo(p){
+ const q=ENP.quote(enInput()),S=ENP.SIZES[EN.size],c=catOf(p.cat),av=ENP.avail(EN);
+ const top=`<div class="tiny">${c.name} · ${p.sub}</div><h1>${p.name}</h1><p style="margin:0 0 4px;font-weight:700">기업의 첫인상을 완성하는 맞춤 인쇄 봉투</p><p class="muted" style="margin:0 0 12px">기업 로고와 브랜드 디자인을 담아 각종 서류, 계약서, 견적서 및 안내문 등을 전달할 수 있는 봉투입니다. 용도에 맞는 규격과 용지를 선택하여 간편하게 제작할 수 있습니다.</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"><span class="st">500장부터</span><span class="st">칼라4도</span><span class="st">용지 10종</span></div>`;
+ const s1=enSec(1,'제작물 내용 <span class="tiny" style="font-weight:500">선택</span>',`<input class="inp" data-enmemo="1" maxlength="40" placeholder="예) 회사 소봉투 — 주문 관리용 메모" value="${esc(EN.memo)}">`);
+ const s2=enSec(2,'봉투 종류 · 규격',`<div class="mn-imgs" style="grid-template-columns:repeat(3,1fr)">${Object.entries(ENP.SIZES).map(([k,v])=>`<button class="opt mn-img${EN.size===k?' on':''}" aria-pressed="${EN.size===k}" data-ensize="${k}">${enShape(k)}<b>${v.name}</b><small>${v.kind==='large'?'대봉투':'소봉투'} · ${v.w}×${v.h}mm</small></button>`).join('')}</div>
+ <div class="bn-row" style="margin-top:8px"><span>봉투 사이즈</span><span class="bn-ctl"><span class="fxv">${S.w} × ${S.h} mm</span><span class="tiny">가로 × 세로 · 완성 크기</span></span></div>
+ <div class="bn-row"><span>작업 사이즈</span><span class="bn-ctl"><span class="fxv">${S.wk[0]} × ${S.wk[1]} mm</span><span class="tiny">펼친 전개 크기 · 수정 불가</span></span></div>
+ <p class="tiny" style="margin:4px 0 0">${S.use}</p>`,'size');
+ const PG=ENP.PAPER_GROUPS;
+ const s3=enSec(3,'용지',`<div class="bn-row"><span>용지 종류</span><span class="bn-ctl"><select class="inp" data-enk="paperGroup" aria-label="용지 종류">${Object.entries(PG).map(([k,v])=>`<option value="${k}" ${EN.paperGroup===k?'selected':''}>${v.name}</option>`).join('')}</select></span></div>
+ <div class="bn-row"><span>색상 · 평량</span><span class="bn-ctl"><select class="inp" data-enk="paper" aria-label="색상과 평량">${PG[EN.paperGroup].items.map(k=>`<option value="${k}" ${EN.paper===k?'selected':''}>${ENP.PAPERS[k].name}</option>`).join('')}</select></span></div>
+ <p class="tiny" style="margin:4px 0 0">${PG[EN.paperGroup].desc} · 추천: ${PG[EN.paperGroup].use}</p>`,'paper');
+ const s4=enSec(4,'인쇄도수',`<div class="opts">${Object.entries(ENP.COLORS).map(([k,v])=>`<button class="opt${EN.color===k?' on':''}" data-encolor="${k}">${v}<small>앞면 컬러 인쇄</small></button>`).join('')}</div>`);
+ const s5=enSec(5,'수량',`<div class="bn-row"><span>수량</span><span class="bn-ctl"><select class="inp" data-enk="qty" aria-label="수량">${ENP.QTYS.map(v=>`<option value="${v}" ${+EN.qty===v?'selected':''}>${v.toLocaleString()}장</option>`).join('')}</select></span></div><p class="tiny" style="margin:4px 0 0">한 디자인 기준 1건 주문이에요. 디자인이 여러 개면 디자인마다 따로 담아 주세요.</p>`);
+ const s6=enSec(6,'가공방법',`${av.tomson?`<div class="opts"><button class="opt${!EN.tomson?' on':''}" data-entomson="0">일반가공<small>기본 포함</small></button><button class="opt${EN.tomson?' on':''}" data-entomson="1">도무송 가공<small>+${won(ENP.addon('tomson',EN.size,EN.qty))}</small></button></div>`:'<p class="tiny" style="margin:0">캘린더봉투는 일반가공으로만 제작해요.</p>'}
+ ${av.cover.length?`<div class="bn-row" style="margin-top:8px"><span>봉투 뚜껑 상태</span><span class="bn-ctl"><span class="opts">${[['open','뚜껑 열림'],['close','뚜껑 닫힘']].map(([k,l])=>{const ok=av.cover.includes(k);return `<button class="opt${EN.cover===k?' on':''}" ${ok?`data-encover="${k}"`:'aria-disabled="true"'}>${l}<small>${ok?'추가 비용 없음':'이 규격·용지 불가'}</small></button>`}).join('')}</span></span></div>`:''}`,'tomson');
+ const s7=enSec(7,'후가공 추가 <span class="tiny" style="font-weight:500">선택</span>',`<div class="opts" style="flex-direction:column;align-items:stretch">
+ ${av.win?`<label class="fchip${EN.win?' on':''}" style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-enwin="1" ${EN.win?'checked':''}> 창봉투 선택 <span class="tiny">+${won(ENP.addon('win',EN.size,EN.qty))}</span></label>${EN.win?`<div class="bn-row"><span>창 사이즈</span><span class="bn-ctl"><span class="opts">${ENP.WIN_SIZES.map(v=>`<button class="opt${EN.win===v?' on':''}" data-enwsz="${v}">${v.replace('*',' × ')} mm</button>`).join('')}</span></span></div>`:''}`:'<p class="tiny" style="margin:0">창봉투는 다대·자켓 소봉투만 가능해요.</p>'}
+ <label class="fchip${EN.tape?' on':''}" style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-entape="1" ${EN.tape?'checked':''}> 양면테잎 10mm <span class="tiny">+${won(ENP.addon('tape',EN.size,EN.qty))}</span></label>
+ ${av.back?`<label class="fchip${EN.back?' on':''}" style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-enback="1" ${EN.back?'checked':''}> 아래뚜껑 인쇄 <span class="tiny">+${won(ENP.addon('back',EN.size,EN.qty))}</span></label>`:''}</div>`,'option');
+ const D=EN.design;
+ const s8=enSec(8,'디자인 · 인쇄 파일',`<div class="opts"><button class="opt${D.mode==='upload'?' on':''}" data-endm="upload">파일 직접 올리기<small>추가 비용 없음</small></button><button class="opt${D.mode==='request'?' on':''}" data-endm="request">디자인 의뢰<small>+${won(ENP.DESIGN.request)}부터 · Mong 디자인 서비스</small></button></div>
+ ${D.mode==='request'?`<label class="small" style="display:block;margin-top:8px">디자인 요청사항<textarea class="inp" rows="3" data-enreq="1" placeholder="회사명, 로고, 주소·연락처, 원하는 색 등을 적어 주세요">${esc(D.req)}</textarea></label><label class="btn line sm" style="margin-top:8px">로고·참고 자료 첨부<input type="file" multiple hidden data-enrefs="1" accept=".ai,.pdf,.jpg,.jpeg,.png,.zip"></label> <span class="tiny">${D.refs.map(f=>esc(f.name)).join(', ')||'첨부 없음'}</span>`:''}
+ <div class="up" id="enDrop" style="margin-top:8px">${EN.file?`<div class="file"><b>${esc(EN.file.name)}</b><span class="tiny">${(EN.file.size/1048576).toFixed(1)}MB</span></div><button class="btn line sm" data-enfdel="1" style="margin-top:8px">삭제</button>`:`<label style="cursor:pointer;display:block"><b>${D.mode==='request'?'(선택) 기존 인쇄 파일':'인쇄 파일 선택'}</b><div class="tiny">AI · PDF · EPS · ZIP · 작업 사이즈 ${S.wk.join('×')}mm (${S.name} 칼선 템플릿에 맞춰 작업)</div><input type="file" hidden data-enfile="1" accept=".ai,.pdf,.eps,.zip"><span class="btn line sm" style="margin-top:8px">파일 선택</span></label>`}${EN.err?`<div class="err" role="alert">${EN.err}</div>`:''}<div class="tiny" style="margin-top:8px">시안 단계: 파일은 이 브라우저에서만 확인되며 서버에 저장되지 않습니다. 칼선 템플릿 파일은 제작처 사용 권한 확인 후 제공할 예정이에요.</div></div>`);
+ return top+s1+s2+s3+s4+s5+s6+s7+s8+enSum(q)+`<div class="acts"><button class="btn line" data-enact="cart">장바구니 담기</button><button class="btn" data-enact="buy">바로 주문하기</button><button class="btn line full" data-enreset="1">옵션 초기화</button></div>`;
+}
+function enMB(){const mb=$('#mbar');if(!mb)return;const q=ENP.quote(enInput());mb.innerHTML=`<div class="t"><span class="tiny">${ENP.SIZES[EN.size].name} · ${(+EN.qty).toLocaleString()}장 · VAT 포함</span><b>${q.ok?won(q.price.total):'—'}</b></div><button class="btn line" data-enact="cart" style="padding:0 14px">담기</button><button class="btn" data-enact="buy">주문하기</button>`}
+function enDesc(){
+ const T=[['feat','상품 특징'],['use','활용 사례'],['cmp','대봉투·소봉투'],['size','규격'],['paper','용지'],['print','인쇄·가공'],['file','파일 제작'],['caution','유의사항'],['make','제작·출고'],['check','주문 전 확인']];
+ return `<nav class="ptabs wrap" aria-label="상품 정보">${T.map(([k,l])=>`<a href="#p-env-standard" data-jump="e-${k}">${l}</a>`).join('')}</nav><div class="wrap"><div class="pdesc">
+ <section id="e-feat"><h2>봉투 특징</h2><ul><li>회사 로고·주소·연락처를 칼라4도로 인쇄한 맞춤 봉투예요.</li><li>소봉투 2종, 대봉투 4종의 규격 중에서 고르고, 용지 10종 32가지 색상·평량으로 만들 수 있어요.</li><li>인쇄 후 접착·가공까지 마쳐 바로 쓸 수 있는 봉투 형태로 받아요.</li></ul></section>
+ <section id="e-use"><h2>주요 활용 사례</h2><ul><li>기업 업무용 봉투</li><li>계약서·견적서 전달용 봉투</li><li>병원·관공서 업무용 봉투</li><li>거래명세서·청구서 발송용 봉투</li><li>회사소개서·홍보물 전달용 봉투</li><li>브랜드 로고 인쇄 봉투</li></ul></section>
+ <section id="e-cmp"><h2>대봉투와 소봉투</h2><div class="scroll"><table class="stack"><thead><tr><th>구분</th><th>규격</th><th>용도</th><th>가능한 옵션</th></tr></thead><tbody><tr><td><b>소봉투</b></td><td>다대 220×105 · 자켓 220×105</td><td>A4 3단 접지 서류, 편지, 고지서</td><td>도무송 가공, 뚜껑 열림/닫힘(자켓은 닫힘만), 창봉투, 양면테잎</td></tr><tr><td><b>대봉투</b></td><td>9절 260×190 · 6절 300×215 · 4절 330×245 · 캘린더 265×245</td><td>접지 않은 서류·카탈로그·캘린더</td><td>도무송 가공(캘린더 제외), 양면테잎, 아래뚜껑 인쇄(4절)</td></tr></tbody></table></div><p class="tiny">다대봉투는 입구가 긴 쪽(가로)에, 자켓봉투는 입구가 짧은 쪽에 있는 형태예요.</p></section>
+ <section id="e-size"><h2>규격 · 완성 사이즈 · 전개 사이즈</h2><div class="scroll"><table class="stack"><thead><tr><th>봉투</th><th>완성 사이즈(가로×세로)</th><th>작업(전개) 사이즈</th></tr></thead><tbody>${Object.values(ENP.SIZES).map(s=>`<tr><td><b>${s.name}</b> (${s.kind==='large'?'대봉투':'소봉투'})</td><td>${s.w} × ${s.h} mm</td><td>${s.wk[0]} × ${s.wk[1]} mm</td></tr>`).join('')}</tbody></table></div><p class="tiny">작업 사이즈는 날개·접착 부분을 포함해 펼친 상태의 크기예요. 규격별 칼선 템플릿에 맞춰 작업해 주세요.</p></section>
+ <section id="e-paper"><h2>용지별 특징 · 추천 용도</h2><div class="scroll"><table class="stack"><thead><tr><th>용지</th><th>특징</th><th>색상 · 평량</th></tr></thead><tbody>${Object.values(ENP.PAPER_GROUPS).map(g=>`<tr><td><b>${g.name}</b></td><td>${g.desc}</td><td>${g.items.map(k=>ENP.PAPERS[k].name).join(', ')}</td></tr>`).join('')}</tbody></table></div><p class="tiny">평량(g)이 클수록 두껍고 튼튼해요. 랑데뷰 130·160g, 스타드림 120g은 두꺼워 뚜껑 닫힘 가공이 안 돼요.</p></section>
+ <section id="e-print"><h2>인쇄 · 제작 · 접착 방식</h2><ul><li>인쇄: 칼라4도(CMYK) 옵셋 인쇄</li><li>가공: 일반가공(기본) 또는 도무송 가공(목형으로 봉투 모양을 따냄, 추가 비용)</li><li>뚜껑: 열림(펼친 채 출고) 또는 닫힘(접어서 출고) — 규격·용지에 따라 선택 제한</li><li>양면테잎 10mm: 입구에 양면테이프를 붙여 바로 붙일 수 있어요.</li><li>창봉투(소봉투): 120×40 또는 125×45mm 창</li><li>아래뚜껑 인쇄(4절): 아래 날개까지 인쇄해요.</li></ul></section>
+ <section id="e-file"><h2>인쇄 파일 제작 방법</h2><ul><li>규격별 칼선 템플릿에 맞춰 작업해 주세요. 칼선에 있는 데이터는 인쇄되지 않아요.</li><li>뚜껑 부분의 로고·이미지는 방향을 꼭 확인하세요(글자의 머리가 봉투 몸통을 향하게).</li><li>뚜껑에 바탕색이 있으면 재단선보다 3mm 밖까지, 모든 디자인 요소는 재단선보다 3mm 안쪽에 배치해요.</li><li>선 두께는 0.5pt(0.176mm) 이상, 색상 모드는 CMYK, 서체는 아웃라인, 이미지는 포함(embed)해 주세요.</li><li>앞면 그룹, 뒷면 그룹으로 각각 묶어 주세요.</li></ul></section>
+ <section id="e-caution"><h2>인쇄·접착 영역 유의사항 · 오차</h2><ul><li>접착되는 부분에는 내용이 들어가지 않게 해 주세요.</li><li>제작 공정상 1~2mm 오차로 접히는 부분(오시)에 흰 여백이 보일 수 있어요.</li><li>접히는 부분에 용지 터짐(갈라짐)이 생길 수 있어 가장자리 디자인은 오시선 안쪽으로 작업해 주세요.</li><li>모니터와 인쇄물의 색은 다를 수 있어요. RGB·별색 파일은 색 차이가 커질 수 있어요.</li></ul></section>
+ <section id="e-make"><h2>제작 및 출고 안내</h2><ul><li>Mong의 상품은 <b>제휴 인쇄 전문 제작사</b>에서 생산되며, 주문 확인·파일 검수·배송 관리는 Mong이 맡아요.</li><li>출고일은 결제와 파일 확인이 끝난 뒤 영업일 기준으로 안내드려요(제작 공정상 1~2일 더 걸릴 수 있어요).</li><li>배송비는 Mong 운영 정책에 따라 주문서에서 안내해요.</li></ul></section>
+ <section id="e-check"><h2>주문 전 확인사항</h2><ul><li>접수한 데이터는 수정해 드리지 않아요. 오탈자·방향을 꼭 확인해 주세요.</li><li>규격·용지를 바꾸면 선택할 수 없는 옵션(뚜껑 닫힘·창봉투 등)은 자동으로 해제돼요.</li><li>교환·반품·환불 기준은 Mong 운영 정책 확정 후 안내드려요.</li></ul></section></div></div>`;
+}
+function viewEN(p){if(!EN)EN=enInit();const c=catOf(p.cat);
+ return `<div class="wrap"><div class="crumb"><a href="#home">홈</a> › <a href="#c-${c.id}">${c.name}</a> › ${p.sub}</div>
+ <div class="pd"><div class="gal"><div class="main" id="enArt">${enArt()}</div><div class="bn-spec"><b>한눈에 보기</b><ul><li>소봉투: 다대·자켓 220×105mm</li><li>대봉투: 9절·6절·4절·캘린더</li><li>용지 10종 · 칼라4도 인쇄</li><li>500장 ~ 50,000장</li><li>도무송·창봉투·양면테잎 선택</li></ul></div><p class="tiny" style="margin-top:10px">이미지는 Mong 시안용 일러스트입니다.</p></div>
+ <div class="pinfo" id="pinfo">${enInfo(p)}</div></div></div>`+enDesc()+`<div class="mbar" id="mbar"></div>`}
+function bindEN(p){
+ const app=$('#app'),pin=$('#pinfo');
+ const refresh=()=>{pin.innerHTML=enInfo(p);$('#enArt').innerHTML=enArt();enMB()};
+ const renorm=()=>{const n=ENP.normalize(EN);const ch=n.changed;Object.assign(EN,{size:n.size,paperGroup:n.paperGroup,paper:n.paper,color:n.color,qty:n.qty,tomson:n.tomson,cover:n.cover,win:n.win,tape:n.tape,back:n.back});if(ch.length)toast('선택한 규격·용지에서 쓸 수 없는 옵션('+ch.join(', ')+')을 다시 맞췄어요')};
+ const onAct=a=>{const q=ENP.quote(enInput());if(!q.ok){toast(q.errors[0].m);return}
+  if(EN.design.mode==='upload'&&!EN.file){EN.err='인쇄 파일(AI·PDF·EPS)을 올려 주세요. 디자인이 필요하면 ‘디자인 의뢰’를 선택하세요.';refresh();$('#enDrop')?.scrollIntoView({block:'center',behavior:'smooth'});return}
+  if(EN.design.mode==='request'&&!EN.design.req.trim()){toast('디자인 요청사항을 적어 주세요');pin.querySelector('[data-enreq]')?.focus();return}
+  const P=q.price,S=q.spec;const opt=`${S.kind} ${S.sizeName} (${S.size} · 작업 ${S.work}) / ${S.paperGroup} ${S.paper} / ${S.color} / ${S.process} / ${(+EN.qty).toLocaleString()}장 × 1건${S.options?' / '+S.options:''}${EN.memo?' / 제작물: '+EN.memo:''}`;
+  const fileLabel=EN.design.mode==='request'?`디자인 의뢰${EN.design.refs.length?' · 첨부 '+EN.design.refs.map(f=>f.name).join(', '):''}${EN.file?' · 파일 '+EN.file.name:''}`:'첨부 파일: '+EN.file.name;
+  cart.push({id:p.id,kind:'print',en:enInput(),enSpec:S,enReq:EN.design.req,file:EN.file,refs:EN.design.refs,fileLabel,memo:EN.memo,opt,price:P.total,lockedPrice:{base:P.base,tomson:P.tomson,win:P.win,tape:P.tape,back:P.back,design:P.design,supply:P.supply,vat:P.vat,total:P.total,at:Date.now(),src:ENP.SOURCE.checked},
+   priced:{base:P.base,fin:P.tomson+P.win+P.tape+P.back,df:P.design,ship:0,supply:P.supply,vat:P.vat,total:P.total,test:false},at:Date.now()});syncCart();
+  if(a==='buy')location.hash='checkout';else toast('장바구니에 담았어요')};
+ app.onclick=e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+  if(d.ensize){EN.size=d.ensize;renorm();refresh();return}
+  if(d.encolor){EN.color=d.encolor;refresh();return}
+  if(d.entomson!==undefined){EN.tomson=d.entomson==='1';refresh();return}
+  if(d.encover){EN.cover=d.encover;refresh();return}
+  if(d.enwsz){EN.win=d.enwsz;refresh();return}
+  if(d.enhelp){EN.open[d.enhelp]=!EN.open[d.enhelp];refresh();return}
+  if(d.endm){EN.design.mode=d.endm;EN.err='';refresh();return}
+  if(d.enfdel){EN.file=null;refresh();return}
+  if(d.enreset){EN=enInit();refresh();toast('옵션을 초기화했어요');return}
+  if(d.enact){onAct(d.enact);return}
+  if(d.jump){e.preventDefault();document.getElementById(d.jump)?.scrollIntoView({behavior:'smooth'});return}};
+ app.oninput=e=>{const t=e.target,d=t.dataset;if(d.enmemo)EN.memo=t.value;if(d.enreq)EN.design.req=t.value};
+ app.onchange=e=>{const t=e.target,d=t.dataset;
+  if(d.enk==='paperGroup'){EN.paperGroup=t.value;EN.paper=null;renorm();refresh();return}
+  if(d.enk==='paper'){EN.paper=t.value;renorm();refresh();return}
+  if(d.enk==='qty'){EN.qty=+t.value;refresh();return}
+  if(d.enwin){EN.win=t.checked?ENP.WIN_SIZES[0]:'';refresh();return}
+  if(d.entape){EN.tape=t.checked;refresh();return}
+  if(d.enback){EN.back=t.checked;refresh();return}
+  if(d.enfile){const f=t.files[0];if(!f)return;const ext=(f.name.split('.').pop()||'').toLowerCase();if(!['ai','pdf','eps','zip'].includes(ext)){EN.err='AI·PDF·EPS·ZIP 파일만 접수해요.';refresh();return}EN.err='';EN.file={name:f.name,size:f.size};refresh();return}
+  if(d.enrefs){EN.design.refs=[...t.files].slice(0,5).map(f=>({name:f.name,size:f.size}));refresh();return}};
+ enMB();
+}
+
 /* ============ 장바구니 / 주문 ============ */
 function viewCart(){
  cart.forEach(reprice);const sum=cart.reduce((s,i)=>s+i.price,0),ship=cartShip();
  return `<div class="wrap"><div class="crumb"><a href="#home">홈</a> › 장바구니</div><h1 style="font-size:30px">장바구니</h1>
- ${cart.length?`<div class="two"><div>${cart.map((it,k)=>{const p=byId[it.id];return `<div class="ci"><a class="thumb" href="#p-${p.id}">${art(p.art,p.c[0],p.c[1])}</a><div><b>${p.name}</b><div class="small muted">${esc(it.opt)}</div>${it.fin&&it.fin.length?`<ul class="cfin">${it.fin.map(f=>`<li>${f.name} · ${f.options.filter(o=>!/R값|방식/.test(o.label)).map(o=>o.label+' '+o.value).join(', ')}${f.refFile?' · 참고 파일 '+esc(f.refFile):''} <b>${f.price!=null?won(f.price)+' (VAT 별도)':'견적 확인 필요'}${f.status==='check'?' · 제작 확인 필요':''}</b></li>`).join('')}</ul>`:''}${it.quote?'<span class="st q">견적 확인 후 결제 가능</span>':''}<div class="small" style="margin-top:4px">${it.fileLabel?esc(it.fileLabel):it.design==='upload'?'첨부 파일: '+esc(it.file?.name||''):it.design==='request'?'디자인 의뢰'+(it.file?' · 참고 파일 '+esc(it.file.name):''):'파일 수정 요청'+(it.file?' · '+esc(it.file.name):'')}</div>${it.priced?`<div class="tiny" style="margin-top:4px">${it.xb||it.mn?'출력물':it.banner?'제작':it.kind==='design'?'디자인 제외 인쇄':'인쇄'} ${won(it.priced.base||0)} + ${it.xb?'거치대·옵션':it.mn?'코팅·거치대·마감':it.cs?'칼선 추가':it.rs?'부자재(디스펜서)':'후가공'}${it.banner?'·부속품':''} ${won(it.priced.fin)}${it.priced.df?' + 디자인 '+won(it.priced.df):''}${it.priced.ship?' + 배송 '+won(it.priced.ship):''} = 공급가 ${won(it.priced.supply)} + 부가세 ${won(it.priced.vat)}${it.priced.test?' · 테스트 가격':''}</div>`:''}<div class="price" style="margin-top:6px">${won(it.price)}</div></div><button class="btn line sm rm" data-rm="${k}">삭제</button></div>`}).join('')}</div>
+ ${cart.length?`<div class="two"><div>${cart.map((it,k)=>{const p=byId[it.id];return `<div class="ci"><a class="thumb" href="#p-${p.id}">${art(p.art,p.c[0],p.c[1])}</a><div><b>${p.name}</b><div class="small muted">${esc(it.opt)}</div>${it.fin&&it.fin.length?`<ul class="cfin">${it.fin.map(f=>`<li>${f.name} · ${f.options.filter(o=>!/R값|방식/.test(o.label)).map(o=>o.label+' '+o.value).join(', ')}${f.refFile?' · 참고 파일 '+esc(f.refFile):''} <b>${f.price!=null?won(f.price)+' (VAT 별도)':'견적 확인 필요'}${f.status==='check'?' · 제작 확인 필요':''}</b></li>`).join('')}</ul>`:''}${it.quote?'<span class="st q">견적 확인 후 결제 가능</span>':''}<div class="small" style="margin-top:4px">${it.fileLabel?esc(it.fileLabel):it.design==='upload'?'첨부 파일: '+esc(it.file?.name||''):it.design==='request'?'디자인 의뢰'+(it.file?' · 참고 파일 '+esc(it.file.name):''):'파일 수정 요청'+(it.file?' · '+esc(it.file.name):'')}</div>${it.priced?`<div class="tiny" style="margin-top:4px">${it.xb||it.mn?'출력물':it.banner?'제작':it.kind==='design'?'디자인 제외 인쇄':'인쇄'} ${won(it.priced.base||0)} + ${it.xb?'거치대·옵션':it.mn?'코팅·거치대·마감':it.en?'봉투 가공·후가공':it.cs?'칼선 추가':it.rs?'부자재(디스펜서)':'후가공'}${it.banner?'·부속품':''} ${won(it.priced.fin)}${it.priced.df?' + 디자인 '+won(it.priced.df):''}${it.priced.ship?' + 배송 '+won(it.priced.ship):''} = 공급가 ${won(it.priced.supply)} + 부가세 ${won(it.priced.vat)}${it.priced.test?' · 테스트 가격':''}</div>`:''}<div class="price" style="margin-top:6px">${won(it.price)}</div></div><button class="btn line sm rm" data-rm="${k}">삭제</button></div>`}).join('')}</div>
  <aside class="side box">${sumBox(sum,ship)}${cart.some(i=>i.quote)?'<div class="qnote">견적 확인이 필요한 상품이 있어요. 해당 상품은 견적 확정 후 결제할 수 있어요.</div>':''}<a class="btn" style="width:100%;margin-top:14px" href="#checkout">주문하기</a><a class="btn line" style="width:100%;margin-top:8px" href="#home">계속 쇼핑하기</a></aside></div>`
  :`<div class="empty" style="margin:24px 0 60px"><b>장바구니가 비어 있어요</b>필요한 인쇄물을 담아보세요.<div style="margin-top:14px"><a class="btn" href="#best">추천 상품 보기</a></div></div>`}</div>`;
 }
 const cartShip=()=>{const np=cart.filter(i=>!i.priced).reduce((s,i)=>s+i.price,0);return (cart.some(i=>!i.priced)&&np<50000?3000:0)+(cart.some(i=>i.banner)&&window.BANNER?BANNER.SHIP.base:0)+cart.reduce((a,i)=>a+(i.xbShip||0)+(i.sqShip||0)+(i.rsShip||0)+(i.mnShip||0)+(i.csShip||0),0)};
-const sumBox=(sum,ship)=>`<div class="sum" style="margin:0;background:none;padding:0"><div class="r"><span>상품 금액 <span class="tiny">VAT 포함</span></span><span>${won(sum)}</span></div><div class="r"><span>배송비${cart.some(i=>i.sq||i.rs||i.cs)?' <span class="tiny">스티커 택배 2,700원/박스 포함</span>':cart.some(i=>i.xb||i.mn)?' <span class="tiny">배너 옵션별 택배비 포함</span>':cart.some(i=>i.banner)?' <span class="tiny">현수막 CJ대한통운 기본 3,500원 포함</span>':cart.some(i=>i.priced)?' <span class="tiny">명함은 상품 금액에 포함</span>':''}</span><span>${ship?won(ship):'무료'}</span></div><div class="r tot"><span>결제 예정 금액</span><span>${won(sum+ship)}</span></div><div class="tiny">VAT 포함 · <span class="demo">시연용 가격</span></div></div>`;
+const sumBox=(sum,ship)=>`<div class="sum" style="margin:0;background:none;padding:0"><div class="r"><span>상품 금액 <span class="tiny">VAT 포함</span></span><span>${won(sum)}</span></div><div class="r"><span>배송비${cart.some(i=>i.en)&&!cart.some(i=>i.sq||i.rs||i.cs||i.xb||i.mn||i.banner)?' <span class="tiny">봉투 배송비는 주문 확인 후 별도 안내</span>':cart.some(i=>i.sq||i.rs||i.cs)?' <span class="tiny">스티커 택배 2,700원/박스 포함</span>':cart.some(i=>i.xb||i.mn)?' <span class="tiny">배너 옵션별 택배비 포함</span>':cart.some(i=>i.banner)?' <span class="tiny">현수막 CJ대한통운 기본 3,500원 포함</span>':cart.some(i=>i.priced)?' <span class="tiny">명함은 상품 금액에 포함</span>':''}</span><span>${ship?won(ship):'무료'}</span></div><div class="r tot"><span>결제 예정 금액</span><span>${won(sum+ship)}</span></div><div class="tiny">VAT 포함 · <span class="demo">시연용 가격</span></div></div>`;
 function viewCheckout(){
  if(!cart.length)return viewCart();
  cart.forEach(reprice);const sum=cart.reduce((s,i)=>s+i.price,0),ship=cartShip();
@@ -2177,13 +2297,14 @@ function bindAdmin(){
 
 /* ============ 라우터 ============ */
 function render(){
- if(location.hash==='#p-st-label'){history.replaceState(null,'','#p-st-roll')} /* 구 라벨 주소 호환: 롤스티커 페이지로 연결 */
- if(window.__legacyLabelDropped){toast('상품 구성이 바뀐 이전 장바구니 항목(라벨·미니배너·원형스티커)을 제외했어요. 다시 담아 주세요.');window.__legacyLabelDropped=0}
+ if(location.hash==='#p-st-label'){history.replaceState(null,'','#p-st-roll')}
+ {const AL={'#p-etc-env':'#p-env-standard','#c-etc':'#c-env'};if(AL[location.hash])history.replaceState(null,'',AL[location.hash])} /* 구 기타제작상품 주소 호환 */ /* 구 라벨 주소 호환: 롤스티커 페이지로 연결 */
+ if(window.__legacyLabelDropped){toast('상품 구성이 바뀐 판매가 바뀌었거나 중단된 이전 장바구니 항목을 제외했어요. 다시 담아 주세요.');window.__legacyLabelDropped=0}
  const h=location.hash.slice(1)||'home',app=$('#app');
  $('#modal').classList.remove('on');drawer(false);app.onclick=null;app.onchange=null;app.oninput=null;document.body.classList.remove('pdp');
  let html,after=()=>{};
  if(h.startsWith('c-')){const cid=h.slice(2);if(S._cat!==cid){S.sub='전체';S._cat=cid}html=viewList(cid);after=bindList}
- else if(h.startsWith('p-')){const p=byId[h.slice(2)];html=viewProduct(h.slice(2));if(p){document.body.classList.add('pdp');after=()=>p.custom==='banner'?bindBanner(p):p.custom==='xbanner'?bindXB(p):p.custom==='sqsticker'?bindSQ(p):p.custom==='rollsticker'?bindRS(p):p.custom==='minibanner'?bindMN(p):p.custom==='circlesticker'?bindCS(p):bindProduct(p)}}
+ else if(h.startsWith('p-')){const p=byId[h.slice(2)];html=viewProduct(h.slice(2));if(p&&p.on!==false){document.body.classList.add('pdp');after=()=>p.custom==='banner'?bindBanner(p):p.custom==='xbanner'?bindXB(p):p.custom==='sqsticker'?bindSQ(p):p.custom==='rollsticker'?bindRS(p):p.custom==='minibanner'?bindMN(p):p.custom==='circlesticker'?bindCS(p):p.custom==='envelope'?bindEN(p):bindProduct(p)}}
  else if(h==='search'){html=viewSearch();after=bindList}
  else if(h==='cart'){html=viewCart();after=()=>{app.onclick=e=>{const t=e.target.closest('[data-rm]');if(t){cart.splice(+t.dataset.rm,1);syncCart();render()}}}}
  else if(h==='checkout'){html=viewCheckout();after=bindCheckout}
