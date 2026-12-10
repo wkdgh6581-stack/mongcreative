@@ -219,6 +219,7 @@ details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointe
 .ferr,.fchk{margin:10px 0 0;padding:10px 12px 10px 28px;border-radius:10px;font-size:13.5px}
 .ferr{background:var(--warn-bg);color:var(--warn)}.fchk{background:var(--bg2);color:var(--ink2)}
 .sq-sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.sq-sizes .opt{justify-content:center;text-align:center}
+.rs-shapes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rs-shape{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px}.rs-shape svg{width:34px;height:34px;color:#b9b4aa}.rs-shape.on svg{color:var(--pt)}.rs-unwind{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.rs-uw{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;font-size:12px}.rs-uw svg{width:100%;max-width:70px;height:auto}.rs-uw b{font-weight:600}@media(max-width:560px){.rs-unwind{grid-template-columns:repeat(2,1fr)}}
 .sq-ask{margin-top:12px;background:#f4f4f2;border-radius:12px;padding:12px 14px;font-size:14px}.sq-ask p{margin:4px 0 8px;color:var(--ink2)}.sq-ask-btns{display:flex;gap:8px;flex-wrap:wrap}.sq-ask-q{background:var(--pt);border-color:var(--pt);color:#fff}
 @media (max-width:760px){.sq-sizes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .xb-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.xb-type{text-align:left;align-items:flex-start}.xb-pl{display:inline-block;font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px;margin-bottom:4px;background:var(--bg2);color:var(--ink2)}.xb-pl.out{background:#e6f0fb;color:#1d5fa8}.xb-pl.in{background:#fdeee4;color:#b5440f}
@@ -425,6 +426,7 @@ legend{font-weight:800;padding:0 6px}
 <script src="assets/banner-pricing.js"></script>
 <script src="assets/x-banner-pricing.js"></script>
 <script src="assets/square-sticker-pricing.js"></script>
+<script src="assets/roll-sticker-pricing.js"></script>
 <script>
 {
 /* ============ 유틸 ============ */
@@ -445,6 +447,7 @@ sticker:(a,b)=>`${sh(95,60,210,180,10)}<rect x="95" y="60" width="210" height="1
 stickersq:(a,b)=>`${sh(95,60,210,180,10)}<rect x="95" y="60" width="210" height="180" rx="10" fill="#fff"/>${[0,1,2].map(i=>[0,1].map(j=>`<rect x="${115+i*62}" y="${80+j*76}" width="48" height="60" rx="6" fill="${(i+j)%2?a:b}"/>`).join('')).join('')}`,
 stickerfree:(a,b)=>`${sh(95,60,210,180,10)}<rect x="95" y="60" width="210" height="180" rx="10" fill="#fff"/><path d="M150 100c20-30 60-10 50 20 30 0 30 50 0 50-10 30-60 20-55-10-30-5-25-50 5-60z" fill="${a}" stroke="#ccc" stroke-dasharray="4 3"/><path d="M240 160l14 28 30 4-22 20 6 30-28-15-27 15 5-30-22-21 31-4z" fill="${b}" stroke="#ccc" stroke-dasharray="4 3" transform="translate(-10 -40) scale(.95)"/>`,
 clear:(a,b)=>`${sh(150,70,100,160,18)}<rect x="150" y="70" width="100" height="160" rx="18" fill="#e9eef0" stroke="#cfd6d9"/><rect x="160" y="60" width="80" height="22" rx="5" fill="#9aa4a8"/><rect x="165" y="125" width="70" height="58" rx="6" fill="#fff" opacity=".55" stroke="${a}" stroke-width="1.5"/>${lines(175,140,50,a,3)}`,
+rollsticker:(a,b)=>`<circle cx="185" cy="150" r="88" fill="#000" opacity=".06" filter="url(#b)"/><circle cx="180" cy="145" r="88" fill="${a}"/>${[0,60,120,180,240,300].map(g=>{const x=180+60*Math.cos(g*Math.PI/180),y=145+60*Math.sin(g*Math.PI/180);return `<rect x="${x-13}" y="${y-13}" width="26" height="26" rx="4" fill="#fff"/><circle cx="${x}" cy="${y}" r="6" fill="${b}"/>`}).join('')}<circle cx="180" cy="145" r="30" fill="#c9a878"/><circle cx="180" cy="145" r="21" fill="#f1f0ed"/><path d="M262 175h90v44h-98z" fill="${a}"/>${[280,322].map(x=>`<rect x="${x}" y="184" width="26" height="26" rx="4" fill="#fff"/><circle cx="${x+13}" cy="197" r="6" fill="${b}"/>`).join('')}`,
 label:(a,b)=>`<circle cx="190" cy="150" r="78" fill="#000" opacity=".06" filter="url(#b)"/><circle cx="185" cy="145" r="78" fill="#fff"/><circle cx="185" cy="145" r="30" fill="#d9d6cf"/><circle cx="185" cy="145" r="16" fill="#f1f0ed"/><path d="M262 150h80v60h-80z" fill="#fff"/><rect x="272" y="160" width="58" height="40" rx="5" fill="${a}"/>${[0,1,2].map(i=>`<rect x="${130+i*25}" y="${200-i*2}" width="18" height="10" rx="3" fill="${b}" opacity=".0"/>`).join('')}`,
 banner:(a,b)=>`<path d="M40 70 L60 92 M360 70 L340 92" stroke="#888" stroke-width="2"/>${sh(60,92,280,90,2)}<rect x="60" y="92" width="280" height="90" fill="${a}"/><rect x="60" y="92" width="280" height="90" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="1 9" opacity=".7"/><rect x="95" y="122" width="150" height="14" rx="3" fill="#fff"/><rect x="95" y="144" width="100" height="8" rx="3" fill="#fff" opacity=".7"/><circle cx="295" cy="137" r="22" fill="${b}"/><rect x="0" y="235" width="400" height="65" fill="#e5e3de"/>`,
 xbanner:(a,b)=>`<rect x="0" y="250" width="400" height="50" fill="#e5e3de"/><path d="M165 255l70-200M235 255l-70-200" stroke="#777" stroke-width="3"/>${sh(160,35,80,210,2)}<rect x="160" y="35" width="80" height="210" fill="#fff"/><rect x="160" y="35" width="80" height="80" fill="${a}"/>${lines(170,130,60,'#333',3)}<circle cx="200" cy="200" r="18" fill="${b}"/>`,
@@ -473,7 +476,7 @@ const art=(k,a='#1f56e0',b='#ffd166',bg='#f1f0ed',view=0)=>{
 /* ============ 카테고리 ============ */
 const CATS=[
  {id:'card',name:'명함',subs:['일반명함','고급명함','특수명함','쿠폰명함'],art:'card',c:['#1f56e0','#dfe6f7']},
- {id:'sticker',name:'스티커',subs:['사각스티커','원형스티커','자유형스티커','투명스티커','라벨'],art:'sticker',c:['#ef6f4c','#ffd166']},
+ {id:'sticker',name:'스티커',subs:['사각스티커','원형스티커','자유형스티커','투명스티커','롤스티커'],art:'sticker',c:['#ef6f4c','#ffd166']},
  {id:'banner',name:'현수막·배너',subs:['현수막','X배너','롤업배너','미니배너'],art:'xbanner',c:['#2a9d8f','#ffd166']},
  {id:'promo',name:'인쇄·홍보물',subs:['전단지','포스터','리플렛','브로슈어','메뉴판'],art:'flyer',c:['#e76f51','#264653']},
  {id:'cal',name:'캘린더·다이어리',subs:['탁상캘린더','벽걸이캘린더','다이어리'],art:'deskcal',c:['#d62828','#f4efe3']},
@@ -575,7 +578,7 @@ const P=[
   opts:[O.size([{l:'50mm 이내',m:1},{l:'80mm 이내',m:1.4}]),O.paper([{l:'아트지 유광',m:1},{l:'모조지 무광',m:1}]),O.qty(Q([[300,12000],[500,15000],[1000,22000]]))]},
  {id:'st-clear',cat:'sticker',sub:'투명스티커',name:'투명 스티커',d:'유리·용기에 붙이면 인쇄만 보이는 스티커.',art:'clear',c:['#264653','#e9eef0'],feat:['유리병·용기용','배경 없이 깔끔'],
   opts:[O.size([{l:'40×40mm',m:1},{l:'60×40mm',m:1.2}]),O.paper([{l:'투명 PET',s:'물에 강한',m:1}]),O.qty(Q([[500,15000],[1000,24000]]))]},
- {id:'st-label',cat:'sticker',sub:'라벨',name:'롤 라벨 스티커',d:'제품 라벨을 대량으로. 규격 상담 후 견적.',art:'label',c:['#e76f51','#ffd166'],quote:1,feat:['롤 형태 대량 제작','라벨기 사용 가능 여부 상담']},
+ {id:'st-roll',cat:'sticker',sub:'롤스티커',name:'롤스티커',d:'상품 포장부터 브랜드 라벨까지, 롤 형태로 편리하게 붙이는 스티커.',art:'rollsticker',c:['#3d7dd8','#FD5700'],custom:'rollsticker',feat:['아트지·유포지 80g','풀림방향 8가지']},
  {id:'bn-banner',cat:'banner',sub:'현수막',name:'일반 현수막',d:'매장 오픈·행사 알림용 실외 현수막. 가로·세로 mm 자유 입력.',art:'banner',c:['#d62828','#ffd166'],pick:1,custom:'banner',feat:['원하는 크기 mm 입력','아일렛·각목·큐방·로프']},
  {id:'bn-x',cat:'banner',sub:'X배너',name:'X배너',d:'매장 앞·안에 세우는 배너. 출력물만 또는 거치대 세트로 주문.',art:'xbanner',c:['#2a9d8f','#ffd166'],pick:1,custom:'xbanner',feat:['페트·메쉬·투명·미니·철재','실내·실외 거치대']},
  {id:'bn-rollup',cat:'banner',sub:'롤업배너',name:'롤업배너',d:'전시·행사장에서 펼쳐 세우는 고급 배너.',art:'rollup',c:['#1f56e0','#e9eef0'],feat:['휴대용 가방 포함 여부 확인 필요','전시회·세미나용'],
@@ -610,7 +613,7 @@ const P=[
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const catOf=id=>CATS.find(c=>c.id===id);
 P.forEach(p=>{p.on=true});
-const fromPrice=p=>p.custom==='sqsticker'?(window.SQSTICKER?SQSTICKER.quote({size:'90x55',paper:'uncoated',qty:500,count:1}).price.total:null):p.custom==='xbanner'?(window.XBANNER?Math.min(...XBANNER.TYPES.flatMap(t=>t.rows.map(r=>t.base+r[6]))):null):p.custom==='banner'?(window.BANNER?window.BANNER.quote({w:30,h:30,qty:1}).sale.total:null):p.fin?fromQuote(p):p.opts?Math.min(...p.opts.find(o=>o.k==='qty').items.map(i=>i.p)):null;
+const fromPrice=p=>p.custom==='rollsticker'?(window.ROLLSTICKER?ROLLSTICKER.quote({shape:'square',size:'60x60',unwind:'1-down',color:'c4',paper:'art',qty:1000,count:1,dispenser:0}).price.total:null):p.custom==='sqsticker'?(window.SQSTICKER?SQSTICKER.quote({size:'90x55',paper:'uncoated',qty:500,count:1}).price.total:null):p.custom==='xbanner'?(window.XBANNER?Math.min(...XBANNER.TYPES.flatMap(t=>t.rows.map(r=>t.base+r[6]))):null):p.custom==='banner'?(window.BANNER?window.BANNER.quote({w:30,h:30,qty:1}).sale.total:null):p.fin?fromQuote(p):p.opts?Math.min(...p.opts.find(o=>o.k==='qty').items.map(i=>i.p)):null;
 const DESIGN_FEE={upload:0,request:30000,fix:10000};
 
 /* ============ 가격 계산 ============ */
@@ -633,8 +636,10 @@ const selText=(p,sel)=>{norm(p,sel);return p.opts.map(o=>o.label+': '+(o.stepper
 
 /* ============ 상태 ============ */
 let cart=store.get('cart_v2',[]);
+/* 구 '라벨(st-label)' 장바구니 항목은 롤스티커와 옵션·가격 구조가 달라 롤스티커로 넘기지 않고 제외한다. 롤스티커 항목은 rs 옵션 데이터가 있어야 유효 */
+{const n=cart.length;cart=cart.filter(i=>i.id!=='st-label'&&!(i.id==='st-roll'&&!i.rs));if(cart.length!==n){store.set('cart_v2',cart);window.__legacyLabelDropped=n-cart.length}}
 const S={sort:'pick',sub:'전체',onlyBuy:false,q:''};
-const reprice=it=>{const p=byId[it.id];if(p&&p.custom==='sqsticker'&&window.SQSTICKER){if(it.sq){const q=SQSTICKER.quote(it.sq);if(q.ok){const P=q.price;it.price=P.total;it.sqShip=P.ship;it.priced={base:P.print,fin:P.finishing,df:0,ship:0,supply:P.supply,vat:P.vat,total:P.total,test:false}}}return it}if(p&&p.custom==='xbanner'&&window.XBANNER){if(it.xb){const q=XBANNER.quote(it.xb);if(q.ok){const P=q.price;it.price=P.goods+P.design;it.xbShip=P.ship;const t2=P.goods+P.design,sp=Math.round(t2/1.1);it.priced={base:P.goodsBase,fin:P.goodsOpt,df:P.design,ship:0,supply:sp,vat:t2-sp,total:t2,test:false}}}return it}if(p&&p.custom==='banner'&&window.BANNER){if(it.banner){const q=BANNER.quote(it.banner);if(q.ok){it.price=q.sale.total;it.priced={base:q.sale.make,fin:q.sale.options,df:0,ship:0,supply:q.sale.supply,vat:q.sale.vat,total:q.sale.total,test:false}}}else if(it.dsn){const d=BANNER.designQuote(it.dsn);it.price=d.total;it.priced={base:0,fin:0,df:d.supply,ship:0,supply:d.supply,vat:d.vat,total:d.total,test:false}}return it}if(p&&p.fin&&it.F){const q=quote(p,JSON.parse(JSON.stringify(it.sel)),it.design,it.F);it.price=q.total;it.quote=q.needQuote;it.priced={base:q.base.price,fin:q.finSum,df:q.df,ship:q.ship,supply:q.supply,vat:q.vat,total:q.total,test:q.test};it.fin=q.fins.map(x=>Object.assign({},x.data,{price:x.price,status:x.status,checks:x.checks}))}return it};
+const reprice=it=>{const p=byId[it.id];if(p&&p.custom==='rollsticker'&&window.ROLLSTICKER){if(it.rs){const q=ROLLSTICKER.quote(it.rs);if(q.ok){const P=q.price;it.price=P.total;it.rsShip=P.ship;it.priced={base:P.print,fin:P.addon,df:0,ship:0,supply:P.supply,vat:P.vat,total:P.total,test:false}}}return it}if(p&&p.custom==='sqsticker'&&window.SQSTICKER){if(it.sq){const q=SQSTICKER.quote(it.sq);if(q.ok){const P=q.price;it.price=P.total;it.sqShip=P.ship;it.priced={base:P.print,fin:P.finishing,df:0,ship:0,supply:P.supply,vat:P.vat,total:P.total,test:false}}}return it}if(p&&p.custom==='xbanner'&&window.XBANNER){if(it.xb){const q=XBANNER.quote(it.xb);if(q.ok){const P=q.price;it.price=P.goods+P.design;it.xbShip=P.ship;const t2=P.goods+P.design,sp=Math.round(t2/1.1);it.priced={base:P.goodsBase,fin:P.goodsOpt,df:P.design,ship:0,supply:sp,vat:t2-sp,total:t2,test:false}}}return it}if(p&&p.custom==='banner'&&window.BANNER){if(it.banner){const q=BANNER.quote(it.banner);if(q.ok){it.price=q.sale.total;it.priced={base:q.sale.make,fin:q.sale.options,df:0,ship:0,supply:q.sale.supply,vat:q.sale.vat,total:q.sale.total,test:false}}}else if(it.dsn){const d=BANNER.designQuote(it.dsn);it.price=d.total;it.priced={base:0,fin:0,df:d.supply,ship:0,supply:d.supply,vat:d.vat,total:d.total,test:false}}return it}if(p&&p.fin&&it.F){const q=quote(p,JSON.parse(JSON.stringify(it.sel)),it.design,it.F);it.price=q.total;it.quote=q.needQuote;it.priced={base:q.base.price,fin:q.finSum,df:q.df,ship:q.ship,supply:q.supply,vat:q.vat,total:q.total,test:q.test};it.fin=q.fins.map(x=>Object.assign({},x.data,{price:x.price,status:x.status,checks:x.checks}))}return it};
 const syncCart=()=>{store.set('cart_v2',cart);[$('#cartCnt'),$('#cartCnt2')].forEach(e=>{e.hidden=!cart.length;e.textContent=cart.length})};
 
 /* ============ 공통 조각 ============ */
@@ -1089,6 +1094,7 @@ function viewProduct(id){
  if(p.custom==='banner')return viewBanner(p);
  if(p.custom==='xbanner')return viewXB(p);
  if(p.custom==='sqsticker')return viewSQ(p);
+ if(p.custom==='rollsticker')return viewRS(p);
  const c=catOf(p.cat);
  if(!PD||PD.id!==id)PD={id,sel:JSON.parse(JSON.stringify(p.def||{})),design:'upload',file:null,img:0,err:'',open:{},fin:{order:[],v:{}},finErr:''};
  const views=['대표 이미지','재질·색상','인쇄 예시','확대 보기'];
@@ -1677,16 +1683,123 @@ function bindSQ(p){
  sqMB();
 }
 
+/* ============ 롤스티커 상품 페이지 (#p-st-roll, 구 #p-st-label) — 가격은 assets/roll-sticker-pricing.js 의 ROLLSTICKER.quote() 하나로 계산 ============ */
+const RSP=window.ROLLSTICKER;
+let RS=null;
+const rsInit=()=>({shape:'square',size:'60x60',unwind:'1-down',color:'c4',paper:'art',qty:1000,count:1,dispenser:0,file:null,memo:'',err:'',open:{}});
+const rsInput=()=>({shape:RS.shape,size:RS.size,unwind:RS.unwind,color:RS.color,paper:RS.paper,qty:RS.qty,count:RS.count,dispenser:RS.dispenser});
+function rsShapeIcon(k){return {square:'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="2" fill="currentColor"/></svg>',rect:'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="12" width="32" height="16" rx="2" fill="currentColor"/></svg>',circle:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="currentColor"/></svg>'}[k]}
+function rsArt(){const s=RSP.SIZES[RS.size],sh=s.shape,yupo=RS.paper==='yupo';
+ const lab=(x,y,sc=1)=>sh==='circle'?`<circle cx="${x}" cy="${y}" r="${16*sc}" fill="${yupo?'#f7fbff':'#fff'}" stroke="#d6d1c7"/><circle cx="${x}" cy="${y}" r="${7*sc}" fill="#FD5700"/>`:`<rect x="${x-(sh==='rect'?(s.w>s.h?22:11):16)*sc}" y="${y-(sh==='rect'?(s.w>s.h?11:22):16)*sc}" width="${(sh==='rect'?(s.w>s.h?44:22):32)*sc}" height="${(sh==='rect'?(s.w>s.h?22:44):32)*sc}" rx="3" fill="${yupo?'#f7fbff':'#fff'}" stroke="#d6d1c7"/><rect x="${x-9*sc}" y="${y-4*sc}" width="${18*sc}" height="${8*sc}" rx="2" fill="#1b3a6b"/>`;
+ return `<svg viewBox="0 0 400 300" role="img" aria-label="롤스티커 일러스트: 롤에 감긴 ${RSP.SHAPES[sh].name} 스티커"><rect width="400" height="300" fill="#f1f0ed"/><ellipse cx="150" cy="262" rx="110" ry="10" fill="#000" opacity=".06"/><circle cx="150" cy="150" r="104" fill="#3d7dd8" opacity=".9"/><circle cx="150" cy="150" r="96" fill="#5b93e0"/>${[0,60,120,180,240,300].map(a=>{const r=72,x=150+r*Math.cos(a*Math.PI/180),y=150+r*Math.sin(a*Math.PI/180);return lab(x,y,.8)}).join('')}<circle cx="150" cy="150" r="40" fill="#c9a878"/><circle cx="150" cy="150" r="30" fill="#f1f0ed"/><path d="M248 186 L370 186 L370 230 L238 230 Z" fill="#5b93e0"/>${[278,330].map(x=>lab(x,208,.9)).join('')}<text x="300" y="262" text-anchor="middle" font-size="13" fill="#666">${s.w} × ${s.h} mm · ${RSP.PAPERS[RS.paper].name}</text></svg>`}
+function rsUnwindArt(k){const [row,dir]=k.split('-');const rot={down:0,up:180,left:90,right:-90}[dir];const two=row==='2';
+ return `<svg viewBox="0 0 90 70" aria-hidden="true"><g transform="rotate(${rot} 45 35)"><circle cx="45" cy="22" r="17" fill="#5b93e0"/><circle cx="45" cy="22" r="6" fill="#f1f0ed"/><rect x="31" y="22" width="28" height="44" fill="#5b93e0"/>${two?'<rect x="34" y="42" width="9" height="11" rx="1.5" fill="#fff"/><rect x="47" y="42" width="9" height="11" rx="1.5" fill="#fff"/><text x="38.5" y="50.5" font-size="7" text-anchor="middle" fill="#1b3a6b">A</text><text x="51.5" y="50.5" font-size="7" text-anchor="middle" fill="#1b3a6b">A</text>':'<rect x="38" y="40" width="14" height="14" rx="2" fill="#fff"/><text x="45" y="51" font-size="10" text-anchor="middle" fill="#1b3a6b">A</text>'}</g></svg>`}
+function rsSec(n,title,body,help){return `<div class="og bn-og"><div class="lbl"><span><em class="bn-n">${n}</em>${title}</span>${help?`<button class="help" data-rshelp="${help}" aria-expanded="${!!RS.open[help]}">이게 뭐예요?</button>`:''}</div>${help&&RS.open[help]?`<div class="hbox">${RS_HELP[help]}</div>`:''}${body}</div>`}
+const RS_HELP={
+ size:'<b>재단사이즈</b>는 완성된 스티커 한 장의 크기, <b>작업사이즈</b>는 가장자리 잘림을 고려해 가로·세로 3mm씩 크게 만드는 파일 크기예요. 예) 60×60 → 작업 63×63mm',
+ unwind:'롤에서 스티커가 풀려 나오는 방향이에요. 그림의 <b>A</b>가 디자인의 위쪽이에요. 손으로 붙일 때는 어느 방향이든 괜찮고, <b>라벨 부착기</b>를 쓴다면 기계에 맞는 방향을 골라 주세요. 2열은 한 줄에 스티커 2개가 나란히 들어가요.',
+ paper:'<b>아트지(무코팅)</b>는 가장 기본적인 종이 라벨, <b>유포지</b>는 찢어지지 않고 물에 강한 합성지예요. 두 용지 모두 80g이에요.',
+ qty:'<b>수량</b>은 디자인 한 종류당 매수(1,000매 또는 2,000매), <b>건수</b>는 디자인 종류 수예요. 디자인마다 롤이 따로 만들어져요. 한 롤에 들어가는 개수는 용지 두께·사이즈에 따라 달라요.'
+};
+function rsSum(q){
+ const ln=(l,v,c='')=>`<div class="r ${c}"><span>${l}</span><span>${v}</span></div>`;
+ if(!q.ok)return `<div class="sum" id="rsSum" aria-live="polite">${ln('최종 결제 예정 금액','<em class="q">옵션 확인 필요</em>','tot')}<div class="qnote">${q.errors.map(e=>e.m).join('<br>')}</div></div>`;
+ const P=q.price,S=q.spec,rel=RSP.releaseDate(P.exitDays);
+ return `<div class="sum" id="rsSum" aria-live="polite"><div class="xb-picked">${[['상품','롤스티커'],['용지',S.paper],['모양',S.shape],['규격',S.cut+' (작업 '+S.work+')'],['인쇄',S.color],['풀림방향',S.unwind],['수량',`${(+RS.qty).toLocaleString()}매 × ${RS.count}건`],['디스펜서',RS.dispenser?RS.dispenser+'개':'없음']].map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>
+ ${ln(`기본 제작금액 <span class="tiny">${won(P.unit)} × ${P.count}건</span>`,won(P.print))}
+ ${ln('인쇄·코팅 추가금액 <span class="tiny">롤스티커는 코팅 없음</span>','0원')}
+ ${ln('후가공 추가금액','0원')}
+ ${ln(`기타 옵션(부자재) <span class="tiny">디스펜서 ${won(RSP.ADDONS.dispenser.price)} × ${P.dispenser}</span>`,P.addon?'+'+won(P.addon):'0원')}
+ ${ln('공급가액',won(P.supply),'b')}${ln('부가세 (10%)',won(P.vat))}
+ ${ln('최종 결제 예정 금액',won(P.total),'tot')}
+ ${ln(`택배비 <span class="tiny">주문서에서 합산 · ${P.boxes}박스</span>`,won(P.ship))}
+ <div class="r ship"><span>예상 출고일</span><span>${rel.getFullYear()}-${String(rel.getMonth()+1).padStart(2,'0')}-${String(rel.getDate()).padStart(2,'0')} (${'일월화수목금토'[rel.getDay()]})</span></div>
+ <div class="tiny">제작 5박6일 · 접수 마감 월~금 15:00 · 회원등급·쿠폰 할인 미적용 일반가.</div></div>`;
+}
+function rsInfo(p){
+ const q=RSP.quote(rsInput()),wk=RSP.work(RS.size);
+ const top=`<div class="tiny">스티커 · 롤스티커</div><h1>롤스티커</h1><p style="margin:0 0 4px;font-weight:700">상품 포장부터 브랜드 라벨까지, 편리하게 사용하는 롤스티커</p><p class="muted" style="margin:0 0 12px">롤 형태로 제작되어 반복적인 부착 작업에 편리하며, 제품 패키지, 식품 포장, 브랜드 홍보 및 상품 라벨 등 다양한 용도로 활용할 수 있습니다.</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"><span class="st">1,000매부터</span><span class="st">아트지·유포지</span><span class="st">풀림방향 8가지</span></div>`;
+ const s1=rsSec(1,'주문방법',`<div class="opts"><button class="opt on" aria-pressed="true">파일주문<small>AI·EPS 파일로 주문</small></button><button class="opt" aria-disabled="true" data-rstpl="1">템플릿 편집<small>준비 중</small></button></div>`);
+ const s2=rsSec(2,'스티커 모양',`<div class="rs-shapes">${Object.entries(RSP.SHAPES).map(([k,v])=>`<button class="opt rs-shape${RS.shape===k?' on':''}" aria-pressed="${RS.shape===k}" data-rsshape="${k}">${rsShapeIcon(k)}<b>${v.name}</b><small>${v.sizes.map(s=>RSP.SIZES[s].w+'×'+RSP.SIZES[s].h).join(' · ')}</small></button>`).join('')}</div>`);
+ const s3=rsSec(3,'규격',`<div class="xb-list">${RSP.SHAPES[RS.shape].sizes.map(v=>`<button class="opt${RS.size===v?' on':''}" aria-pressed="${RS.size===v}" data-rssize="${v}">${RSP.SIZES[v].label} mm</button>`).join('')}</div>
+ <div class="bn-row"><span>재단사이즈</span><span class="bn-ctl"><span class="fxv">${RSP.SIZES[RS.size].w} × ${RSP.SIZES[RS.size].h} mm</span></span></div><div class="bn-row"><span>작업사이즈</span><span class="bn-ctl"><span class="fxv">${wk.join(' × ')} mm</span><span class="tiny">사방 1.5mm 여분 포함 · 수정 불가</span></span></div>
+ <div class="sq-ask"><b>원하시는 사이즈가 없으신가요?</b><p>기본 규격 외 사이즈도 제작 상담이 가능합니다.<br>별도 규격 제작은 전화 또는 문의하기를 통해 상담해 주세요.</p><div class="sq-ask-btns">${RSP.CONTACT.tel?`<a class="btn line sm" href="tel:${RSP.CONTACT.tel.replace(/[^0-9]/g,'')}">전화 상담</a>`:`<a class="btn line sm" href="#faq" title="대표번호 등록 전이라 고객센터 안내로 연결돼요">전화 상담</a>`}<a class="btn sm sq-ask-q" href="#quote" data-rsquote="1">제작 문의하기</a></div></div>`,'size');
+ const s4=rsSec(4,'풀림방향',`<div class="rs-unwind">${RSP.UNWIND.order.map(k=>{const [r,d]=k.split('-');return `<button class="opt rs-uw${RS.unwind===k?' on':''}" aria-pressed="${RS.unwind===k}" data-rsunwind="${k}">${rsUnwindArt(k)}<b>${RSP.UNWIND.rows[r]}_${RSP.UNWIND.dirs[d]}</b></button>`}).join('')}</div><p class="tiny" style="margin:6px 0 0">기본은 1열 배열이에요. 풀림방향은 가격에 영향이 없어요.</p>`,'unwind');
+ const s5=rsSec(5,'인쇄도수',`<div class="opts">${Object.entries(RSP.COLORS).map(([k,v])=>`<button class="opt${RS.color===k?' on':''}" ${v.available?`data-rscolor="${k}"`:'aria-disabled="true" data-rscolorx="1"'}>${v.name}<small>${v.available?'앞면 칼라 인쇄':'기본 규격 선택 불가 · 문의'}</small></button>`).join('')}</div>`);
+ const s6=rsSec(6,'용지',`<div class="xb-types">${Object.entries(RSP.PAPERS).map(([k,v])=>`<button class="opt xb-type${RS.paper===k?' on':''}" aria-pressed="${RS.paper===k}" data-rspaper="${k}">${v.name} ${v.gram}<small>${v.desc}<br>추천: ${v.use}</small></button>`).join('')}</div>`,'paper');
+ const s7=rsSec(7,'수량 · 건수',`<div class="bn-row"><span>수량</span><span class="bn-ctl"><span class="opts">${RSP.QTYS.map(v=>`<button class="opt${+RS.qty===v?' on':''}" data-rsqty="${v}">${v.toLocaleString()}매</button>`).join('')}</span></span></div>
+ <div class="bn-row"><span>건수</span><span class="bn-ctl xb-qty"><button class="btn line sm" data-rscnt="-1" aria-label="건수 감소">−</button><input class="inp" type="number" min="1" max="${RSP.COUNT.max}" inputmode="numeric" data-rsk="count" value="${RS.count}" aria-label="건수"><button class="btn line sm" data-rscnt="1" aria-label="건수 증가">+</button><span class="tiny">건 (1~1,000)</span></span></div>
+ <p class="tiny" style="margin:4px 0 0">총 ${(RS.qty*RS.count).toLocaleString()}매 제작 · 디자인이 여러 개면 건수를 늘려 주세요.</p>`,'qty');
+ const D=RSP.ADDONS.dispenser;
+ const s8=rsSec(8,'부자재 <span class="tiny" style="font-weight:500">선택</span>',`<div class="bn-row"><span>${D.name}</span><span class="bn-ctl"><select class="inp" data-rsk="dispenser"><option value="0">선택 안 함</option>${Array.from({length:D.max},(_,i)=>i+1).map(v=>`<option value="${v}" ${+RS.dispenser===v?'selected':''}>${v}개 (${won(D.price*v)})</option>`).join('')}</select></span></div><p class="tiny" style="margin:4px 0 0">${D.desc} 디스펜서는 건수와 관계없이 선택한 개수만큼 보내드려요.</p>`);
+ const s9=rsSec(9,'인쇄 파일',`<div class="up" id="rsDrop">${RS.file?`<div class="file"><b>${esc(RS.file.name)}</b><span class="tiny">${(RS.file.size/1048576).toFixed(1)}MB</span></div><button class="btn line sm" data-rsfdel="1" style="margin-top:8px">삭제</button>`:`<label style="cursor:pointer;display:block"><b>인쇄 파일 선택</b><div class="tiny">AI · EPS 파일만 접수 · 작업사이즈 ${wk.join('×')}mm${RS.count>1?' · '+RS.count+'건은 ZIP으로 묶어 주세요':''}</div><input type="file" hidden data-rsfile="1" accept=".ai,.eps,.zip"><span class="btn line sm" style="margin-top:8px">파일 선택</span></label>`}${RS.err?`<div class="err" role="alert">${RS.err}</div>`:''}<div class="tiny" style="margin-top:8px">시안 단계: 파일은 이 브라우저에서만 확인되며 서버에 저장되지 않습니다.</div></div>
+ <label style="display:block;margin-top:10px" class="small">작업 메모 <span class="tiny">선택</span><textarea class="inp" rows="2" data-rsmemo="1" placeholder="예) 롤당 500매 묶음 요청">${esc(RS.memo)}</textarea></label>`);
+ return top+s1+s2+s3+s4+s5+s6+s7+s8+s9+rsSum(q)+`<div class="acts"><button class="btn line" data-rsact="cart">장바구니 담기</button><button class="btn" data-rsact="buy">바로 주문하기</button><button class="btn line full" data-rsreset="1">옵션 초기화</button></div>`;
+}
+function rsMB(){const mb=$('#mbar');if(!mb)return;const q=RSP.quote(rsInput());mb.innerHTML=`<div class="t"><span class="tiny">${RSP.SIZES[RS.size].w}×${RSP.SIZES[RS.size].h} · ${(+RS.qty).toLocaleString()}매×${RS.count}건 · VAT 포함</span><b>${q.ok?won(q.price.total):'—'}</b></div><button class="btn line" data-rsact="cart" style="padding:0 14px">담기</button><button class="btn" data-rsact="buy">주문하기</button>`}
+function rsDesc(){
+ const T=[['feat','상품 특징'],['use','활용 사례'],['paper','소재'],['shape','모양·규격'],['roll','풀림방향·롤'],['work','작업·재단'],['file','파일 제작'],['err','오차·색상'],['make','제작·출고'],['check','주문 전 확인'],['ask','별도 사이즈']];
+ return `<nav class="ptabs wrap" aria-label="상품 정보">${T.map(([k,l])=>`<a href="#p-st-roll" data-jump="r-${k}">${l}</a>`).join('')}</nav><div class="wrap"><div class="pdesc">
+ <section id="r-feat"><h2>롤스티커 특징</h2><ul><li>스티커가 한 롤에 감겨 있어 일반 낱장 스티커보다 보관이 쉽고 빠르게 붙일 수 있어요.</li><li>반복 부착이 많은 포장·라벨 작업에 알맞고, 디스펜서나 라벨 부착기와 함께 쓸 수 있어요.</li><li>1,000매·2,000매 단위로 주문하고, 디자인이 여러 개면 건수로 한 번에 주문해요.</li></ul></section>
+ <section id="r-use"><h2>주요 활용 사례</h2><ul><li>제품 패키지·병·용기 라벨</li><li>식품 포장·테이크아웃 실링</li><li>브랜드 로고 홍보 스티커</li><li>가격표·안내 라벨</li></ul></section>
+ <section id="r-paper"><h2>소재별 특징 및 추천 용도</h2><div class="scroll"><table class="stack"><thead><tr><th>용지</th><th>특징</th><th>추천 용도</th><th>코팅</th></tr></thead><tbody>${Object.values(RSP.PAPERS).map(v=>`<tr><td><b>${v.name} ${v.gram}</b></td><td>${v.desc}</td><td>${v.use}</td><td>없음</td></tr>`).join('')}</tbody></table></div><p class="tiny">롤스티커는 코팅 옵션이 없어요. 유광·무광 아트지, 리무벌아트지, 투명·은광·은무 데드롱과 백색 인쇄는 기본 규격으로 주문할 수 없어 별도 문의로 상담해 드려요.</p></section>
+ <section id="r-shape"><h2>스티커 모양 · 기본 규격</h2><ul><li><b>정사각형</b>: 60×60, 70×70mm</li><li><b>직사각형</b>: 100×50(가로), 50×100(세로)mm</li><li><b>원형</b>: 지름 55, 70mm</li></ul></section>
+ <section id="r-roll"><h2>롤 풀림방향 · 지관 및 롤 제작 안내</h2><ul><li>풀림방향은 1열·2열 × 아래·위·왼쪽·오른쪽 8가지 중에서 골라요. 2열은 한 줄에 스티커 2개가 나란히 들어가요.</li><li>한 롤에 들어가는 스티커 개수는 용지 두께와 사이즈에 따라 달라 정확히 정할 수 없어요. 원하는 개수가 있으면 작업 메모에 적어 주세요.</li><li>디스펜서와 함께 쓸 경우 작업 메모에 <b>“500매 묶음 요청”</b>을 꼭 적어 주세요. 적지 않으면 묶음 수는 제작처에서 정해요.</li><li>지관 규격·스티커 간격·롤 분할 방식은 주문 옵션으로 고를 수 없어요(제작처 기준으로 제작).</li><li>후지(뒷면 종이) 색은 파란색이에요.</li></ul></section>
+ <section id="r-work"><h2>작업 사이즈와 재단 사이즈</h2><ul><li><b>재단 사이즈</b>: 완성된 스티커 한 장 크기 (예: 60 × 60mm)</li><li><b>작업 사이즈</b>: 파일을 만드는 크기로 가로·세로 3mm 커요 (예: 63 × 63mm).</li><li>생산 공정상 좌우 여백 0.5~1.5mm, 칼선 위치 ±1~2mm 밀림이 생길 수 있으니 글자·로고는 충분히 안쪽에 두세요.</li></ul></section>
+ <section id="r-file"><h2>인쇄 파일 제작 방법 · 접수 유의사항</h2><ul><li>접수 파일: <b>AI · EPS</b>만 가능해요.</li><li>글자는 최소 7pt, 선(Stroke)은 최소 1.6mm 이상으로 지정해 주세요.</li><li>오차를 줄이려면 제작처 제공 칼선(작업 템플릿)을 쓰는 것이 좋아요. 굴곡이 많거나 복잡한 칼선은 제작이 어려울 수 있어요.</li><li>다른 사람의 사진·작품을 허락 없이 쓰면 초상권·저작권 문제가 생길 수 있고 책임은 주문자에게 있어요.</li></ul></section>
+ <section id="r-err"><h2>재단 오차 · 색상 차이</h2><ul><li>인쇄 특성상 화면과 색상 차이가 날 수 있고, 정교한 그라데이션은 표현이 어려울 수 있어요.</li><li>좌우 여백 0.5~1.5mm, 칼선 ±1~2mm 오차가 생길 수 있어요.</li></ul></section>
+ <section id="r-make"><h2>제작 및 출고 안내</h2><ul><li>출고일은 <b>5박6일</b>(접수~생산 완료, 토·일·공휴일 제외)이에요.</li><li>접수 마감은 월~금 15:00이며, 마감 후 주문은 다음 영업일에 접수돼요.</li><li>Mong의 상품은 <b>제휴 인쇄 전문 제작사</b>에서 생산되며, 주문 확인·파일 검수·배송 관리는 Mong이 맡아요.</li></ul></section>
+ <section id="r-check"><h2>주문 전 확인사항</h2><ul><li>모양·규격을 바꾸면 선택한 용지가 기본값(아트지)으로 돌아가요. 주문 전에 꼭 확인해 주세요.</li><li>풀림방향을 꼭 확인해 주세요. 라벨 부착기를 쓴다면 기계 기준 방향을 골라야 해요.</li><li>교환·반품·환불 기준은 Mong 운영 정책 확정 후 안내드려요.</li></ul></section>
+ <section id="r-ask"><h2>별도 사이즈 제작 문의</h2><p>기본 규격 외 사이즈나 모양, 다른 재질(투명·은색 등)은 온라인으로 주문받지 않아요. 원하는 크기·수량·재질을 <a href="#quote" style="color:var(--pt)">제작 문의</a>로 남겨 주시면 견적을 안내드려요.</p></section></div></div>`;
+}
+function viewRS(p){if(!RS)RS=rsInit();
+ return `<div class="wrap"><div class="crumb"><a href="#home">홈</a> › <a href="#c-sticker">스티커</a> › 롤스티커</div>
+ <div class="pd"><div class="gal"><div class="main" id="rsArt">${rsArt()}</div><div class="bn-spec"><b>한눈에 보기</b><ul><li>모양: 정사각형·직사각형·원형 기본 규격 6종</li><li>용지: 아트지(무코팅)·유포지 80g</li><li>풀림방향: 1열·2열 × 4방향</li><li>수량: 1,000·2,000매 × 건수 1~1,000건</li><li>부자재: 롤스티커 디스펜서</li></ul></div><p class="tiny" style="margin-top:10px">이미지는 Mong 시안용 일러스트입니다.</p></div>
+ <div class="pinfo" id="pinfo">${rsInfo(p)}</div></div></div>`+rsDesc()+`<div class="mbar" id="mbar"></div>`}
+function bindRS(p){
+ const app=$('#app'),pin=$('#pinfo');
+ const refresh=()=>{const a=document.activeElement,k=a&&a.dataset&&a.dataset.rsk;pin.innerHTML=rsInfo(p);$('#rsArt').innerHTML=rsArt();rsMB();if(k==='count')pin.querySelector('[data-rsk="count"]')?.focus()};
+ const live=()=>{const sb=$('#rsSum');if(sb)sb.outerHTML=rsSum(RSP.quote(rsInput()));rsMB()};
+ const resetPaper=()=>{if(RS.paper!=='art'){RS.paper='art';toast('규격을 바꿔 용지가 기본값(아트지)으로 돌아갔어요')}};
+ const onAct=a=>{const q=RSP.quote(rsInput());if(!q.ok){toast(q.errors[0].m);return}
+  if(!RS.file){RS.err='인쇄 파일(AI·EPS)을 올려 주세요.';refresh();$('#rsDrop')?.scrollIntoView({block:'center',behavior:'smooth'});return}
+  const P=q.price,S=q.spec;const opt=`${S.paper} / ${S.shape} ${S.cut} (작업 ${S.work}) / ${S.color} / 풀림방향 ${S.unwind} / ${(+RS.qty).toLocaleString()}매 × ${RS.count}건${P.dispenser?' / 디스펜서 '+P.dispenser+'개':''}${RS.memo?' / 메모: '+RS.memo:''}`;
+  cart.push({id:'st-roll',kind:'print',rs:rsInput(),rsSpec:S,file:RS.file,fileLabel:'첨부 파일: '+RS.file.name,memo:RS.memo,opt,price:P.total,rsShip:P.ship,priced:{base:P.print,fin:P.addon,df:0,ship:0,supply:P.supply,vat:P.vat,total:P.total,test:false},at:Date.now()});syncCart();
+  if(a==='buy')location.hash='checkout';else toast('장바구니에 담았어요')};
+ app.onclick=e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+  if(d.rsshape){if(RS.shape!==d.rsshape){RS.shape=d.rsshape;RS.size=RSP.SHAPES[RS.shape].sizes[0];resetPaper()}refresh();return}
+  if(d.rssize){if(RS.size!==d.rssize){RS.size=d.rssize;resetPaper()}refresh();return}
+  if(d.rsunwind){RS.unwind=d.rsunwind;refresh();return}
+  if(d.rscolor){RS.color=d.rscolor;refresh();return}
+  if(d.rscolorx){toast(RSP.COLORS.c4w.note);return}
+  if(d.rspaper){RS.paper=d.rspaper;refresh();return}
+  if(d.rsqty){RS.qty=+d.rsqty;refresh();return}
+  if(d.rscnt){RS.count=Math.max(RSP.COUNT.min,Math.min(RSP.COUNT.max,(+RS.count||1)+(+d.rscnt)));refresh();return}
+  if(d.rshelp){RS.open[d.rshelp]=!RS.open[d.rshelp];refresh();return}
+  if(d.rstpl){toast('템플릿 편집은 준비 중이에요. 파일주문을 이용해 주세요.');return}
+  if(d.rsfdel){RS.file=null;refresh();return}
+  if(d.rsreset){RS=rsInit();refresh();toast('옵션을 초기화했어요');return}
+  if(d.rsact){onAct(d.rsact);return}
+  if(d.jump){e.preventDefault();document.getElementById(d.jump)?.scrollIntoView({behavior:'smooth'});return}
+  if(d.rsquote){quoteFor='롤스티커(별도 사이즈)';quoteSpec=`희망 모양·사이즈: (예: 원형 지름 40mm) / 용지: ${RSP.PAPERS[RS.paper].name} / 수량: ${(+RS.qty).toLocaleString()}매 × ${RS.count}건 / 풀림방향: ${RS.unwind}`;return}};
+ app.oninput=e=>{const t=e.target,d=t.dataset;if(d.rsk==='count'){const v=Math.floor(+t.value);if(v>=RSP.COUNT.min&&v<=RSP.COUNT.max){RS.count=v;live()}return}if(d.rsmemo)RS.memo=t.value};
+ app.onchange=e=>{const t=e.target,d=t.dataset;
+  if(d.rsk==='count'){let v=Math.floor(+t.value);if(!(v>=1)){v=1;toast('건수는 1건 이상이에요')}if(v>RSP.COUNT.max){v=RSP.COUNT.max;toast('건수는 최대 1,000건이에요')}RS.count=v;refresh();return}
+  if(d.rsk==='dispenser'){RS.dispenser=+t.value;refresh();return}
+  if(d.rsfile){const f=t.files[0];if(!f)return;const ext=(f.name.split('.').pop()||'').toLowerCase();if(!['ai','eps','zip'].includes(ext)){RS.err='AI·EPS 파일만 접수해요(여러 건은 ZIP).';refresh();return}RS.err='';RS.file={name:f.name,size:f.size};refresh();return}};
+ rsMB();
+}
+
 /* ============ 장바구니 / 주문 ============ */
 function viewCart(){
  cart.forEach(reprice);const sum=cart.reduce((s,i)=>s+i.price,0),ship=cartShip();
  return `<div class="wrap"><div class="crumb"><a href="#home">홈</a> › 장바구니</div><h1 style="font-size:30px">장바구니</h1>
- ${cart.length?`<div class="two"><div>${cart.map((it,k)=>{const p=byId[it.id];return `<div class="ci"><a class="thumb" href="#p-${p.id}">${art(p.art,p.c[0],p.c[1])}</a><div><b>${p.name}</b><div class="small muted">${esc(it.opt)}</div>${it.fin&&it.fin.length?`<ul class="cfin">${it.fin.map(f=>`<li>${f.name} · ${f.options.filter(o=>!/R값|방식/.test(o.label)).map(o=>o.label+' '+o.value).join(', ')}${f.refFile?' · 참고 파일 '+esc(f.refFile):''} <b>${f.price!=null?won(f.price)+' (VAT 별도)':'견적 확인 필요'}${f.status==='check'?' · 제작 확인 필요':''}</b></li>`).join('')}</ul>`:''}${it.quote?'<span class="st q">견적 확인 후 결제 가능</span>':''}<div class="small" style="margin-top:4px">${it.fileLabel?esc(it.fileLabel):it.design==='upload'?'첨부 파일: '+esc(it.file?.name||''):it.design==='request'?'디자인 의뢰'+(it.file?' · 참고 파일 '+esc(it.file.name):''):'파일 수정 요청'+(it.file?' · '+esc(it.file.name):'')}</div>${it.priced?`<div class="tiny" style="margin-top:4px">${it.xb?'출력물':it.banner?'제작':it.kind==='design'?'디자인 제외 인쇄':'인쇄'} ${won(it.priced.base||0)} + ${it.xb?'거치대·옵션':'후가공'}${it.banner?'·부속품':''} ${won(it.priced.fin)}${it.priced.df?' + 디자인 '+won(it.priced.df):''}${it.priced.ship?' + 배송 '+won(it.priced.ship):''} = 공급가 ${won(it.priced.supply)} + 부가세 ${won(it.priced.vat)}${it.priced.test?' · 테스트 가격':''}</div>`:''}<div class="price" style="margin-top:6px">${won(it.price)}</div></div><button class="btn line sm rm" data-rm="${k}">삭제</button></div>`}).join('')}</div>
+ ${cart.length?`<div class="two"><div>${cart.map((it,k)=>{const p=byId[it.id];return `<div class="ci"><a class="thumb" href="#p-${p.id}">${art(p.art,p.c[0],p.c[1])}</a><div><b>${p.name}</b><div class="small muted">${esc(it.opt)}</div>${it.fin&&it.fin.length?`<ul class="cfin">${it.fin.map(f=>`<li>${f.name} · ${f.options.filter(o=>!/R값|방식/.test(o.label)).map(o=>o.label+' '+o.value).join(', ')}${f.refFile?' · 참고 파일 '+esc(f.refFile):''} <b>${f.price!=null?won(f.price)+' (VAT 별도)':'견적 확인 필요'}${f.status==='check'?' · 제작 확인 필요':''}</b></li>`).join('')}</ul>`:''}${it.quote?'<span class="st q">견적 확인 후 결제 가능</span>':''}<div class="small" style="margin-top:4px">${it.fileLabel?esc(it.fileLabel):it.design==='upload'?'첨부 파일: '+esc(it.file?.name||''):it.design==='request'?'디자인 의뢰'+(it.file?' · 참고 파일 '+esc(it.file.name):''):'파일 수정 요청'+(it.file?' · '+esc(it.file.name):'')}</div>${it.priced?`<div class="tiny" style="margin-top:4px">${it.xb?'출력물':it.banner?'제작':it.kind==='design'?'디자인 제외 인쇄':'인쇄'} ${won(it.priced.base||0)} + ${it.xb?'거치대·옵션':it.rs?'부자재(디스펜서)':'후가공'}${it.banner?'·부속품':''} ${won(it.priced.fin)}${it.priced.df?' + 디자인 '+won(it.priced.df):''}${it.priced.ship?' + 배송 '+won(it.priced.ship):''} = 공급가 ${won(it.priced.supply)} + 부가세 ${won(it.priced.vat)}${it.priced.test?' · 테스트 가격':''}</div>`:''}<div class="price" style="margin-top:6px">${won(it.price)}</div></div><button class="btn line sm rm" data-rm="${k}">삭제</button></div>`}).join('')}</div>
  <aside class="side box">${sumBox(sum,ship)}${cart.some(i=>i.quote)?'<div class="qnote">견적 확인이 필요한 상품이 있어요. 해당 상품은 견적 확정 후 결제할 수 있어요.</div>':''}<a class="btn" style="width:100%;margin-top:14px" href="#checkout">주문하기</a><a class="btn line" style="width:100%;margin-top:8px" href="#home">계속 쇼핑하기</a></aside></div>`
  :`<div class="empty" style="margin:24px 0 60px"><b>장바구니가 비어 있어요</b>필요한 인쇄물을 담아보세요.<div style="margin-top:14px"><a class="btn" href="#best">추천 상품 보기</a></div></div>`}</div>`;
 }
-const cartShip=()=>{const np=cart.filter(i=>!i.priced).reduce((s,i)=>s+i.price,0);return (cart.some(i=>!i.priced)&&np<50000?3000:0)+(cart.some(i=>i.banner)&&window.BANNER?BANNER.SHIP.base:0)+cart.reduce((a,i)=>a+(i.xbShip||0)+(i.sqShip||0),0)};
-const sumBox=(sum,ship)=>`<div class="sum" style="margin:0;background:none;padding:0"><div class="r"><span>상품 금액 <span class="tiny">VAT 포함</span></span><span>${won(sum)}</span></div><div class="r"><span>배송비${cart.some(i=>i.sq)?' <span class="tiny">스티커 택배 2,700원/박스 포함</span>':cart.some(i=>i.xb)?' <span class="tiny">X배너 옵션별 택배비 포함</span>':cart.some(i=>i.banner)?' <span class="tiny">현수막 CJ대한통운 기본 3,500원 포함</span>':cart.some(i=>i.priced)?' <span class="tiny">명함은 상품 금액에 포함</span>':''}</span><span>${ship?won(ship):'무료'}</span></div><div class="r tot"><span>결제 예정 금액</span><span>${won(sum+ship)}</span></div><div class="tiny">VAT 포함 · <span class="demo">시연용 가격</span></div></div>`;
+const cartShip=()=>{const np=cart.filter(i=>!i.priced).reduce((s,i)=>s+i.price,0);return (cart.some(i=>!i.priced)&&np<50000?3000:0)+(cart.some(i=>i.banner)&&window.BANNER?BANNER.SHIP.base:0)+cart.reduce((a,i)=>a+(i.xbShip||0)+(i.sqShip||0)+(i.rsShip||0),0)};
+const sumBox=(sum,ship)=>`<div class="sum" style="margin:0;background:none;padding:0"><div class="r"><span>상품 금액 <span class="tiny">VAT 포함</span></span><span>${won(sum)}</span></div><div class="r"><span>배송비${cart.some(i=>i.sq||i.rs)?' <span class="tiny">스티커 택배 2,700원/박스 포함</span>':cart.some(i=>i.xb)?' <span class="tiny">X배너 옵션별 택배비 포함</span>':cart.some(i=>i.banner)?' <span class="tiny">현수막 CJ대한통운 기본 3,500원 포함</span>':cart.some(i=>i.priced)?' <span class="tiny">명함은 상품 금액에 포함</span>':''}</span><span>${ship?won(ship):'무료'}</span></div><div class="r tot"><span>결제 예정 금액</span><span>${won(sum+ship)}</span></div><div class="tiny">VAT 포함 · <span class="demo">시연용 가격</span></div></div>`;
 function viewCheckout(){
  if(!cart.length)return viewCart();
  cart.forEach(reprice);const sum=cart.reduce((s,i)=>s+i.price,0),ship=cartShip();
@@ -1820,11 +1933,13 @@ function bindAdmin(){
 
 /* ============ 라우터 ============ */
 function render(){
+ if(location.hash==='#p-st-label'){history.replaceState(null,'','#p-st-roll')} /* 구 라벨 주소 호환: 롤스티커 페이지로 연결 */
+ if(window.__legacyLabelDropped){toast('이전 \'라벨\' 상품은 롤스티커로 바뀌어 장바구니에서 제외했어요. 다시 담아 주세요.');window.__legacyLabelDropped=0}
  const h=location.hash.slice(1)||'home',app=$('#app');
  $('#modal').classList.remove('on');drawer(false);app.onclick=null;app.onchange=null;app.oninput=null;document.body.classList.remove('pdp');
  let html,after=()=>{};
  if(h.startsWith('c-')){const cid=h.slice(2);if(S._cat!==cid){S.sub='전체';S._cat=cid}html=viewList(cid);after=bindList}
- else if(h.startsWith('p-')){const p=byId[h.slice(2)];html=viewProduct(h.slice(2));if(p){document.body.classList.add('pdp');after=()=>p.custom==='banner'?bindBanner(p):p.custom==='xbanner'?bindXB(p):p.custom==='sqsticker'?bindSQ(p):bindProduct(p)}}
+ else if(h.startsWith('p-')){const p=byId[h.slice(2)];html=viewProduct(h.slice(2));if(p){document.body.classList.add('pdp');after=()=>p.custom==='banner'?bindBanner(p):p.custom==='xbanner'?bindXB(p):p.custom==='sqsticker'?bindSQ(p):p.custom==='rollsticker'?bindRS(p):bindProduct(p)}}
  else if(h==='search'){html=viewSearch();after=bindList}
  else if(h==='cart'){html=viewCart();after=()=>{app.onclick=e=>{const t=e.target.closest('[data-rm]');if(t){cart.splice(+t.dataset.rm,1);syncCart();render()}}}}
  else if(h==='checkout'){html=viewCheckout();after=bindCheckout}
